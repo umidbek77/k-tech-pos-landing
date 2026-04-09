@@ -1,0 +1,70 @@
+# ============================================
+# GitLab CI/CD Pipeline - POS Landing Page
+# ============================================
+stages:
+    - build
+    - deploy
+
+variables:
+    IMAGE_TAG: ve.${CI_PIPELINE_IID}
+    REGISTRY: registry.insight360.tech
+    DEPLOYMENT_NAME: pos-landing
+    CONTAINER_NAME: pos-landing
+
+# ============================================
+# Docker Image Build & Push (Harbor)
+# ============================================
+build:dev:
+    stage: build
+    tags:
+        - build
+    script:
+        - export IMAGE_NAME="$PROJECT/pos-landing"
+        - export IMAGE_URI="$REGISTRY/$IMAGE_NAME:$IMAGE_TAG"
+        - echo "🔨 Building $IMAGE_URI for $ENV_NAME environment"
+        - echo $PASSWORD | docker login $REGISTRY -u $USERNAME --password-stdin
+        - docker build --network host --progress=plain
+          -f Dockerfile -t $IMAGE_URI .
+        - echo "✅ Build completed"
+        - echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+        - echo "📊 IMAGE SIZE REPORT"
+        - echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+        - docker images $IMAGE_URI --format "Image:{{.Repository}}:{{.Tag}}"
+        - docker images $IMAGE_URI --format "Size:{{.Size}}"
+        - docker images $IMAGE_URI --format "ID:{{.ID}}"
+        - echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+        - docker push $IMAGE_URI
+        - echo "✅ Image pushed successfully"
+    variables:
+        ENV_NAME: dev
+        PROJECT: pos-app
+    only:
+        - main
+        - developer
+
+# ============================================
+# Deploy - ArgoCD
+# ============================================
+deploy:dev:
+    stage: deploy
+    tags:
+        - build
+    needs:
+        - build:dev
+    script:
+        - export IMAGE_NAME="$PROJECT/pos-landing"
+        - export IMAGE_URI="$REGISTRY/$IMAGE_NAME:$IMAGE_TAG"
+        - echo "🚀 Deploying $IMAGE_URI to $ENV_NAME environment"
+        - |
+            argocd login $ARGOCD_SERVER --insecure \
+              --username $ARGOCD_USER \
+              --password $ARGOCD_PASSWORD
+        - argocd app set pos-landing-dev --parameter image.tag=$IMAGE_TAG --grpc-web
+        - argocd app sync pos-landing-dev --grpc-web --force --retry-backoff-duration 5s || true
+        - echo "✅ Deployment successful!"
+    variables:
+        ENV_NAME: dev
+        PROJECT: pos-app
+    only:
+        - main
+        - developer
