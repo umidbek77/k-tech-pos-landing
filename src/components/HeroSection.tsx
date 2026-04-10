@@ -28,7 +28,7 @@ const HeroSection = () => {
             className="relative"
           >
             <motion.img
-              src="/public/img-4.png"
+              src="/img-4.png"
               alt="K-TECH POS system"
               className="w-full max-w-xl lg:max-w-xl mx-auto drop-shadow-[0_40px_80px_rgba(0,0,0,0.25)] rounded-2xl"
               initial={{ opacity: 0, scale: 0.95 }}

@@ -12,19 +12,19 @@ const UseCases = () => {
       icon: ShoppingCart,
       label: t("usecases.super"),
       desc: t("usecases.superDesc"),
-      image: "/public/img-2.png",
+      image: "/img-2.png",
     },
     {
       icon: Shirt,
       label: t("usecases.clothing"),
       desc: t("usecases.clothingDesc"),
-      image: "/public/img-7.png",
+      image: "/img-7.png",
     },
     {
       icon: Pill,
       label: t("usecases.pharmacy"),
       desc: t("usecases.pharmacyDesc"),
-      image: "/public/img-4.png",
+      image: "/img-4.png",
     },
   ];
 

@@ -7,10 +7,10 @@ const HardwareBundle = () => {
   const { t } = useLanguage();
 
   const items = [
-    { image: "/public/monoblok.png", label: "Monoblok" },
-    { image: "/public/print.png", label: "Termal Printer" },
-    { image: "/public/scan.png", label: "Skaner" },
-    { image: "/public/scale.png", label: "Kassa qutisi" },
+    { image: "/monoblok.png", label: "Monoblok" },
+    { image: "/print.png", label: "Termal Printer" },
+    { image: "/scan.png", label: "Skaner" },
+    { image: "/scale.png", label: "Kassa qutisi" },
   ];
 
   return (
