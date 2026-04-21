@@ -4,13 +4,8 @@ import {useTheme} from 'next-themes';
 import {Menu, Moon, Sun, X} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {AnimatePresence, motion} from 'framer-motion';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
+import {Link} from "react-router-dom";
 
 
 const Header = () => {
@@ -46,38 +41,32 @@ const Header = () => {
                     : 'bg-[hsl(var(--glass))]'
             }`}
         >
-            <div className="container mx-auto flex items-center justify-between h-16 px-4">
+            <div className="container mx-auto flex items-center justify-between h-20 px-4">
 
-                {/* Logo */}
-                <a
-                    href="#"
-                    className="flex items-center gap-2 font-bold text-xl tracking-tight group"
+                <Link
+                    to="/"
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="flex items-center gap-2 font-bold text-4xl tracking-tight group"
                 >
-                    <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-white font-semibold transition-transform group-hover:scale-105">
-                        KP
-                    </div>
                     <span className="text-foreground">
-            K-TECH <span className="text-primary">POS</span>
-          </span>
-                </a>
+                        K-TECH <span className="text-primary">POS</span>
+                    </span>
+                </Link>
 
-                {/* Desktop Nav */}
                 <nav className="hidden lg:flex items-center gap-6">
                     {navItems.map((item) => (
                         <button
                             key={item.href}
                             onClick={() => scrollTo(item.href)}
-                            className="relative text-md font-medium text-muted-foreground hover:text-foreground transition-colors after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all hover:after:w-full"
+                            className="relative text-lg font-medium text-muted-foreground hover:text-foreground transition-colors after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all hover:after:w-full"
                         >
                             {item.label}
                         </button>
                     ))}
                 </nav>
 
-                {/* Right controls */}
-                <div className="hidden lg:flex items-center gap-3">
+                <div className="hidden lg:flex items-center gap-4">
 
-                    {/* Lang switcher (segmented style refined) */}
                     <div className="pt-1">
                         <Select value={lang} onValueChange={(value) =>
                             setLang(value as typeof lang)
@@ -86,14 +75,13 @@ const Header = () => {
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="uz">Uzbek</SelectItem>
-                                <SelectItem value="ru">Русский</SelectItem>
-                                <SelectItem value="en">English</SelectItem>
+                                <SelectItem value="uz">UZ</SelectItem>
+                                <SelectItem value="ru">РУ</SelectItem>
+                                <SelectItem value="en">EN</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
 
-                    {/* Theme */}
                     <Button
                         variant="ghost"
                         size="icon"
@@ -104,16 +92,14 @@ const Header = () => {
                         <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
                     </Button>
 
-                    {/* CTA */}
                     <Button
-                        onClick={() => scrollTo('#demo')}
-                        className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg transition-all"
+                        onClick={() => window.open("https://app.pos.k-tech.uz/authentication/login", "_blank")}
+                        className="bg-primary text-lg hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg transition-all"
                     >
-                        {t('nav.demo')}
+                        {t('nav.login')}
                     </Button>
                 </div>
 
-                {/* Mobile toggle */}
                 <button
                     className="lg:hidden text-foreground transition-transform active:scale-90"
                     onClick={() => setMobileOpen(!mobileOpen)}
@@ -122,7 +108,6 @@ const Header = () => {
                 </button>
             </div>
 
-            {/* Mobile menu */}
             <AnimatePresence>
                 {mobileOpen && (
                     <motion.div
@@ -151,29 +136,29 @@ const Header = () => {
                                         <SelectValue />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="uz">Uzbek</SelectItem>
-                                        <SelectItem value="ru">Русский</SelectItem>
-                                        <SelectItem value="en">English</SelectItem>
+                                        <SelectItem value="uz">UZ</SelectItem>
+                                        <SelectItem value="ru">РУ</SelectItem>
+                                        <SelectItem value="en">EN</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
 
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                                >
-                                    <Sun className="h-4 w-4 dark:hidden" />
-                                    <Moon className="h-4 w-4 hidden dark:block" />
-                                </Button>
-                            </div>
-
                             <Button
-                                onClick={() => scrollTo('#demo')}
-                                className="w-full bg-primary text-primary-foreground mt-2 shadow-md"
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                             >
-                                {t('nav.demo')}
+                                <Sun className="h-4 w-4 dark:hidden" />
+                                <Moon className="h-4 w-4 hidden dark:block" />
                             </Button>
+                        </div>
+
+                        <Button
+                            onClick={() => window.open("https://app.pos.k-tech.uz/authentication/login", "_blank")}
+                            className="w-full bg-primary text-primary-foreground mt-2 shadow-md"
+                        >
+                            {t('nav.login')}
+                        </Button>
                     </motion.div>
                 )}
             </AnimatePresence>

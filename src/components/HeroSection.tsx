@@ -1,87 +1,202 @@
-import { useLanguage } from "@/contexts/LanguageContext";
-import { Button } from "@/components/ui/button";
-import { motion, useMotionValue, useTransform } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
+import {useLanguage} from "@/contexts/LanguageContext";
+import {Button} from "@/components/ui/button";
+import {ArrowRight, Play} from "lucide-react";
+import {Box, Typography} from "@mui/material";
+
+const images = ["/desk.png", "/cloud.png", "/mobil.png"];
 
 const HeroSection = () => {
-  const { t } = useLanguage();
+    const { t } = useLanguage();
 
-  return (
-    <section id="hero" className="relative flex items-center overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
-      </div>
-
-      <div className="container mx-auto px-4 lg:py-20">
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
-          {/* LEFT SIDE - IMAGE WITH PARALLAX */}
-          <motion.div
-            initial={{ opacity: 0, y: 80, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{
-              duration: 1.2,
-              ease: [0.16, 1, 0.3, 1],
+    return (
+        <Box
+            id="hero"
+            sx={{
+                pt: { xs: 10, sm: 12, md: 16, lg: 18 },
+                pb: { xs: 4, md: 6 },
             }}
-            className="relative"
-          >
-            <motion.img
-              src="/img-4.png"
-              alt="K-TECH POS system"
-              className="w-full max-w-xl lg:max-w-xl mx-auto drop-shadow-[0_40px_80px_rgba(0,0,0,0.25)] rounded-2xl"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7 }}
-            />
+        >
+            <Box
+                sx={{
+                    maxWidth: "1400px",
+                    mx: "auto",
+                    px: { xs: 2, sm: 3 },
+                }}
+            >
+                <Box sx={{ textAlign: "center", maxWidth: 1400, mx: "auto" }}>
+                    <Typography
+                        sx={{
+                            fontSize: { xs: 28, sm: 36, md: 52, lg: 64 },
+                            fontWeight: 700,
+                            lineHeight: 1.15,
+                        }}
+                    >
+                        <Box
+                            component="span"
+                            sx={{
+                                position: "relative",
+                                display: "inline-block",
+                                color: "#16A34A",
+                                px: "2px",
+                                py: "2px",
+                                border: "1.5px solid #16A34A",
+                                borderRadius: "2px",
+                                mr: 1,
+                                backgroundColor: "rgba(22,163,74,0.12)",
 
-            {/* Floating glow */}
-            <div className="absolute -z-10 inset-0 bg-primary/20 blur-3xl rounded-full scale-75" />
-          </motion.div>
+                                "&::before": {
+                                    content: '""',
+                                    position: "absolute",
+                                    width: 6,
+                                    height: 6,
+                                    backgroundColor: "#16A34A",
+                                    borderRadius: "50%",
+                                    top: "-3px",
+                                    left: "-3px",
+                                },
+                                "&::after": {
+                                    content: '""',
+                                    position: "absolute",
+                                    width: 6,
+                                    height: 6,
+                                    backgroundColor: "#16A34A",
+                                    borderRadius: "50%",
+                                    top: "-3px",
+                                    right: "-3px",
+                                },
 
-          {/* RIGHT SIDE - TEXT */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <h1 className="text-4xl md:text-5xl lg:text-5xl font-bold leading-tight mb-6 text-foreground">
-              {t("hero.title")}
-            </h1>
+                                "& .dot-bl": {
+                                    position: "absolute",
+                                    width: 6,
+                                    height: 6,
+                                    backgroundColor: "#16A34A",
+                                    borderRadius: "50%",
+                                    bottom: "-3px",
+                                    left: "-3px",
+                                },
+                                "& .dot-br": {
+                                    position: "absolute",
+                                    width: 6,
+                                    height: 6,
+                                    backgroundColor: "#16A34A",
+                                    borderRadius: "50%",
+                                    bottom: "-3px",
+                                    right: "-3px",
+                                },
+                            }}
+                        >
+                            K-TECH POS
+                            <Box className="dot-bl" />
+                            <Box className="dot-br" />
+                        </Box>
+                        {t("hero.title")}
+                    </Typography>
 
-            <p className="text-md md:text-md text-muted-foreground mb-6 max-w-xl leading-relaxed">
-              {t("hero.subtitle")}
-            </p>
+                    <Typography
+                        sx={{
+                            mt: 2,
+                            color: "text.secondary",
+                            fontSize: { xs: 14, sm: 16, md: 18 },
+                            maxWidth: 650,
+                            mx: "auto",
+                        }}
+                    >
+                        {t("hero.subtitle")}
+                    </Typography>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button
-                size="lg"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground text-base px-8 h-12 shadow-lg"
-                onClick={() =>
-                  document
-                    .querySelector("#demo")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                {t("hero.cta1")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+                    <Box
+                        sx={{
+                            mt: 4,
+                            display: "flex",
+                            justifyContent: "center",
+                        }}
+                    >
+                        <Box
+                            sx={{
+                                display: "flex",
+                                gap: 2,
+                                flexDirection: { xs: "column", sm: "row" },
+                                width: { xs: "100%", sm: "auto" },
+                                maxWidth: 420,
+                            }}
+                        >
+                            <Button className="h-12 w-full sm:w-auto px-6 shadow-md text-md">
+                                {t("hero.cta1")}
+                                <ArrowRight className="ml-2 h-4 w-4" />
+                            </Button>
 
-              <Button
-                size="lg"
-                variant="outline"
-                className="text-base px-8 h-12 border-border hover:bg-muted"
-              >
-                <Play className="mr-2 h-5 w-5" />
-                {t("hero.cta2")}
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
+                            <Button variant="outline" className="h-12 w-full sm:w-auto px-6 text-md">
+                                <Play className="mr-2 h-4 w-4" />
+                                {t("hero.cta2")}
+                            </Button>
+                        </Box>
+                    </Box>
+                </Box>
+
+                <Box
+                    sx={{
+                        mt: { xs: 2, md: 4 },
+                        display: "grid",
+                        gap: { xs: 2, md: 3 },
+                        gridTemplateColumns: {
+                            xs: "1fr",
+                            sm: "1fr 1fr",
+                            md: "1.2fr 2fr 1fr",
+                        },
+                        alignItems: "stretch",
+                    }}
+                >
+                    {images.map((src, index) => (
+                        <Box
+                            key={index}
+                            sx={{
+                                overflow: "hidden",
+                                borderRadius: "20px",
+
+                                height:
+                                    index === 1
+                                        ? { xs: 240, sm: 260, md: 320 }
+                                        : { xs: 260, sm: 300, md: 380 },
+
+                                transform:
+                                    index === 1
+                                        ? { xs: "none", md: "translateY(40px)" }
+                                        : "none",
+
+                                boxShadow:
+                                    index === 1
+                                        ? "0 8px 25px rgba(0,0,0,0.1)"
+                                        : "0 20px 40px rgba(0,0,0,0.15)",
+
+                                transition: "0.3s",
+                            }}
+                        >
+                            <Box
+                                component="img"
+                                src={src}
+                                alt="POS"
+                                sx={{
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover",
+                                    objectPosition:
+                                        index === 0
+                                            ? "center 20%"
+                                            : index === 1
+                                                ? "center 30%"
+                                                : "center 35%",
+                                    transition: "0.4s ease",
+                                    "&:hover": {
+                                        transform: "scale(1.04)",
+                                    },
+                                }}
+                            />
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
+        </Box>
+    );
 };
 
 export default HeroSection;
