@@ -1,0 +1,78 @@
+replicaCount: 1
+
+image:
+    repository: registry.insight360.tech/pos-app/pos-landing
+    tag: 'latest'
+    pullPolicy: IfNotPresent
+
+imagePullSecrets:
+    - name: harbor-secret
+
+nameOverride: ''
+fullnameOverride: ''
+
+serviceAccount:
+    create: true
+    annotations: {}
+    name: ''
+
+podAnnotations: {}
+podSecurityContext: {}
+securityContext: {}
+
+service:
+    type: ClusterIP
+    port: 80
+    targetPort: 80
+
+ingress:
+    enabled: true
+    className: traefik
+    annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-prod
+    hosts:
+        - host: pos.k-tech.uz
+          paths:
+              - path: /
+                pathType: Prefix
+    tls:
+        - secretName: pos-landing-tls
+          hosts:
+              - pos.k-tech.uz
+
+resources:
+    requests:
+        cpu: 25m
+        memory: 32Mi
+    limits:
+        cpu: 100m
+        memory: 64Mi
+
+autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 80
+
+livenessProbe:
+    httpGet:
+        path: /
+        port: http
+    initialDelaySeconds: 10
+    periodSeconds: 30
+    timeoutSeconds: 3
+    failureThreshold: 3
+
+readinessProbe:
+    httpGet:
+        path: /
+        port: http
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+env: {}
