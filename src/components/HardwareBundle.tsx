@@ -14,7 +14,7 @@ const HardwareBundle = () => {
     ];
 
     return (
-        <Box sx={{ position: "relative", overflow: "hidden" }}>
+        <Box id={'hardware'} sx={{ position: "relative", overflow: "hidden" }}>
 
             <Box
                 sx={{

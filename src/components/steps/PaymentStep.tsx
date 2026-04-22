@@ -28,7 +28,6 @@ const PaymentStep = () => {
                     fontSize: 22,
                     fontWeight: 600,
                     mb: 1,
-                    color: "text.primary",
                 }}
             >
                 {t("payment.title")}
@@ -37,7 +36,6 @@ const PaymentStep = () => {
             <Typography
                 sx={{
                     fontSize: 16,
-                    color: "text.secondary",
                     mb: 4,
                 }}
             >
@@ -108,7 +106,6 @@ const PaymentStep = () => {
                             sx={{
                                 fontSize: 15,
                                 fontWeight: 600,
-                                color: selected === p.name ? "#16A34A" : "text.primary",
                                 letterSpacing: 0.2,
                             }}
                         >

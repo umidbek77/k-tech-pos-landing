@@ -124,11 +124,11 @@ const InvoiceStep = ({
         >
             {!invoice ? (
                 <>
-                    <Typography sx={{ fontSize: 26, fontWeight: 700, mb: 1, color: "text.primary" }}>
+                    <Typography sx={{ fontSize: 26, fontWeight: 700, mb: 1 }}>
                         {t("invoice.activateTitle")}
                     </Typography>
 
-                    <Typography sx={{ fontSize: 15, mb: 2, color: "text.secondary" }}>
+                    <Typography sx={{ fontSize: 15, mb: 2 }}>
                         {t("invoice.activateDesc")}
                     </Typography>
 
@@ -165,7 +165,7 @@ const InvoiceStep = ({
                         </Typography>
                     </Box>
 
-                    <Typography sx={{ mb: 3, color: "text.secondary" }}>
+                    <Typography sx={{ mb: 3, fontSize:15 }}>
                         {t("invoice.createdDesc")}
                     </Typography>
 

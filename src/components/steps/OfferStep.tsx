@@ -26,7 +26,6 @@ const OfferStep = ({ onNext }: { onNext: () => void }) => {
                         fontSize: 26,
                         fontWeight: 600,
                         mb: 1,
-                        color: "text.primary",
                     }}
                 >
                     {t("offer.title")}
@@ -36,7 +35,6 @@ const OfferStep = ({ onNext }: { onNext: () => void }) => {
                     sx={{
                         fontSize: 16,
                         mb: 3,
-                        color: "text.secondary",
                     }}
                 >
                     {t("offer.desc")}
@@ -83,7 +81,6 @@ const OfferStep = ({ onNext }: { onNext: () => void }) => {
                     <Typography
                         sx={{
                             fontSize: 16,
-                            color: "text.primary",
                         }}
                     >
                         {t("offer.accept")}
