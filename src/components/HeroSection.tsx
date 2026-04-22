@@ -95,7 +95,6 @@ const HeroSection = () => {
                     <Typography
                         sx={{
                             mt: 2,
-                            color: "text.secondary",
                             fontSize: { xs: 14, sm: 16, md: 18 },
                             maxWidth: 650,
                             mx: "auto",
