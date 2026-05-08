@@ -3,6 +3,7 @@ import {Box, Button, InputAdornment, TextField, Typography} from "@mui/material"
 import {Building2, MapPin, Phone, User} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 import {z} from "zod";
+import { generateRequestSignature } from "@/lib/signature";
 
 const FormStep = ({
                       onNext,
@@ -104,6 +105,12 @@ const FormStep = ({
         setErrors({});
         setLoading(true);
 
+        const { signature, timestamp } =
+            await generateRequestSignature(
+                form.fullName,
+                form.phoneNumber
+            );
+
         try {
             const check = await checkPhone(form.phoneNumber);
 
@@ -119,6 +126,10 @@ const FormStep = ({
                     headers: {
                         "Content-Type": "application/json",
                         lang: mapLang(),
+                        "X-Signature": signature,
+                        "X-Timestamp": String(timestamp),
+                        "X-Full-Name": form.fullName,
+                        "X-Phone-Number": form.phoneNumber,
                     },
                     body: JSON.stringify(form),
                 }
