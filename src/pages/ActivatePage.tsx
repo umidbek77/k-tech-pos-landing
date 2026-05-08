@@ -13,6 +13,7 @@ const ActivatePage = () => {
     const { t } = useLanguage();
     const [activeStep, setActiveStep] = useState(0);
     const [tenantId, setTenantId] = useState<number | null>(null);
+    const [invoiceId, setInvoiceId] = useState<number | null>(null);
 
     const [searchParams] = useSearchParams();
     const planId = Number(searchParams.get("planId"));
@@ -28,7 +29,7 @@ const ActivatePage = () => {
         <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
             <Header />
 
-            <Box sx={{ flex: 1, py: 10 }}>
+            <Box sx={{ flex: 1, py: 12 }}>
                 <Box sx={{ maxWidth: 900, mx: "auto", px: 2 }}>
                     <Typography
                         sx={{ fontSize: 32, fontWeight: 700, textAlign: "center", mb: 3 }}
@@ -81,7 +82,7 @@ const ActivatePage = () => {
                     </Stepper>
 
                     {activeStep > 0 && (
-                        <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 1 }}>
+                        <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 2 }}>
                             <Button
                                 onClick={() => setActiveStep((prev) => prev - 1)}
                                 sx={{
@@ -106,8 +107,9 @@ const ActivatePage = () => {
 
                     {activeStep === 1 && (
                         <FormStep
-                            onNext={(id: number) => {
+                            onNext={(id: number, existingInvoiceId?: number) => {
                                 setTenantId(id);
+                                setInvoiceId(existingInvoiceId ?? null);
                                 setActiveStep(2);
                             }}
                         />
@@ -117,6 +119,8 @@ const ActivatePage = () => {
                         <InvoiceStep
                             tenantId={tenantId}
                             planId={planId}
+                            invoiceId={invoiceId}
+                            setInvoiceId={setInvoiceId}
                             onNext={() => setActiveStep(3)}
                         />
                     )}
