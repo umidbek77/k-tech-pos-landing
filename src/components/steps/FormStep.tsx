@@ -4,7 +4,11 @@ import {Building2, MapPin, Phone, User} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 import {z} from "zod";
 
-const FormStep = ({ onNext }: { onNext: (tenantId: number) => void }) => {
+const FormStep = ({
+                      onNext,
+                  }: {
+    onNext: (tenantId: number, invoiceId?: number) => void;
+}) => {
     const { t, lang } = useLanguage();
 
     const [form, setForm] = useState({
@@ -78,7 +82,7 @@ const FormStep = ({ onNext }: { onNext: (tenantId: number) => void }) => {
             setCheckingPhone(false);
 
             if (data?.tenantId) {
-                onNext(data.tenantId);
+                onNext(data.tenantId, data.invoiceId);
             }
         }, 600);
 
@@ -104,7 +108,7 @@ const FormStep = ({ onNext }: { onNext: (tenantId: number) => void }) => {
             const check = await checkPhone(form.phoneNumber);
 
             if (check?.tenantId) {
-                onNext(check.tenantId);
+                onNext(check.tenantId, check.invoiceId);
                 return;
             }
 

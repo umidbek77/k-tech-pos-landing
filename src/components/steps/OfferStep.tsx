@@ -15,10 +15,13 @@ const OfferStep = ({ onNext }: { onNext: () => void }) => {
                 sx={{
                     borderRadius: 3,
                     p: 4,
-                    border: "1px solid",
+                    border: "1.5px solid #E5E7EB",
                     borderColor: "divider",
                     background: "background.paper",
                     boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+                    "&:hover": {
+                        background: "rgb(7 17 13 / 0,08)",
+                    },
                 }}
             >
                 <Typography

@@ -1,5 +1,5 @@
-import {useState} from "react";
-import {Box, Button, Chip, CircularProgress, Divider, Typography,} from "@mui/material";
+import {useEffect, useState} from "react";
+import {Box, Button, Chip, CircularProgress, Typography,} from "@mui/material";
 import {CheckCircle2} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 
@@ -25,10 +25,14 @@ type PaymentStatus =
 const InvoiceStep = ({
                          tenantId,
                          planId,
+                         invoiceId,
+                         setInvoiceId,
                          onNext,
                      }: {
     tenantId: number;
     planId: number;
+    invoiceId?: number | null;
+    setInvoiceId: (id: number) => void;
     onNext: () => void;
 }) => {
     const { t, lang } = useLanguage();
@@ -65,6 +69,37 @@ const InvoiceStep = ({
                 return "#6B7280";
         }
     };
+
+    useEffect(() => {
+        const loadExistingInvoice = async () => {
+            if (!invoiceId) return;
+
+            setLoading(true);
+
+            try {
+                const res = await fetch(
+                    `https://api.pos.k-tech.uz/api/v1/invoices/${invoiceId}`,
+                    {
+                        headers: {
+                            lang: mapLang(),
+                        },
+                    }
+                );
+
+                if (!res.ok) throw new Error();
+
+                const data = await res.json();
+
+                setInvoice(data);
+            } catch {
+                setError(t("invoice.error"));
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadExistingInvoice();
+    }, [invoiceId]);
 
     const handleCreate = async () => {
         if (!planId || !tenantId) return;
@@ -104,6 +139,7 @@ const InvoiceStep = ({
             const full = await res2.json();
 
             setInvoice(full);
+            setInvoiceId(full.id);
         } catch (e) {
             setError(t("invoice.error"));
         } finally {
@@ -141,7 +177,7 @@ const InvoiceStep = ({
                     <Button
                         fullWidth
                         onClick={handleCreate}
-                        disabled={loading}
+                        disabled={loading || !!invoiceId}
                         sx={{
                             height: 50,
                             background: "#16A34A",
