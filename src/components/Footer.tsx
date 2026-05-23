@@ -1,10 +1,11 @@
 import {useLanguage} from "@/contexts/LanguageContext";
+import { useTheme } from "next-themes";
 import {Instagram, Mail, MapPin, Phone, Send, Youtube,} from "lucide-react";
 import {Box, Typography} from "@mui/material";
 
 const Footer = () => {
     const { t } = useLanguage();
-
+    const { theme } = useTheme();
     const scrollTo = (href: string) => {
         document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     };
@@ -45,12 +46,39 @@ const Footer = () => {
                                 cursor: "pointer",
                             }}
                         >
-                            <Typography sx={{ fontWeight: 700, fontSize: { xs: 26, md: 34 } }}>
-                                K-TECH{" "}
-                                <Box component="span" sx={{ color: "#45af74" }}>
-                                    POS
-                                </Box>
-                            </Typography>
+                            <>
+                                <Box
+                                    component="img"
+                                    src={
+                                        theme === "dark"
+                                            ? "/logo-dark.svg"
+                                            : "/logo-light.svg"
+                                    }
+                                    alt="K-Tech POS"
+                                    sx={{
+                                        display: { xs: "none", sm: "block" },
+                                        height: 48,
+                                        width: "auto",
+                                        objectFit: "contain",
+                                    }}
+                                />
+
+                                <Box
+                                    component="img"
+                                    src={
+                                        theme === "dark"
+                                            ? "/sm-logo-light.svg"
+                                            : "/sm-logo.svg"
+                                    }
+                                    alt="K-Tech POS"
+                                    sx={{
+                                        display: { xs: "block", sm: "none" },
+                                        height: 38,
+                                        width: "auto",
+                                        objectFit: "contain",
+                                    }}
+                                />
+                            </>
                         </Box>
 
                         <Typography

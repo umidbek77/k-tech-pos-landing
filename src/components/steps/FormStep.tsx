@@ -1,8 +1,16 @@
 import {useEffect, useState} from "react";
-import {Box, Button, InputAdornment, TextField, Typography} from "@mui/material";
+import {Box, Button, InputAdornment, TextField, Typography, MenuItem,} from "@mui/material";
 import {Building2, MapPin, Phone, User} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
+import { generateSignature } from "@/lib/signature.ts";
 import {z} from "zod";
+
+interface Country {
+    id: number;
+    name: string;
+    countryCode: string;
+    phonePrefix: string;
+}
 
 const FormStep = ({
                       onNext,
@@ -23,11 +31,13 @@ const FormStep = ({
         mfo: "",
         receiptHeader: "",
         receiptFooter: "",
+        countryId: "",
     });
 
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [loading, setLoading] = useState(false);
     const [checkingPhone, setCheckingPhone] = useState(false);
+    const [countries, setCountries] = useState<Country[]>([]);
 
     const schema = z.object({
         fullName: z.string().min(2),
@@ -42,6 +52,7 @@ const FormStep = ({
         mfo: z.string().optional(),
         receiptHeader: z.string().optional(),
         receiptFooter: z.string().optional(),
+        countryId: z.string().min(1),
     });
 
     const mapLang = () => {
@@ -68,6 +79,40 @@ const FormStep = ({
             return null;
         }
     };
+
+    const loadCountries = async () => {
+        try {
+            const res = await fetch(
+                "https://api.pos.k-tech.uz/api/v1/countries?page=0&size=100",
+                {
+                    headers: {
+                        lang: mapLang(),
+                    },
+                }
+            );
+
+            if (!res.ok) return;
+            const data = await res.json();
+            const content = data?.content ?? data ?? [];
+            setCountries(content);
+            const uzbekistan = content.find(
+                (c: Country) => c.countryCode === "UZ"
+            );
+
+            if (uzbekistan) {
+                setForm((prev) => ({
+                    ...prev,
+                    countryId: String(uzbekistan.id),
+                }));
+            }
+        } catch (e) {
+            console.error(e);
+        }
+    };
+
+    useEffect(() => {
+        loadCountries();
+    }, []);
 
     useEffect(() => {
         const phone = form.phoneNumber;
@@ -112,15 +157,25 @@ const FormStep = ({
                 return;
             }
 
+            const timestamp = Date.now();
+            const dataToSign = `${form.fullName}|${form.phoneNumber}`;
+            const signature = await generateSignature(
+                dataToSign,
+                timestamp
+            );
+
             const res = await fetch(
-                "https://api.pos.k-tech.uz/api/v1/contract-applications/contract-with-tenant",
+                `https://api.pos.k-tech.uz/api/v1/contract-applications/contract-with-tenant?timestamp=${timestamp}&signature=${encodeURIComponent(signature)}`,
                 {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                         lang: mapLang(),
                     },
-                    body: JSON.stringify(form),
+                    body: JSON.stringify({
+                        ...form,
+                        countryId: Number(form.countryId),
+                    }),
                 }
             );
 
@@ -233,13 +288,42 @@ const FormStep = ({
                     }}
                 />
 
+                <TextField
+                    select
+                    placeholder="Country"
+                    value={form.countryId}
+                    onChange={(e) => handleChange("countryId", e.target.value)}
+                    error={!!errors.countryId}
+                    sx={inputSx}
+                >
+                    {countries.map((country) => (
+                        <MenuItem
+                            key={country.id}
+                            value={String(country.id)}
+                        >
+                            {country.name} ({country.phonePrefix})
+                        </MenuItem>
+                    ))}
+                </TextField>
+
                 <TextField placeholder="@username" value={form.telegramNick} onChange={(e) => handleChange("telegramNick", e.target.value)} sx={inputSx} />
                 <TextField placeholder={t("form.inn")} value={form.inn} onChange={(e) => handleChange("inn", e.target.value)} sx={inputSx} />
                 <TextField placeholder={t("form.bankAccount")} value={form.bankAccount} onChange={(e) => handleChange("bankAccount", e.target.value)} sx={inputSx} />
                 <TextField placeholder={t("form.mfo")} value={form.mfo} onChange={(e) => handleChange("mfo", e.target.value)} sx={inputSx} />
 
-                <TextField multiline rows={2} placeholder={t("form.receiptHeader")} value={form.receiptHeader} onChange={(e) => handleChange("receiptHeader", e.target.value)} sx={inputSx} />
-                <TextField multiline rows={2} placeholder={t("form.receiptFooter")} value={form.receiptFooter} onChange={(e) => handleChange("receiptFooter", e.target.value)} sx={inputSx} />
+                <TextField multiline rows={1} placeholder={t("form.receiptHeader")} value={form.receiptHeader} onChange={(e) => handleChange("receiptHeader", e.target.value)} sx={inputSx} />
+                <TextField
+                    fullWidth
+                    multiline
+                    rows={2}
+                    placeholder={t("form.receiptFooter")}
+                    value={form.receiptFooter}
+                    onChange={(e) => handleChange("receiptFooter", e.target.value)}
+                    sx={{
+                        ...inputSx,
+                        gridColumn: "1 / -1",
+                    }}
+                />
 
                 <Box sx={{ gridColumn: "1 / -1" }}>
                     <TextField

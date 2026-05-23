@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import {Box, Button, Chip, CircularProgress, Typography,} from "@mui/material";
 import {CheckCircle2} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
+import { generateSignature } from "@/lib/signature.ts";
 
 interface InvoiceResult {
     id: number;
@@ -108,8 +109,15 @@ const InvoiceStep = ({
         setError("");
 
         try {
+            const timestamp = Date.now();
+            const dataToSign = `${tenantId}|${planId}`;
+            const signature = await generateSignature(
+                dataToSign,
+                timestamp
+            );
+
             const res = await fetch(
-                "https://api.pos.k-tech.uz/api/v1/invoices",
+                `https://api.pos.k-tech.uz/api/v1/invoices/create-for-user?timestamp=${timestamp}&signature=${encodeURIComponent(signature)}`,
                 {
                     method: "POST",
                     headers: {

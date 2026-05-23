@@ -46,11 +46,27 @@ const Header = () => {
                 <Link
                     to="/"
                     onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="flex items-center gap-2 font-bold text-4xl tracking-tight group"
+                    className="flex items-center shrink-0"
                 >
-                    <span className="text-foreground">
-                        K-TECH <span className="text-primary">POS</span>
-                    </span>
+                    <img
+                        src={
+                            theme === "dark"
+                                ? "/logo-dark.svg"
+                                : "/logo-light.svg"
+                        }
+                        alt="K-Tech POS"
+                        className="hidden sm:block h-11 w-auto object-contain"
+                    />
+
+                    <img
+                        src={
+                            theme === "dark"
+                                ? "/sm-logo-light.svg"
+                                : "/sm-logo.svg"
+                        }
+                        alt="K-Tech POS"
+                        className="block sm:hidden h-10 w-auto object-contain"
+                    />
                 </Link>
 
                 <nav className="hidden lg:flex items-center gap-6">
@@ -58,7 +74,7 @@ const Header = () => {
                         <button
                             key={item.href}
                             onClick={() => scrollTo(item.href)}
-                            className="relative text-lg font-medium text-muted-foreground hover:text-foreground transition-colors after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all hover:after:w-full"
+                            className="relative text-md font-medium text-muted-foreground hover:text-foreground transition-colors after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all hover:after:w-full"
                         >
                             {item.label}
                         </button>
