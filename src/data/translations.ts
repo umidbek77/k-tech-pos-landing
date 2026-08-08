@@ -13,7 +13,8 @@ export type TranslationKey =
   | 'compare.title' | 'compare.speed' | 'compare.accuracy' | 'compare.growth' | 'compare.manual' | 'compare.ktech'
   | 'pricing.title' | 'pricing.note' | 'pricing.start' | 'pricing.business' | 'pricing.enterprise'
   | 'pricing.startPrice' | 'pricing.businessPrice' | 'pricing.enterprisePrice'
-  | 'pricing.startDesc' | 'pricing.businessDesc' | 'pricing.enterpriseDesc'
+  | 'pricing.startDesc' | 'pricing.businessDesc' | 'pricing.enterpriseDesc'| 'pricing.popular' | 'pricing.forMonths' | 'pricing.currency'
+    | 'pricing.pos' | 'pricing.users' | 'pricing.warehouses' | 'pricing.graceDays' | 'pricing.defaultDesc'
   | 'pricing.start.f1' | 'pricing.start.f2' | 'pricing.start.f3' | 'pricing.start.f4'
   | 'pricing.start.f5' | 'pricing.business.f1'| 'pricing.business.f2' | 'pricing.business.f3' | 'pricing.business.f4' | 'pricing.business.f5' | 'pricing.business.f6' | 'pricing.business.f7' | 'pricing.enterprise.f1' | 'pricing.enterprise.f2' | 'pricing.enterprise.f3' | 'pricing.enterprise.f4' | 'pricing.enterprise.f5' | 'pricing.enterprise.f6' | 'pricing.enterprise.f7'
   | 'social.badge'
@@ -58,7 +59,8 @@ export type TranslationKey =
     | 'common.next'
     | 'form.title' | 'form.name' | 'form.phone' | 'form.address' | 'form.note' | 'form.loading'
     | 'form.tenantName' | 'form.inn' | 'form.bankAccount' | 'form.mfo'
-    | 'form.receiptHeader' | 'form.receiptFooter' | 'form.tenantInfo'
+    | 'form.receiptHeader' | 'form.receiptFooter' | 'form.tenantInfo'| 'form.smsSend' | 'form.smsEnterCode' | 'form.smsTimeLeft'
+    | 'form.smsVerified' | 'form.smsVerifyNotice' | 'form.checking'
     | 'activate.title'
     | 'activate.step1'
     | 'activate.step2'
@@ -144,6 +146,14 @@ export const translations: Translations = {
     'pricing.startDesc': "Kichik do'konlar uchun",
     'pricing.businessDesc': 'Supermarketlar uchun',
     'pricing.enterpriseDesc': 'Chakana savdo tarmoqlari uchun',
+    'pricing.popular': 'Eng mashhur',
+    'pricing.forMonths': 'oy uchun',
+    'pricing.currency': 'so’m',
+    'pricing.pos': 'ta POS kassa',
+    'pricing.users': 'ta foydalanuvchi',
+    'pricing.warehouses': 'ta omborxona',
+    'pricing.graceDays': 'kun imtiyozli davr (Grace period)',
+    'pricing.defaultDesc': 'Barcha asosiy imkoniyatlar',
     'pricing.start.f1': '1 ta terminal',
     'pricing.start.f2': 'Asosiy hisobotlar',
     'pricing.start.f3': '1 kassa terminali',
@@ -248,6 +258,12 @@ export const translations: Translations = {
     'form.mfo': 'MFO',
     'form.receiptHeader': 'Chek sarlavhasi',
     'form.receiptFooter': 'Chek pastki matni',
+    'form.smsSend': "SMS jo'natish",
+    'form.smsEnterCode': 'SMS kodini kiriting',
+    'form.smsTimeLeft': 'Vaqt qoldi',
+    'form.smsVerified': 'Telefon raqam muvaffaqiyatli tasdiqlandi!',
+    'form.smsVerifyNotice': 'Davom etish uchun telefon raqamingizni SMS orqali tasdiqlang.',
+    'form.checking': 'Tekshirilmoqda...',
     'activate.title': 'Faollashtirish',
     'activate.step1': 'Oferta',
     'activate.step2': 'Ma’lumot',
@@ -345,6 +361,14 @@ export const translations: Translations = {
     'pricing.startDesc': 'Для небольших магазинов',
     'pricing.businessDesc': 'Для супермаркетов',
     'pricing.enterpriseDesc': 'Для розничных сетей',
+    'pricing.popular': 'Популярный',
+    'pricing.forMonths': 'мес.',
+    'pricing.currency': 'сум',
+    'pricing.pos': 'POS касс',
+    'pricing.users': 'пользователей',
+    'pricing.warehouses': 'складов',
+    'pricing.graceDays': 'дней льготного периода (Grace period)',
+    'pricing.defaultDesc': 'Все основные возможности',
     'pricing.start.f1': '1 терминал',
     'pricing.start.f2': 'Основные отчёты',
     'pricing.start.f3': '1 кассовый терминал',
@@ -449,6 +473,12 @@ export const translations: Translations = {
     'form.mfo': 'МФО',
     'form.receiptHeader': 'Заголовок чека',
     'form.receiptFooter': 'Нижний текст чека',
+    'form.smsSend': 'Отправить SMS',
+    'form.smsEnterCode': 'Введите код из SMS',
+    'form.smsTimeLeft': 'Осталось времени',
+    'form.smsVerified': 'Номер телефона успешно подтвержден!',
+    'form.smsVerifyNotice': 'Для продолжения подтвердите номер телефона через SMS.',
+    'form.checking': 'Проверка...',
     'activate.title': 'Активация',
     'activate.step1': 'Оферта',
     'activate.step2': 'Данные',
@@ -546,6 +576,14 @@ export const translations: Translations = {
     'pricing.startDesc': 'For small shops',
     'pricing.businessDesc': 'For supermarkets',
     'pricing.enterpriseDesc': 'For retail chains',
+    'pricing.popular': 'Most Popular',
+    'pricing.forMonths': 'months',
+    'pricing.currency': 'UZS',
+    'pricing.pos': 'POS registers',
+    'pricing.users': 'users',
+    'pricing.warehouses': 'warehouses',
+    'pricing.graceDays': 'days grace period',
+    'pricing.defaultDesc': 'All basic features',
     'pricing.start.f1': '1 terminal',
     'pricing.start.f2': 'Basic reports',
     'pricing.start.f3': '1 POS terminal',
@@ -650,6 +688,12 @@ export const translations: Translations = {
     'form.mfo': 'MFO',
     'form.receiptHeader': 'Receipt header',
     'form.receiptFooter': 'Receipt footer',
+    'form.smsSend': 'Send SMS',
+    'form.smsEnterCode': 'Enter SMS code',
+    'form.smsTimeLeft': 'Time left',
+    'form.smsVerified': 'Phone number successfully verified!',
+    'form.smsVerifyNotice': 'Please verify your phone number via SMS to continue.',
+    'form.checking': 'Checking...',
     'activate.title': 'Activation',
     'activate.step1': 'Offer',
     'activate.step2': 'Information',

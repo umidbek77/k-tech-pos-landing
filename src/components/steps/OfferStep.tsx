@@ -142,7 +142,7 @@ const OfferStep = ({ onNext }: { onNext: () => void }) => {
 
                 <DialogContent sx={{ p: 0 }}>
                     <iframe
-                        src="/offer.pdf"
+                        src="offer.pdf"
                         width="100%"
                         height="600px"
                         style={{ border: "none" }}

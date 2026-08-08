@@ -125,7 +125,7 @@ const ActivatePage = () => {
                         />
                     )}
 
-                    {activeStep === 3 && <PaymentStep />}
+                    {activeStep === 3 && <PaymentStep invoiceId={invoiceId} />}
                 </Box>
             </Box>
 
