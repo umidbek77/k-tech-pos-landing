@@ -22,8 +22,12 @@ interface Country {
     phonePrefix: string;
 }
 
-const FormStep = ({onNext,}: {
-    onNext: (tenantId: number, invoiceId?: number) => void;
+const FormStep = ({ onNext }: {
+    onNext: (
+        tenantId: number,
+        existingInvoiceId?: number,
+        contractData?: { fullName: string; telegramNick?: string }
+    ) => void;
 }) => {
     const { t, lang } = useLanguage();
 
@@ -164,7 +168,10 @@ const FormStep = ({onNext,}: {
             setCheckingPhone(false);
 
             if (data?.tenantId) {
-                onNext(data.tenantId, data.invoiceId);
+                onNext(data.tenantId, data.invoiceId, {
+                    fullName: form.fullName || data.fullName || "",
+                    telegramNick: form.telegramNick || data.telegramNick || "",
+                });
             }
         }, 600);
 
@@ -185,7 +192,7 @@ const FormStep = ({onNext,}: {
 
         try {
             const timestamp = Date.now();
-            const dataToSign = `${form.fullName}|${form.phoneNumber}`;
+            const dataToSign = form.phoneNumber;
             const signature = await generateSignature(dataToSign, timestamp);
 
             const res = await fetch(
@@ -290,7 +297,10 @@ const FormStep = ({onNext,}: {
             const check = await checkPhone(form.phoneNumber);
 
             if (check?.tenantId) {
-                onNext(check.tenantId, check.invoiceId);
+                onNext(check.tenantId, check.invoiceId, {
+                    fullName: form.fullName,
+                    telegramNick: form.telegramNick,
+                });
                 return;
             }
 
@@ -318,7 +328,10 @@ const FormStep = ({onNext,}: {
             if (!res.ok) throw new Error();
 
             const data = await res.json();
-            onNext(data.tenantId);
+            onNext(data.tenantId, undefined, {
+                fullName: form.fullName,
+                telegramNick: form.telegramNick,
+            });
         } catch {
             alert(t("invoice.error"));
         } finally {

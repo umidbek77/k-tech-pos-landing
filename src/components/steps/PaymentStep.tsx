@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Box, CircularProgress, FormHelperText, Typography} from "@mui/material";
+import {Box, Button, CircularProgress, FormHelperText, Typography} from "@mui/material";
 import {useLanguage} from "@/contexts/LanguageContext";
 
 const payments = [
@@ -10,9 +10,10 @@ const payments = [
 
 interface PaymentStepProps {
     invoiceId?: number | null;
+    onNext?: () => void;
 }
 
-const PaymentStep = ({ invoiceId }: PaymentStepProps) => {
+const PaymentStep = ({ invoiceId, onNext }: PaymentStepProps) => {
     const { t, lang } = useLanguage();
     const [selected, setSelected] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
@@ -190,6 +191,26 @@ const PaymentStep = ({ invoiceId }: PaymentStepProps) => {
                     );
                 })}
             </Box>
+
+            {onNext && (
+                <Button
+                    fullWidth
+                    onClick={onNext}
+                    sx={{
+                        mt: 4,
+                        height: 48,
+                        background: "#16A34A",
+                        color: "#fff",
+                        fontWeight: 600,
+                        fontSize: 16,
+                        "&:hover": {
+                            background: "#15803D",
+                        },
+                    }}
+                >
+                    {t("common.next")}
+                </Button>
+            )}
         </Box>
     );
 };

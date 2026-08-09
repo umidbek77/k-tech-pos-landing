@@ -79,6 +79,10 @@ export type TranslationKey =
     | 'invoice.status.SUCCESS'
     |'invoice.activateDesc' |'invoice.activateBtn'|'invoice.invoiceNumber'|'invoice.activateTitle'|'common.back'
     |"support.subtitle"
+    | 'register.title' | 'register.subtitle' | 'register.username'
+    | 'register.password' | 'register.confirmPassword' | 'register.role'
+    | 'register.submit' | 'register.success' | 'register.successDesc'
+    | 'register.passwordMismatch' | 'register.loginBtn'
 type Translations = Record<string, Record<TranslationKey, string>>;
 
 export const translations: Translations = {
@@ -295,7 +299,18 @@ export const translations: Translations = {
     'invoice.status.PENDING': 'Kutilmoqda',
     'invoice.status.SUCCESS': 'Muvaffaqiyatli',
     'common.back': 'Orqaga',
-    "support.subtitle": "Savollaringiz bo‘lsa, biz sizga tez va qulay tarzda yordam berishga tayyormiz."
+    "support.subtitle": "Savollaringiz bo‘lsa, biz sizga tez va qulay tarzda yordam berishga tayyormiz.",
+    'register.title': 'Foydalanuvchi hisobini yaratish',
+    'register.subtitle': 'Tizimga kirish uchun admin hisobingizni sozlang',
+    'register.username': 'Foydalanuvchi nomi (Username)',
+    'register.password': 'Parol',
+    'register.confirmPassword': 'Parolni tasdiqlang',
+    'register.role': 'Rol',
+    'register.submit': 'Hisobni yaratish',
+    'register.success': 'Hisobingiz muvaffaqiyatli yaratildi!',
+    'register.successDesc': 'Endi yaratilgan foydalanuvchi nomi va parol bilan tizimga kirishingiz mumkin.',
+    'register.passwordMismatch': 'Kiritilgan parollar mos kelmadi!',
+    'register.loginBtn': 'Tizimga kirish',
   },
   ru: {
     'nav.features': 'Возможности',
@@ -510,7 +525,18 @@ export const translations: Translations = {
     'invoice.status.PENDING': 'В ожидании',
     'invoice.status.SUCCESS': 'Успешно',
     'common.back': 'Назад',
-    "support.subtitle": "Если у вас есть вопросы, мы готовы быстро и удобно помочь вам."
+    "support.subtitle": "Если у вас есть вопросы, мы готовы быстро и удобно помочь вам.",
+    'register.title': 'Создание учетной записи',
+    'register.subtitle': 'Настройте административный аккаунт для входа в систему',
+    'register.username': 'Имя пользователя (Username)',
+    'register.password': 'Пароль',
+    'register.confirmPassword': 'Подтвердите пароль',
+    'register.role': 'Роль',
+    'register.submit': 'Создать аккаунт',
+    'register.success': 'Учетная запись успешно создана!',
+    'register.successDesc': 'Теперь вы можете войти в систему с созданным именем пользователя и паролем.',
+    'register.passwordMismatch': 'Введенные пароли не совпадают!',
+    'register.loginBtn': 'Войти в систему',
   },
   en: {
     'nav.features': 'WhyUs',
@@ -725,6 +751,17 @@ export const translations: Translations = {
     'invoice.status.PENDING': 'Pending',
     'invoice.status.SUCCESS': 'Success',
     'common.back': 'Back',
-    "support.subtitle": "If you have any questions, we’re ready to assist you quickly and conveniently."
+    "support.subtitle": "If you have any questions, we’re ready to assist you quickly and conveniently.",
+    'register.title': 'Create User Account',
+    'register.subtitle': 'Set up your admin account to log into the system',
+    'register.username': 'Username',
+    'register.password': 'Password',
+    'register.confirmPassword': 'Confirm Password',
+    'register.role': 'Role',
+    'register.submit': 'Create Account',
+    'register.success': 'Account created successfully!',
+    'register.successDesc': 'You can now log in to the system using your username and password.',
+    'register.passwordMismatch': 'Passwords do not match!',
+    'register.loginBtn': 'Log In',
   },
 };
