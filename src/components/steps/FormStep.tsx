@@ -108,7 +108,7 @@ const FormStep = ({ onNext }: {
     const checkPhone = async (phone: string) => {
         try {
             const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/contract-applications/check-pending-by-phone?phoneNumber=${phone}`,
+                `https://dev.api.pos.k-tech.uz/api/v1/contract-applications/check-pending-by-phone?phoneNumber=${phone}`,
                 {
                     headers: { lang: mapLang() },
                 }
@@ -124,7 +124,7 @@ const FormStep = ({ onNext }: {
     const loadCountries = async () => {
         try {
             const res = await fetch(
-                "https://api.pos.k-tech.uz/api/v1/countries?page=0&size=100",
+                "https://dev.api.pos.k-tech.uz/api/v1/countries?page=0&size=100",
                 {
                     headers: {
                         lang: mapLang(),
@@ -192,11 +192,11 @@ const FormStep = ({ onNext }: {
 
         try {
             const timestamp = Date.now();
-            const dataToSign = form.phoneNumber;
+            const dataToSign = `${form.phoneNumber}|${timestamp}`;
             const signature = await generateSignature(dataToSign, timestamp);
 
             const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/sms/send?signature=${encodeURIComponent(
+                `https://dev.api.pos.k-tech.uz/api/v1/sms/send?signature=${encodeURIComponent(
                     signature
                 )}&timestamp=${timestamp}`,
                 {
@@ -235,7 +235,7 @@ const FormStep = ({ onNext }: {
         setSmsMessage(null);
 
         try {
-            const res = await fetch(`https://api.pos.k-tech.uz/api/v1/sms/verify`, {
+            const res = await fetch(`https://dev.api.pos.k-tech.uz/api/v1/sms/verify`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -309,7 +309,7 @@ const FormStep = ({ onNext }: {
             const signature = await generateSignature(dataToSign, timestamp);
 
             const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/contract-applications/contract-with-tenant?timestamp=${timestamp}&signature=${encodeURIComponent(
+                `https://dev.api.pos.k-tech.uz/api/v1/contract-applications/contract-with-tenant?timestamp=${timestamp}&signature=${encodeURIComponent(
                     signature
                 )}`,
                 {
