@@ -107,16 +107,23 @@ const FormStep = ({ onNext }: {
 
     const checkPhone = async (phone: string) => {
         try {
+            const params = new URLSearchParams({
+                phoneNumber: phone,
+            });
+
             const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/contract-applications/check-pending-by-phone?phoneNumber=${phone}`,
+                `https://api.pos.k-tech.uz/api/v1/contract-applications/check-pending-by-phone?${params.toString()}`,
                 {
-                    headers: { lang: mapLang() },
+                    headers: {
+                        lang: mapLang(),
+                    },
                 }
             );
 
             if (!res.ok) return null;
             return await res.json();
-        } catch {
+        } catch (error) {
+            console.error("Check phone error:", error);
             return null;
         }
     };
@@ -212,7 +219,10 @@ const FormStep = ({ onNext }: {
                 }
             );
 
-            const data = await res.json();
+            let data: any = null;
+            try {
+                data = await res.json();
+            } catch {}
 
             if (res.ok) {
                 setIsSmsSent(true);
@@ -221,7 +231,8 @@ const FormStep = ({ onNext }: {
                 const errMsg = data?.errorMessage || t("invoice.error");
                 setSmsMessage({ text: errMsg, type: "error" });
             }
-        } catch {
+        } catch (error) {
+            console.error("SMS send error:", error);
             setSmsMessage({ text: t("invoice.error"), type: "error" });
         } finally {
             setSendingSms(false);
@@ -271,13 +282,14 @@ const FormStep = ({ onNext }: {
     };
 
     const handleSubmit = async () => {
-        if (!isPhoneVerified) {
+        // SMS tasdiqlash sharti vaqtincha olib tashlandi
+        /* if (!isPhoneVerified) {
             setSmsMessage({
                 text: t("form.smsVerifyNotice"),
                 type: "error",
             });
             return;
-        }
+        } */
 
         const result = schema.safeParse(form);
 
@@ -608,7 +620,7 @@ const FormStep = ({ onNext }: {
                 <Box sx={{ gridColumn: "1 / -1" }}>
                     <Button
                         fullWidth
-                        disabled={loading || !isPhoneVerified}
+                        disabled={loading}
                         onClick={handleSubmit}
                         sx={{
                             height: 48,
@@ -623,19 +635,6 @@ const FormStep = ({ onNext }: {
                     >
                         {loading ? t("form.loading") : t("common.next")}
                     </Button>
-
-                    {!isPhoneVerified && (
-                        <Typography
-                            sx={{
-                                fontSize: "12px",
-                                color: "text.secondary",
-                                mt: 1,
-                                textAlign: "center",
-                            }}
-                        >
-                            {t("form.smsVerifyNotice")}
-                        </Typography>
-                    )}
                 </Box>
             </Box>
         </Box>
