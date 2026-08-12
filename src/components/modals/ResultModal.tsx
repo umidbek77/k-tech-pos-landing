@@ -1,4 +1,4 @@
-import {Box, Button, Dialog, DialogContent, Typography,} from "@mui/material";
+import {Box, Button, Dialog, DialogContent, Typography} from "@mui/material";
 import {CheckCircle2, XCircle} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 
@@ -22,6 +22,16 @@ const ResultModal = ({open, isSuccess, title, description, onClose, onAction, ac
     const defaultDescription = isSuccess
         ? "Siz yaratgan foydalanuvchi ma'lumotlari ro'yxatdan o'tishda kiritilgan telefon raqamga SMS tarzida jo'natildi."
         : "Foydalanuvchi hisobini yaratishda xatolik yuz berdi. Iltimos, ma'lumotlarni tekshirib qayta urinib ko'ring.";
+
+    const handleButtonClick = () => {
+        if (onAction) {
+            onAction();
+        } else if (isSuccess) {
+            window.location.href = "https://app.pos.k-tech.uz/";
+        } else {
+            onClose();
+        }
+    };
 
     return (
         <Dialog
@@ -58,7 +68,7 @@ const ResultModal = ({open, isSuccess, title, description, onClose, onAction, ac
 
                 <Button
                     fullWidth
-                    onClick={onAction || onClose}
+                    onClick={handleButtonClick}
                     sx={{
                         height: 48,
                         background: isSuccess ? "#16A34A" : "#EF4444",
