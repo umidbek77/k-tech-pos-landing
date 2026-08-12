@@ -1,6 +1,7 @@
-import {useState} from "react";
-import {Box, Button, Step, StepLabel, Stepper, Typography} from "@mui/material";
+import {useEffect, useState} from "react";
+import {Box, Step, StepLabel, Stepper, Typography} from "@mui/material";
 import OfferStep from "@/components/steps/OfferStep";
+import PhoneStep from "@/components/steps/PhoneStep";
 import FormStep from "@/components/steps/FormStep";
 import InvoiceStep from "@/components/steps/InvoiceStep";
 import PaymentStep from "@/components/steps/PaymentStep";
@@ -12,25 +13,60 @@ import {useSearchParams} from "react-router-dom";
 
 const ActivatePage = () => {
     const { t } = useLanguage();
+    const [searchParams] = useSearchParams();
+
     const [activeStep, setActiveStep] = useState(0);
 
-    const [tenantId, setTenantId] = useState<number | null>(null);
-    const [invoiceId, setInvoiceId] = useState<number | null>(null);
+    const [tenantId, setTenantId] = useState<number | null>(() => {
+        const saved = localStorage.getItem("activate_tenant_id");
+        return saved ? Number(saved) : null;
+    });
+
+    const [invoiceId, setInvoiceId] = useState<number | null>(() => {
+        const saved = localStorage.getItem("activate_invoice_id");
+        return saved ? Number(saved) : null;
+    });
+
+    const [phoneNumber, setPhoneNumber] = useState<string>("");
+    const [countryId, setCountryId] = useState<string>("");
+
     const [userInfo, setUserInfo] = useState<{
         fullName: string;
         telegramNick?: string;
-    }>({ fullName: "", telegramNick: "" });
+    }>(() => {
+        const saved = localStorage.getItem("activate_user_info");
+        return saved ? JSON.parse(saved) : { fullName: "", telegramNick: "" };
+    });
 
-    const [searchParams] = useSearchParams();
     const planId = Number(searchParams.get("planId"));
+    const urlStep = searchParams.get("step");
+
+    useEffect(() => {
+        const pendingStep = localStorage.getItem("pending_activate_step");
+        if (urlStep === "5" || pendingStep === "5") {
+            setActiveStep(5);
+            localStorage.removeItem("pending_activate_step");
+        }
+    }, [urlStep]);
+
+    useEffect(() => {
+        if (tenantId) localStorage.setItem("activate_tenant_id", String(tenantId));
+        if (invoiceId) localStorage.setItem("activate_invoice_id", String(invoiceId));
+        if (userInfo.fullName) localStorage.setItem("activate_user_info", JSON.stringify(userInfo));
+    }, [tenantId, invoiceId, userInfo]);
 
     const steps = [
-        t("activate.step1"),
-        t("activate.step2"),
-        t("activate.step3"),
-        t("activate.step4"),
-        t("register.title"),
+        t("activate.step1") || "Oferta",
+        t("form.phone") || "Telefon tasdiqlash",
+        t("activate.step2") || "Ma'lumotlar",
+        t("activate.step3") || "Hisob-faktura",
+        t("activate.step4") || "To'lov",
+        t("register.title") || "Foydalanuvchi hisobi",
     ];
+
+    const handleBack = () => {
+        setActiveStep((prev) => Math.max(0, prev - 1));
+    };
 
     return (
         <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
@@ -48,15 +84,15 @@ const ActivatePage = () => {
                         activeStep={activeStep}
                         alternativeLabel
                         sx={{
-                            mb: 2,
+                            mb: 4,
                             "& .MuiStepLabel-label": {
                                 color: "#9CA3AF",
-                                fontSize: 15,
+                                fontSize: 14,
                                 fontWeight: 500,
                             },
                             "& .MuiStepLabel-label.Mui-active": {
                                 color: "#22C55E",
-                                fontSize: 15,
+                                fontSize: 14,
                                 fontWeight: 600,
                             },
                             "& .MuiStepLabel-label.Mui-completed": {
@@ -64,17 +100,13 @@ const ActivatePage = () => {
                             },
                             "& .MuiStepIcon-root": {
                                 color: "#374151",
-                                fontSize: 28,
+                                fontSize: 26,
                             },
                             "& .MuiStepIcon-root.Mui-active": {
                                 color: "#22C55E",
                             },
                             "& .MuiStepIcon-root.Mui-completed": {
                                 color: "#22C55E",
-                            },
-                            "& .MuiStepIcon-text": {
-                                fontSize: "0.85rem",
-                                fontWeight: 600,
                             },
                         }}
                     >
@@ -85,32 +117,37 @@ const ActivatePage = () => {
                         ))}
                     </Stepper>
 
-                    {activeStep > 0 && activeStep < 4 && (
-                        <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 2 }}>
-                            <Button
-                                onClick={() => setActiveStep((prev) => prev - 1)}
-                                sx={{
-                                    textTransform: "none",
-                                    fontWeight: 600,
-                                    color: "#24c648",
-                                    border: "1px solid #24c648",
-                                    "&:hover": {
-                                        background: "#24c648",
-                                        color: "#fff",
-                                    },
-                                }}
-                            >
-                                ← {t("common.back")}
-                            </Button>
-                        </Box>
-                    )}
-
                     {activeStep === 0 && (
                         <OfferStep onNext={() => setActiveStep(1)} />
                     )}
 
                     {activeStep === 1 && (
+                        <PhoneStep
+                            onBack={handleBack}
+                            onNext={(data) => {
+                                setPhoneNumber(data.phoneNumber);
+                                setCountryId(data.countryId);
+
+                                if (data.tenantId) {
+                                    setTenantId(data.tenantId);
+                                    setInvoiceId(data.invoiceId ?? null);
+                                    setUserInfo({
+                                        fullName: data.fullName || "",
+                                        telegramNick: data.telegramNick || "",
+                                    });
+                                    setActiveStep(3);
+                                } else {
+                                    setActiveStep(2);
+                                }
+                            }}
+                        />
+                    )}
+
+                    {activeStep === 2 && (
                         <FormStep
+                            initialPhone={phoneNumber}
+                            initialCountryId={countryId}
+                            onBack={handleBack}
                             onNext={(
                                 id: number,
                                 existingInvoiceId?: number,
@@ -121,33 +158,36 @@ const ActivatePage = () => {
                                 if (contractData) {
                                     setUserInfo(contractData);
                                 }
-                                setActiveStep(2);
+                                setActiveStep(3);
                             }}
                         />
                     )}
 
-                    {activeStep === 2 && tenantId && (
+                    {activeStep === 3 && (tenantId || true) && (
                         <InvoiceStep
-                            tenantId={tenantId}
+                            tenantId={tenantId || 0}
                             planId={planId}
                             invoiceId={invoiceId}
                             setInvoiceId={setInvoiceId}
-                            onNext={() => setActiveStep(3)}
-                        />
-                    )}
-
-                    {activeStep === 3 && (
-                        <PaymentStep
-                            invoiceId={invoiceId}
+                            onBack={handleBack}
                             onNext={() => setActiveStep(4)}
                         />
                     )}
 
-                    {activeStep === 4 && tenantId && (
+                    {activeStep === 4 && (
+                        <PaymentStep
+                            invoiceId={invoiceId}
+                            onBack={handleBack}
+                            onNext={() => setActiveStep(5)}
+                        />
+                    )}
+
+                    {activeStep === 5 && (
                         <RegisterUserStep
-                            tenantId={tenantId}
-                            fullName={userInfo.fullName}
+                            tenantId={tenantId || 0}
+                            fullName={userInfo.fullName || "Foydalanuvchi"}
                             initialUsername={userInfo.telegramNick}
+                            onBack={handleBack}
                         />
                     )}
                 </Box>

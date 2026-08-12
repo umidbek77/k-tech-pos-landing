@@ -1,19 +1,21 @@
 import {useEffect, useState} from "react";
-import {Box, Button, Chip, CircularProgress, Typography,} from "@mui/material";
-import {CheckCircle2} from "lucide-react";
+import {Box, Button, Chip, CircularProgress, Typography} from "@mui/material";
+import {ArrowLeft, CheckCircle2, Download, Eye, Share2} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
-import { generateSignature } from "@/lib/signature.ts";
+import {generateSignature} from "@/lib/signature.ts";
 
 interface InvoiceResult {
     id: number;
     planId: number;
+    planName?: string;
     tenantId: number;
-    amount: number;
+    amount?: number;
     pendingAmount: number;
-    currency: string;
-    status: string;
+    currency?: string;
+    status?: string;
     paymentStatus: string;
     invoiceNumber: string;
+    invoiceUrl?: string;
 }
 
 type PaymentStatus =
@@ -29,12 +31,14 @@ const InvoiceStep = ({
                          invoiceId,
                          setInvoiceId,
                          onNext,
+                         onBack,
                      }: {
     tenantId: number;
     planId: number;
     invoiceId?: number | null;
     setInvoiceId: (id: number) => void;
     onNext: () => void;
+    onBack?: () => void;
 }) => {
     const { t, lang } = useLanguage();
 
@@ -71,6 +75,60 @@ const InvoiceStep = ({
         }
     };
 
+    const getFullInvoiceUrl = (path?: string) => {
+        if (!path) return "";
+        if (path.startsWith("http://") || path.startsWith("https://")) {
+            return path;
+        }
+        const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+        return `https://api.pos.k-tech.uz/${cleanPath}`;
+    };
+
+    const handleViewInvoice = () => {
+        const url = getFullInvoiceUrl(invoice?.invoiceUrl);
+        if (url) {
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+    };
+
+    const handleDownloadInvoice = async () => {
+        const url = getFullInvoiceUrl(invoice?.invoiceUrl);
+        if (!url) return;
+
+        try {
+            const response = await fetch(url);
+            const blob = await response.blob();
+            const blobUrl = window.URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = blobUrl;
+            link.download = `${invoice?.invoiceNumber || "Invoice"}.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(blobUrl);
+        } catch {
+            const link = document.createElement("a");
+            link.href = url;
+            link.target = "_blank";
+            link.download = `${invoice?.invoiceNumber || "Invoice"}.pdf`;
+            link.click();
+        }
+    };
+
+    const handleShareTelegram = () => {
+        const url = getFullInvoiceUrl(invoice?.invoiceUrl);
+        const text = encodeURIComponent(
+            `📄 Hisob-faktura (Invoice): ${invoice?.invoiceNumber}\n💰 Summa: ${
+                invoice?.pendingAmount?.toLocaleString() || 0
+            } UZS\n\nHisob-fakturani ko'rish uchun havola:`
+        );
+        const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(
+            url
+        )}&text=${text}`;
+
+        window.open(shareUrl, "_blank", "noopener,noreferrer");
+    };
+
     useEffect(() => {
         const loadExistingInvoice = async () => {
             if (!invoiceId) return;
@@ -90,7 +148,6 @@ const InvoiceStep = ({
                 if (!res.ok) throw new Error();
 
                 const data = await res.json();
-
                 setInvoice(data);
             } catch {
                 setError(t("invoice.error"));
@@ -111,13 +168,12 @@ const InvoiceStep = ({
         try {
             const timestamp = Date.now();
             const dataToSign = `${tenantId}|${planId}`;
-            const signature = await generateSignature(
-                dataToSign,
-                timestamp
-            );
+            const signature = await generateSignature(dataToSign, timestamp);
 
             const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/invoices/create-for-user?timestamp=${timestamp}&signature=${encodeURIComponent(signature)}`,
+                `https://api.pos.k-tech.uz/api/v1/invoices/create-for-user?timestamp=${timestamp}&signature=${encodeURIComponent(
+                    signature
+                )}`,
                 {
                     method: "POST",
                     headers: {
@@ -182,23 +238,52 @@ const InvoiceStep = ({
                         </Typography>
                     )}
 
-                    <Button
-                        fullWidth
-                        onClick={handleCreate}
-                        disabled={loading || !!invoiceId}
-                        sx={{
-                            height: 50,
-                            background: "#16A34A",
-                            color: "#fff",
-                            fontWeight: 600,
-                        }}
-                    >
-                        {loading ? (
-                            <CircularProgress size={22} sx={{ color: "#fff" }} />
-                        ) : (
-                            t("invoice.activateBtn")
+                    <Box sx={{ display: "flex", gap: 2 }}>
+                        {onBack && (
+                            <Button
+                                variant="outlined"
+                                onClick={onBack}
+                                startIcon={<ArrowLeft size={18} />}
+                                sx={{
+                                    height: 50,
+                                    px: 3,
+                                    borderColor: "#22C55E",
+                                    color: "#22C55E",
+                                    textTransform: "none",
+                                    fontWeight: 600,
+                                    fontSize: 16,
+                                    borderRadius: "10px",
+                                    "&:hover": {
+                                        borderColor: "#16A34A",
+                                        background: "rgba(34,197,94,0.08)",
+                                    },
+                                }}
+                            >
+                                {t("common.back") || "Orqaga"}
+                            </Button>
                         )}
-                    </Button>
+
+                        <Button
+                            fullWidth
+                            onClick={handleCreate}
+                            disabled={loading || !!invoiceId}
+                            sx={{
+                                height: 50,
+                                background: "#16A34A",
+                                color: "#fff",
+                                fontWeight: 600,
+                                borderRadius: "10px",
+                                textTransform: "none",
+                                "&:hover": { background: "#15803D" },
+                            }}
+                        >
+                            {loading ? (
+                                <CircularProgress size={22} sx={{ color: "#fff" }} />
+                            ) : (
+                                t("invoice.activateBtn")
+                            )}
+                        </Button>
+                    </Box>
                 </>
             ) : (
                 <Box>
@@ -209,7 +294,7 @@ const InvoiceStep = ({
                         </Typography>
                     </Box>
 
-                    <Typography sx={{ mb: 3, fontSize:15 }}>
+                    <Typography sx={{ mb: 3, fontSize: 15, color: "text.secondary" }}>
                         {t("invoice.createdDesc")}
                     </Typography>
 
@@ -217,7 +302,7 @@ const InvoiceStep = ({
                         sx={{
                             display: "grid",
                             gridTemplateColumns: { xs: "1fr", md: "repeat(3,1fr)" },
-                            gap: 1,
+                            gap: 1.5,
                             mb: 3,
                         }}
                     >
@@ -237,14 +322,14 @@ const InvoiceStep = ({
 
                             <Chip
                                 label={getStatusLabel(
-                                    invoice.paymentStatus || invoice.status
+                                    invoice.paymentStatus || invoice.status || ""
                                 )}
                                 sx={{
                                     background: `${getStatusColor(
-                                        invoice.paymentStatus || invoice.status
+                                        invoice.paymentStatus || invoice.status || ""
                                     )}22`,
                                     color: getStatusColor(
-                                        invoice.paymentStatus || invoice.status
+                                        invoice.paymentStatus || invoice.status || ""
                                     ),
                                     fontWeight: 600,
                                 }}
@@ -256,25 +341,125 @@ const InvoiceStep = ({
                                 {t("invoice.amount")}
                             </Typography>
 
-                            <Typography sx={{ ...valueStyle, fontSize: 18 }}>
+                            <Typography sx={{ ...valueStyle, fontSize: 18, color: "#16A34A" }}>
                                 {invoice.pendingAmount?.toLocaleString()}{" "}
                                 {invoice.currency || "UZS"}
                             </Typography>
                         </Box>
                     </Box>
 
-                    <Button
-                        fullWidth
-                        onClick={onNext}
-                        sx={{
-                            height: 50,
-                            background: "#16A34A",
-                            color: "#fff",
-                            fontWeight: 600,
-                        }}
-                    >
-                        {t("common.next")}
-                    </Button>
+                    {invoice.invoiceUrl && (
+                        <Box
+                            sx={{
+                                display: "grid",
+                                gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+                                gap: 1.5,
+                                mb: 3,
+                            }}
+                        >
+                            <Button
+                                variant="outlined"
+                                onClick={handleViewInvoice}
+                                startIcon={<Eye size={18} />}
+                                sx={{
+                                    height: 44,
+                                    borderColor: "#16A34A",
+                                    color: "#16A34A",
+                                    fontWeight: 600,
+                                    borderRadius: "10px",
+                                    textTransform: "none",
+                                    "&:hover": {
+                                        borderColor: "#15803D",
+                                        background: "rgba(22, 163, 74, 0.04)",
+                                    },
+                                }}
+                            >
+                                Ko'rish
+                            </Button>
+
+                            <Button
+                                variant="outlined"
+                                onClick={handleDownloadInvoice}
+                                startIcon={<Download size={18} />}
+                                sx={{
+                                    height: 44,
+                                    borderColor: "#16A34A",
+                                    color: "#16A34A",
+                                    fontWeight: 600,
+                                    borderRadius: "10px",
+                                    textTransform: "none",
+                                    "&:hover": {
+                                        borderColor: "#15803D",
+                                        background: "rgba(22, 163, 74, 0.04)",
+                                    },
+                                }}
+                            >
+                                Yuklab olish
+                            </Button>
+
+                            <Button
+                                variant="outlined"
+                                onClick={handleShareTelegram}
+                                startIcon={<Share2 size={18} />}
+                                sx={{
+                                    height: 44,
+                                    borderColor: "#0088cc",
+                                    color: "#0088cc",
+                                    fontWeight: 600,
+                                    borderRadius: "10px",
+                                    textTransform: "none",
+                                    "&:hover": {
+                                        borderColor: "#0077b5",
+                                        background: "rgba(0, 136, 204, 0.04)",
+                                    },
+                                }}
+                            >
+                                Telegram
+                            </Button>
+                        </Box>
+                    )}
+
+                    <Box sx={{ display: "flex", gap: 2 }}>
+                        {onBack && (
+                            <Button
+                                variant="outlined"
+                                onClick={onBack}
+                                startIcon={<ArrowLeft size={18} />}
+                                sx={{
+                                    height: 50,
+                                    px: 3,
+                                    borderColor: "#22C55E",
+                                    color: "#22C55E",
+                                    textTransform: "none",
+                                    fontWeight: 600,
+                                    fontSize: 16,
+                                    borderRadius: "10px",
+                                    "&:hover": {
+                                        borderColor: "#16A34A",
+                                        background: "rgba(34,197,94,0.08)",
+                                    },
+                                }}
+                            >
+                                {t("common.back") || "Orqaga"}
+                            </Button>
+                        )}
+
+                        <Button
+                            fullWidth
+                            onClick={onNext}
+                            sx={{
+                                height: 50,
+                                background: "#16A34A",
+                                color: "#fff",
+                                fontWeight: 600,
+                                borderRadius: "10px",
+                                textTransform: "none",
+                                "&:hover": { background: "#15803D" },
+                            }}
+                        >
+                            {t("common.next")}
+                        </Button>
+                    </Box>
                 </Box>
             )}
         </Box>
@@ -283,11 +468,11 @@ const InvoiceStep = ({
 
 const cardStyle = {
     display: "flex",
-    flexDirection: "row",
+    flexDirection: "column",
     alignItems: "center",
-    justifyContent: "space-evenly",
-    gap:1,
-    p: 1.5,
+    justifyContent: "center",
+    gap: 0.5,
+    p: 2,
     borderRadius: "12px",
     border: "1px solid",
     borderColor: "divider",
@@ -295,14 +480,14 @@ const cardStyle = {
 };
 
 const labelStyle = {
-    fontSize: 16,
-    fontWeight: 600,
-    mb: 0.2,
+    fontSize: 14,
+    fontWeight: 500,
+    color: "text.secondary",
 };
 
 const valueStyle = {
-    fontSize: 15,
-    fontWeight: 500,
+    fontSize: 16,
+    fontWeight: 700,
 };
 
 export default InvoiceStep;

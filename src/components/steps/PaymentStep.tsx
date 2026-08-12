@@ -1,5 +1,6 @@
 import {useState} from "react";
 import {Box, Button, CircularProgress, FormHelperText, Typography} from "@mui/material";
+import {ArrowLeft} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 
 const payments = [
@@ -11,9 +12,10 @@ const payments = [
 interface PaymentStepProps {
     invoiceId?: number | null;
     onNext?: () => void;
+    onBack?: () => void;
 }
 
-const PaymentStep = ({ invoiceId, onNext }: PaymentStepProps) => {
+const PaymentStep = ({ invoiceId, onNext, onBack }: PaymentStepProps) => {
     const { t, lang } = useLanguage();
     const [selected, setSelected] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
@@ -41,6 +43,8 @@ const PaymentStep = ({ invoiceId, onNext }: PaymentStepProps) => {
             setLoading(true);
 
             try {
+                localStorage.setItem("pending_activate_step", "5");
+
                 const res = await fetch("https://api.pos.k-tech.uz/api/v1/payme/checkout", {
                     method: "POST",
                     headers: {
@@ -80,22 +84,11 @@ const PaymentStep = ({ invoiceId, onNext }: PaymentStepProps) => {
                 boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
             }}
         >
-            <Typography
-                sx={{
-                    fontSize: 22,
-                    fontWeight: 600,
-                    mb: 1,
-                }}
-            >
+            <Typography sx={{ fontSize: 22, fontWeight: 600, mb: 1 }}>
                 {t("payment.title")}
             </Typography>
 
-            <Typography
-                sx={{
-                    fontSize: 16,
-                    mb: 3,
-                }}
-            >
+            <Typography sx={{ fontSize: 16, mb: 3 }}>
                 {t("payment.subtitle")}
             </Typography>
 
@@ -178,13 +171,7 @@ const PaymentStep = ({ invoiceId, onNext }: PaymentStepProps) => {
                                 )}
                             </Box>
 
-                            <Typography
-                                sx={{
-                                    fontSize: 15,
-                                    fontWeight: 600,
-                                    letterSpacing: 0.2,
-                                }}
-                            >
+                            <Typography sx={{ fontSize: 15, fontWeight: 600, letterSpacing: 0.2 }}>
                                 {p.name}
                             </Typography>
                         </Box>
@@ -192,25 +179,52 @@ const PaymentStep = ({ invoiceId, onNext }: PaymentStepProps) => {
                 })}
             </Box>
 
-            {onNext && (
-                <Button
-                    fullWidth
-                    onClick={onNext}
-                    sx={{
-                        mt: 4,
-                        height: 48,
-                        background: "#16A34A",
-                        color: "#fff",
-                        fontWeight: 600,
-                        fontSize: 16,
-                        "&:hover": {
-                            background: "#15803D",
-                        },
-                    }}
-                >
-                    {t("common.next")}
-                </Button>
-            )}
+            <Box sx={{ mt: 4, display: "flex", gap: 2 }}>
+                {onBack && (
+                    <Button
+                        variant="outlined"
+                        onClick={onBack}
+                        startIcon={<ArrowLeft size={18} />}
+                        sx={{
+                            height: 48,
+                            px: 3,
+                            borderColor: "#22C55E",
+                            color: "#22C55E",
+                            textTransform: "none",
+                            fontWeight: 600,
+                            fontSize: 16,
+                            borderRadius: "10px",
+                            "&:hover": {
+                                borderColor: "#16A34A",
+                                background: "rgba(34,197,94,0.08)",
+                            },
+                        }}
+                    >
+                        {t("common.back") || "Orqaga"}
+                    </Button>
+                )}
+
+                {onNext && (
+                    <Button
+                        fullWidth
+                        onClick={onNext}
+                        sx={{
+                            height: 48,
+                            background: "#16A34A",
+                            color: "#fff",
+                            fontWeight: 600,
+                            fontSize: 16,
+                            borderRadius: "10px",
+                            textTransform: "none",
+                            "&:hover": {
+                                background: "#15803D",
+                            },
+                        }}
+                    >
+                        {t("common.next")}
+                    </Button>
+                )}
+            </Box>
         </Box>
     );
 };

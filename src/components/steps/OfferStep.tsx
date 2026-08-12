@@ -1,9 +1,14 @@
 import {useState} from "react";
 import {Box, Button, Checkbox, Dialog, DialogContent, DialogTitle, IconButton, Typography,} from "@mui/material";
-import {Eye, X} from "lucide-react";
+import {ArrowLeft, Eye, X} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 
-const OfferStep = ({ onNext }: { onNext: () => void }) => {
+interface OfferStepProps {
+    onNext: () => void;
+    onBack?: () => void;
+}
+
+const OfferStep = ({ onNext, onBack }: OfferStepProps) => {
     const { t } = useLanguage();
 
     const [checked, setChecked] = useState(false);
@@ -20,7 +25,7 @@ const OfferStep = ({ onNext }: { onNext: () => void }) => {
                     background: "background.paper",
                     boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
                     "&:hover": {
-                        background: "rgb(7 17 13 / 0,08)",
+                        background: "rgb(7 17 13 / 0.08)",
                     },
                 }}
             >
@@ -55,6 +60,7 @@ const OfferStep = ({ onNext }: { onNext: () => void }) => {
                         fontSize: 16,
                         px: 2,
                         py: 1,
+                        borderRadius: "10px",
                         "&:hover": {
                             background: "rgba(34,197,94,0.08)",
                         },
@@ -90,33 +96,60 @@ const OfferStep = ({ onNext }: { onNext: () => void }) => {
                     </Typography>
                 </Box>
 
-                <Button
-                    fullWidth
-                    disabled={!checked}
-                    onClick={onNext}
-                    sx={{
-                        height: 48,
-                        background: checked
-                            ? "#16A34A"
-                            : "rgba(34,197,94,0.25)",
-                        color: checked ? "#fff" : "#065F46",
-                        textTransform: "none",
-                        fontWeight: 600,
-                        fontSize: 16,
-                        opacity: 1,
-                        "&.Mui-disabled": {
-                            background: "rgba(34,197,94,0.25)",
-                            color: "#065F46",
-                        },
-                        "&:hover": {
+                <Box sx={{ display: "flex", gap: 2 }}>
+                    {onBack && (
+                        <Button
+                            variant="outlined"
+                            onClick={onBack}
+                            startIcon={<ArrowLeft size={18} />}
+                            sx={{
+                                height: 48,
+                                px: 3,
+                                borderColor: "#22C55E",
+                                color: "#22C55E",
+                                textTransform: "none",
+                                fontWeight: 600,
+                                fontSize: 16,
+                                borderRadius: "10px",
+                                "&:hover": {
+                                    borderColor: "#16A34A",
+                                    background: "rgba(34,197,94,0.08)",
+                                },
+                            }}
+                        >
+                            {t("common.back") || "Orqaga"}
+                        </Button>
+                    )}
+
+                    <Button
+                        fullWidth
+                        disabled={!checked}
+                        onClick={onNext}
+                        sx={{
+                            height: 48,
                             background: checked
-                                ? "#15803D"
+                                ? "#16A34A"
                                 : "rgba(34,197,94,0.25)",
-                        },
-                    }}
-                >
-                    {t("common.next")}
-                </Button>
+                            color: checked ? "#fff" : "#065F46",
+                            textTransform: "none",
+                            fontWeight: 600,
+                            fontSize: 16,
+                            borderRadius: "10px",
+                            opacity: 1,
+                            "&.Mui-disabled": {
+                                background: "rgba(34,197,94,0.25)",
+                                color: "#065F46",
+                            },
+                            "&:hover": {
+                                background: checked
+                                    ? "#15803D"
+                                    : "rgba(34,197,94,0.25)",
+                            },
+                        }}
+                    >
+                        {t("common.next")}
+                    </Button>
+                </Box>
             </Box>
 
             <Dialog

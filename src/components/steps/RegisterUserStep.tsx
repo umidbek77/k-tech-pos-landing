@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import {
     Box,
     Button,
@@ -9,10 +9,11 @@ import {
     TextField,
     Typography,
 } from "@mui/material";
-import {CheckCircle2, Eye, EyeOff, Lock, User, UserCheck} from "lucide-react";
-import {useLanguage} from "@/contexts/LanguageContext";
-import {generateSignature} from "@/lib/signature.ts";
-import {useNavigate} from "react-router-dom";
+import { ArrowLeft, Eye, EyeOff, Lock, User, UserCheck } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { generateSignature } from "@/lib/signature.ts";
+import { useNavigate } from "react-router-dom";
+import ResultModal from "@/components/modals/ResultModal";
 
 interface Role {
     id: number;
@@ -24,9 +25,15 @@ interface RegisterUserStepProps {
     tenantId: number;
     fullName: string;
     initialUsername?: string;
+    onBack?: () => void;
 }
 
-const RegisterUserStep = ({tenantId, fullName, initialUsername = "",}: RegisterUserStepProps) => {
+const RegisterUserStep = ({
+                              tenantId,
+                              fullName,
+                              initialUsername = "",
+                              onBack,
+                          }: RegisterUserStepProps) => {
     const { t, lang } = useLanguage();
     const navigate = useNavigate();
 
@@ -44,7 +51,11 @@ const RegisterUserStep = ({tenantId, fullName, initialUsername = "",}: RegisterU
     const [loading, setLoading] = useState(false);
     const [rolesLoading, setRolesLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    const [isSuccess, setIsSuccess] = useState(false);
+
+    // Modal state-lari
+    const [modalOpen, setModalOpen] = useState(false);
+    const [modalIsSuccess, setModalIsSuccess] = useState(false);
+    const [modalErrorMsg, setModalErrorMsg] = useState<string>("");
 
     const mapLang = () => {
         switch (lang) {
@@ -141,19 +152,31 @@ const RegisterUserStep = ({tenantId, fullName, initialUsername = "",}: RegisterU
                 }
             );
 
-            const data = await res.json();
+            let data: any = null;
+            try {
+                data = await res.json();
+            } catch {}
 
             if (res.ok) {
-                setIsSuccess(true);
+                setModalIsSuccess(true);
+                setModalOpen(true);
             } else {
                 const errMsg =
                     data?.errorMessage ||
                     data?.validationErrors?.[0]?.cause ||
                     t("invoice.error");
+
                 setError(errMsg);
+                setModalErrorMsg(errMsg);
+                setModalIsSuccess(false);
+                setModalOpen(true);
             }
         } catch {
-            setError(t("invoice.error"));
+            const defaultErr = t("invoice.error");
+            setError(defaultErr);
+            setModalErrorMsg(defaultErr);
+            setModalIsSuccess(false);
+            setModalOpen(true);
         } finally {
             setLoading(false);
         }
@@ -167,51 +190,6 @@ const RegisterUserStep = ({tenantId, fullName, initialUsername = "",}: RegisterU
             "&.Mui-focused fieldset": { borderColor: "#22C55E" },
         },
     };
-
-    if (isSuccess) {
-        return (
-            <Box
-                sx={{
-                    p: 4,
-                    borderRadius: 3,
-                    border: "1px solid",
-                    borderColor: "divider",
-                    background: "background.paper",
-                    textAlign: "center",
-                    boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
-                }}
-            >
-                <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>
-                    <CheckCircle2 size={56} color="#22C55E" />
-                </Box>
-
-                <Typography sx={{ fontSize: 26, fontWeight: 700, mb: 1 }}>
-                    {t("register.success")}
-                </Typography>
-
-                <Typography sx={{ fontSize: 16, color: "text.secondary", mb: 4 }}>
-                    {t("register.successDesc")}
-                </Typography>
-
-                <Button
-                    fullWidth
-                    onClick={() => navigate("/login")}
-                    sx={{
-                        height: 48,
-                        background: "#16A34A",
-                        color: "#fff",
-                        fontWeight: 600,
-                        fontSize: 16,
-                        "&:hover": {
-                            background: "#15803D",
-                        },
-                    }}
-                >
-                    {t("register.loginBtn")}
-                </Button>
-            </Box>
-        );
-    }
 
     return (
         <Box
@@ -346,7 +324,31 @@ const RegisterUserStep = ({tenantId, fullName, initialUsername = "",}: RegisterU
                     </Box>
                 )}
 
-                <Box sx={{ gridColumn: "1 / -1", mt: 1 }}>
+                <Box sx={{ gridColumn: "1 / -1", mt: 1, display: "flex", gap: 2 }}>
+                    {onBack && (
+                        <Button
+                            variant="outlined"
+                            onClick={onBack}
+                            startIcon={<ArrowLeft size={18} />}
+                            sx={{
+                                height: 48,
+                                px: 3,
+                                borderColor: "#22C55E",
+                                color: "#22C55E",
+                                textTransform: "none",
+                                fontWeight: 600,
+                                fontSize: 16,
+                                borderRadius: "10px",
+                                "&:hover": {
+                                    borderColor: "#16A34A",
+                                    background: "rgba(34,197,94,0.08)",
+                                },
+                            }}
+                        >
+                            {t("common.back") || "Orqaga"}
+                        </Button>
+                    )}
+
                     <Button
                         fullWidth
                         disabled={loading || rolesLoading}
@@ -357,6 +359,8 @@ const RegisterUserStep = ({tenantId, fullName, initialUsername = "",}: RegisterU
                             color: "#fff",
                             fontWeight: 600,
                             fontSize: 16,
+                            borderRadius: "10px",
+                            textTransform: "none",
                             "&:hover": {
                                 background: "#15803D",
                             },
@@ -370,6 +374,23 @@ const RegisterUserStep = ({tenantId, fullName, initialUsername = "",}: RegisterU
                     </Button>
                 </Box>
             </Box>
+
+            <ResultModal
+                open={modalOpen}
+                isSuccess={modalIsSuccess}
+                description={
+                    modalIsSuccess
+                        ? "Siz yaratgan foydalanuvchi ma'lumotlari ro'yxatdan o'tishda kiritilgan telefon raqamga SMS tarzda jo'natildi."
+                        : modalErrorMsg
+                }
+                onClose={() => setModalOpen(false)}
+                onAction={() => {
+                    setModalOpen(false);
+                    if (modalIsSuccess) {
+                        navigate("/login");
+                    }
+                }}
+            />
         </Box>
     );
 };

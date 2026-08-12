@@ -1,36 +1,36 @@
 export type TranslationKey =
-  | 'nav.features' | 'nav.solutions' | 'nav.hardware' | 'nav.pricing' | 'nav.faq'
-  | 'nav.demo' | 'hero.title' | 'hero.subtitle' | 'hero.badge' | 'nav.login'
-  | 'hero.cta1' | 'hero.cta2'
-  | 'problem.title' | 'problem.q1' | 'problem.a1' | 'problem.q2' | 'problem.a2' | 'problem.q3' | 'problem.a3'
-  | 'workflow.title' | 'workflow.s1' | 'workflow.s2' | 'workflow.s3' | 'workflow.s4' | 'workflow.s5'
-  | 'features.title' | 'features.ai' | 'features.aiDesc' | 'features.offline' | 'features.offlineDesc'
-  | 'features.telegram' | 'features.telegramDesc' | 'features.multi' | 'features.multiDesc'
-  | 'usecases.title' | 'usecases.super' | 'usecases.superDesc' | 'usecases.clothing' | 'usecases.clothingDesc'
-  | 'usecases.pharmacy' | 'usecases.pharmacyDesc'
-  | 'hardware.title' | 'hardware.warranty' | 'hardware.desc'
-  | 'dashboard.title' | 'dashboard.desc'
-  | 'compare.title' | 'compare.speed' | 'compare.accuracy' | 'compare.growth' | 'compare.manual' | 'compare.ktech'
-  | 'pricing.title' | 'pricing.note' | 'pricing.start' | 'pricing.business' | 'pricing.enterprise'
-  | 'pricing.startPrice' | 'pricing.businessPrice' | 'pricing.enterprisePrice'
-  | 'pricing.startDesc' | 'pricing.businessDesc' | 'pricing.enterpriseDesc'| 'pricing.popular' | 'pricing.forMonths' | 'pricing.currency'
+    | 'nav.features' | 'nav.solutions' | 'nav.hardware' | 'nav.pricing' | 'nav.faq'
+    | 'nav.demo' | 'hero.title' | 'hero.subtitle' | 'hero.badge' | 'nav.login'
+    | 'hero.cta1' | 'hero.cta2'
+    | 'problem.title' | 'problem.q1' | 'problem.a1' | 'problem.q2' | 'problem.a2' | 'problem.q3' | 'problem.a3'
+    | 'workflow.title' | 'workflow.s1' | 'workflow.s2' | 'workflow.s3' | 'workflow.s4' | 'workflow.s5'
+    | 'features.title' | 'features.ai' | 'features.aiDesc' | 'features.offline' | 'features.offlineDesc'
+    | 'features.telegram' | 'features.telegramDesc' | 'features.multi' | 'features.multiDesc'
+    | 'usecases.title' | 'usecases.super' | 'usecases.superDesc' | 'usecases.clothing' | 'usecases.clothingDesc'
+    | 'usecases.pharmacy' | 'usecases.pharmacyDesc'
+    | 'hardware.title' | 'hardware.warranty' | 'hardware.desc'
+    | 'dashboard.title' | 'dashboard.desc'
+    | 'compare.title' | 'compare.speed' | 'compare.accuracy' | 'compare.growth' | 'compare.manual' | 'compare.ktech'
+    | 'pricing.title' | 'pricing.note' | 'pricing.start' | 'pricing.business' | 'pricing.enterprise'
+    | 'pricing.startPrice' | 'pricing.businessPrice' | 'pricing.enterprisePrice'
+    | 'pricing.startDesc' | 'pricing.businessDesc' | 'pricing.enterpriseDesc'| 'pricing.popular' | 'pricing.forMonths' | 'pricing.currency'
     | 'pricing.pos' | 'pricing.users' | 'pricing.warehouses' | 'pricing.graceDays' | 'pricing.defaultDesc'
-  | 'pricing.start.f1' | 'pricing.start.f2' | 'pricing.start.f3' | 'pricing.start.f4'
-  | 'pricing.start.f5' | 'pricing.business.f1'| 'pricing.business.f2' | 'pricing.business.f3' | 'pricing.business.f4' | 'pricing.business.f5' | 'pricing.business.f6' | 'pricing.business.f7' | 'pricing.enterprise.f1' | 'pricing.enterprise.f2' | 'pricing.enterprise.f3' | 'pricing.enterprise.f4' | 'pricing.enterprise.f5' | 'pricing.enterprise.f6' | 'pricing.enterprise.f7'
-  | 'social.badge'
-  | 'support.title' | 'support.guarantee'
-  | 'faq.q1' | 'faq.a1' | 'faq.q2' | 'faq.a2' | 'faq.q3' | 'faq.a3'
-  | 'footer.slogan'
-  | 'demo.title' | 'demo.name' | 'demo.phone' | 'demo.business' | 'demo.submit' | 'demo.success'
-  | 'demo.shop' | 'demo.supermarket' | 'demo.pharmacy' | 'demo.other'| 'demo.employees'
+    | 'pricing.start.f1' | 'pricing.start.f2' | 'pricing.start.f3' | 'pricing.start.f4'
+    | 'pricing.start.f5' | 'pricing.business.f1'| 'pricing.business.f2' | 'pricing.business.f3' | 'pricing.business.f4' | 'pricing.business.f5' | 'pricing.business.f6' | 'pricing.business.f7' | 'pricing.enterprise.f1' | 'pricing.enterprise.f2' | 'pricing.enterprise.f3' | 'pricing.enterprise.f4' | 'pricing.enterprise.f5' | 'pricing.enterprise.f6' | 'pricing.enterprise.f7'
+    | 'social.badge'
+    | 'support.title' | 'support.guarantee'
+    | 'faq.q1' | 'faq.a1' | 'faq.q2' | 'faq.a2' | 'faq.q3' | 'faq.a3'
+    | 'footer.slogan'
+    | 'demo.title' | 'demo.name' | 'demo.phone' | 'demo.business' | 'demo.submit' | 'demo.success'
+    | 'demo.shop' | 'demo.supermarket' | 'demo.pharmacy' | 'demo.other'| 'demo.employees'
     | 'demo.branches'
     | 'demo.plan'
     | 'demo.note'
-  | 'devices.title' | 'devices.subtitle'
-  | 'devices.mobile' | 'devices.mobileDesc'
-  | 'devices.tablet' | 'devices.tabletDesc'
-  | 'devices.desktop' | 'devices.desktopDesc'
-  | 'devices.pos' | 'devices.posDesc'
+    | 'devices.title' | 'devices.subtitle'
+    | 'devices.mobile' | 'devices.mobileDesc'
+    | 'devices.tablet' | 'devices.tabletDesc'
+    | 'devices.desktop' | 'devices.desktopDesc'
+    | 'devices.pos' | 'devices.posDesc'
     | 'whyUs.title' | 'whyUs.subtitle'
     | 'whyUs.reliability' | 'whyUs.reliabilityDesc'
     | 'whyUs.scalability' | 'whyUs.scalabilityDesc'
@@ -57,7 +57,8 @@ export type TranslationKey =
     | 'offer.view'
     | 'offer.accept'
     | 'common.next'
-    | 'form.title' | 'form.name' | 'form.phone' | 'form.address' | 'form.note' | 'form.loading'
+    | 'common.verify'
+    | 'form.title' | 'form.name' | 'form.phone' | 'form.phoneVerify' | 'form.address' | 'form.note' | 'form.loading'
     | 'form.tenantName' | 'form.inn' | 'form.bankAccount' | 'form.mfo'
     | 'form.receiptHeader' | 'form.receiptFooter' | 'form.tenantInfo'| 'form.smsSend' | 'form.smsEnterCode' | 'form.smsTimeLeft'
     | 'form.smsVerified' | 'form.smsVerifyNotice' | 'form.checking'
@@ -77,12 +78,13 @@ export type TranslationKey =
     | 'invoice.status.CANCELLED'
     | 'invoice.status.PENDING'
     | 'invoice.status.SUCCESS'
-    |'invoice.activateDesc' |'invoice.activateBtn'|'invoice.invoiceNumber'|'invoice.activateTitle'|'common.back'
-    |"support.subtitle"
+    | 'invoice.activateDesc' | 'invoice.activateBtn' | 'invoice.invoiceNumber' | 'invoice.activateTitle' | 'common.back'
+    | 'support.subtitle'
     | 'register.title' | 'register.subtitle' | 'register.username'
     | 'register.password' | 'register.confirmPassword' | 'register.role'
     | 'register.submit' | 'register.success' | 'register.successDesc'
-    | 'register.passwordMismatch' | 'register.loginBtn'
+    | 'register.passwordMismatch' | 'register.loginBtn';
+
 type Translations = Record<string, Record<TranslationKey, string>>;
 
 export const translations: Translations = {
@@ -111,7 +113,7 @@ export const translations: Translations = {
     'workflow.s2': "Qo'shilgan mahsulotni soting",
     'workflow.s3': 'Chop etilgan chekni oling',
     'workflow.s4': "Qoldiq avtomatik yangilanadi",
-    "workflow.s5": "Hisobotlarni kuzating",
+    'workflow.s5': "Hisobotlarni kuzating",
     'features.title': 'AI kuchi bilan',
     'features.ai': 'AI Prognoz',
     'features.aiDesc': "Mahsulot tugashini oldindan bashorat qiladi.",
@@ -179,7 +181,7 @@ export const translations: Translations = {
     'pricing.enterprise.f7': '24/7 premium support',
     'social.badge': "100+ do'kon allaqachon avtomatlashtirilgan",
     'support.title': "Qo'llab-quvvatlash",
-    "support.guarantee": "Texnik yordam 15 daqiqa ichida javob beradi va o‘zbek, rus, ingliz tillarida yordam ko‘rsatadi.",
+    'support.guarantee': "Texnik yordam 15 daqiqa ichida javob beradi va o‘zbek, rus, ingliz tillarida yordam ko‘rsatadi.",
     'faq.q1': "Ma'lumotlarni ko'chirish qanchalik oson?",
     'faq.a1': "Bizning mutaxassislarimiz barcha ma'lumotlaringizni ko'chirib beradi. Excel, 1C yoki boshqa tizimlardan import qilish mumkin.",
     'faq.q2': "Soliq (GNK) integratsiyasi bormi?",
@@ -197,61 +199,63 @@ export const translations: Translations = {
     'demo.supermarket': 'Supermarket',
     'demo.pharmacy': 'Dorixona',
     'demo.other': 'Boshqa',
-      'demo.employees': 'Xodimlar soni',
-      'demo.branches': 'Filiallar soni',
-      'demo.plan': 'Qaysi tarif qiziqtiradi?',
-      'demo.note': 'Qo‘shimcha izoh...',
-      'devices.title': 'Barcha qurilmalarda mukammal ishlaydi',
-      'devices.subtitle': 'Bir tizim - cheksiz imkoniyatlar',
-      'devices.mobile': 'Mobil ilovalar',
-      'devices.mobileDesc': 'iOS va Android uchun native ilovalar',
-      'devices.tablet': 'Planshet',
-      'devices.tabletDesc': 'Ofitsiantlar va kurierlar uchun moslashgan',
-      'devices.desktop': 'Kompyuter',
-      'devices.desktopDesc': "To'liq funksional ish joyi",
-      'devices.pos': 'POS terminal',
-      'devices.posDesc': 'Maxsus kassalar uchun optimallashtirilgan',
-      'whyUs.title': 'Nima uchun Kharezmi Tech POS?',
-      'whyUs.subtitle': 'Bizni tanlaganingiz uchun 6 ta asosiy sabab',
-      'whyUs.reliability': 'Ishonchlilik',
-      'whyUs.reliabilityDesc': "99.9% uptime kafolati. Sizning biznesingiz hech qachon to'xtamaydi.",
-      'whyUs.scalability': 'Kengaytiruvchanlik',
-      'whyUs.scalabilityDesc': "1 dan 1000+ kassagacha oson o'sish imkoniyati.",
-      'whyUs.support': "24/7 qo'llab-quvvatlash",
-      'whyUs.supportDesc': 'Har qanday vaqtda yordam olish uchun bizning jamoamiz tayyor.',
-      'whyUs.updates': 'Bepul yangilanishlar',
-      'whyUs.updatesDesc': 'Yangi funksiyalar va yaxshilanishlar doimo bepul.',
-      'whyUs.training': "Bepul o'qitish",
-      'whyUs.trainingDesc': "Sizning jamoangizni professional darajada o'qitamiz.",
-      'whyUs.integration': 'Oson integratsiya',
-      'whyUs.integrationDesc': 'Mavjud tizimlaringiz bilan muammosiz integratsiya.',
-      'industries.title': "Kimlar uchun mo'ljallangan",
-      'industries.subtitle': 'Kharezmi Tech POS katta hajmli savdo bizneslariga maxsus moslashtirilgan',
-      'industries.dealers': 'Yirik dillerlar',
-      'industries.dealersDesc': "Katta hajmli savdo operatsiyalari uchun to'liq nazorat",
-      'industries.malls': 'Savdo markazlari',
-      'industries.mallsDesc': "Ko'p filiallarni boshqarish va markazlashtirilgan hisobotlar",
-      'industries.hypermarkets': 'Hypermarketlar',
-      'industries.hypermarketsDesc': 'Minglab mahsulotlarni oson boshqarish',
-      'industries.supermarkets': 'Supermarketlar',
-      'industries.supermarketsDesc': 'Tez xizmat va aniq inventarizatsiya',
-      'footer.product': 'Mahsulot',
-      'footer.contact': 'Aloqa',
-      'footer.social': 'Ijtimoiy tarmoqlar',
-      'footer.privacy': 'Maxfiylik siyosati',
-      'footer.terms': 'Foydalanish shartlari',
-      'footer.demo': "Demo so‘rash",
-      'footer.features': 'Imkoniyatlar',
-      'footer.pricing': 'Tariflar',
-      'footer.dashboard': 'Qurilmalar',
+    'demo.employees': 'Xodimlar soni',
+    'demo.branches': 'Filiallar soni',
+    'demo.plan': 'Qaysi tarif qiziqtiradi?',
+    'demo.note': 'Qo‘shimcha izoh...',
+    'devices.title': 'Barcha qurilmalarda mukammal ishlaydi',
+    'devices.subtitle': 'Bir tizim - cheksiz imkoniyatlar',
+    'devices.mobile': 'Mobil ilovalar',
+    'devices.mobileDesc': 'iOS va Android uchun native ilovalar',
+    'devices.tablet': 'Planshet',
+    'devices.tabletDesc': 'Ofitsiantlar va kurierlar uchun moslashgan',
+    'devices.desktop': 'Kompyuter',
+    'devices.desktopDesc': "To'liq funksional ish joyi",
+    'devices.pos': 'POS terminal',
+    'devices.posDesc': 'Maxsus kassalar uchun optimallashtirilgan',
+    'whyUs.title': 'Nima uchun Kharezmi Tech POS?',
+    'whyUs.subtitle': 'Bizni tanlaganingiz uchun 6 ta asosiy sabab',
+    'whyUs.reliability': 'Ishonchlilik',
+    'whyUs.reliabilityDesc': "99.9% uptime kafolati. Sizning biznesingiz hech qachon to'xtamaydi.",
+    'whyUs.scalability': 'Kengaytiruvchanlik',
+    'whyUs.scalabilityDesc': "1 dan 1000+ kassagacha oson o'sish imkoniyati.",
+    'whyUs.support': "24/7 qo'llab-quvvatlash",
+    'whyUs.supportDesc': 'Har qanday vaqtda yordam olish uchun bizning jamoamiz tayyor.',
+    'whyUs.updates': 'Bepul yangilanishlar',
+    'whyUs.updatesDesc': 'Yangi funksiyalar va yaxshilanishlar doimo bepul.',
+    'whyUs.training': "Bepul o'qitish",
+    'whyUs.trainingDesc': "Sizning jamoangizni professional darajada o'qitamiz.",
+    'whyUs.integration': 'Oson integratsiya',
+    'whyUs.integrationDesc': 'Mavjud tizimlaringiz bilan muammosiz integratsiya.',
+    'industries.title': "Kimlar uchun mo'ljallangan",
+    'industries.subtitle': 'Kharezmi Tech POS katta hajmli savdo bizneslariga maxsus moslashtirilgan',
+    'industries.dealers': 'Yirik dillerlar',
+    'industries.dealersDesc': "Katta hajmli savdo operatsiyalari uchun to'liq nazorat",
+    'industries.malls': 'Savdo markazlari',
+    'industries.mallsDesc': "Ko'p filiallarni boshqarish va markazlashtirilgan hisobotlar",
+    'industries.hypermarkets': 'Hypermarketlar',
+    'industries.hypermarketsDesc': 'Minglab mahsulotlarni oson boshqarish',
+    'industries.supermarkets': 'Supermarketlar',
+    'industries.supermarketsDesc': 'Tez xizmat va aniq inventarizatsiya',
+    'footer.product': 'Mahsulot',
+    'footer.contact': 'Aloqa',
+    'footer.social': 'Ijtimoiy tarmoqlar',
+    'footer.privacy': 'Maxfiylik siyosati',
+    'footer.terms': 'Foydalanish shartlari',
+    'footer.demo': "Demo so‘rash",
+    'footer.features': 'Imkoniyatlar',
+    'footer.pricing': 'Tariflar',
+    'footer.dashboard': 'Qurilmalar',
     'offer.title': 'Oferta shartnomasi',
     'offer.desc': 'Iltimos, shartnoma bilan tanishib chiqing va rozilik bildiring',
     'offer.view': 'Shartnomani ko‘rish',
     'offer.accept': 'Oferta shartlariga roziman',
     'common.next': 'Keyingi',
+    'common.verify': 'Tasdiqlash',
     'form.title': 'Ma’lumotlaringizni kiriting',
     'form.name': 'F.I.O',
     'form.phone': 'Telefon raqam',
+    'form.phoneVerify': 'Telefon tasdiqlash',
     'form.address': 'Manzil',
     'form.note': 'Qo‘shimcha izoh',
     'form.loading': 'Yuborilmoqda...',
@@ -262,8 +266,8 @@ export const translations: Translations = {
     'form.mfo': 'MFO',
     'form.receiptHeader': 'Chek sarlavhasi',
     'form.receiptFooter': 'Chek pastki matni',
-    'form.smsSend': "SMS jo'natish",
-    'form.smsEnterCode': 'SMS kodini kiriting',
+    'form.smsSend': "SMS kod yuborish",
+    'form.smsEnterCode': 'SMS kodni kiriting',
     'form.smsTimeLeft': 'Vaqt qoldi',
     'form.smsVerified': 'Telefon raqam muvaffaqiyatli tasdiqlandi!',
     'form.smsVerifyNotice': 'Davom etish uchun telefon raqamingizni SMS orqali tasdiqlang.',
@@ -299,7 +303,7 @@ export const translations: Translations = {
     'invoice.status.PENDING': 'Kutilmoqda',
     'invoice.status.SUCCESS': 'Muvaffaqiyatli',
     'common.back': 'Orqaga',
-    "support.subtitle": "Savollaringiz bo‘lsa, biz sizga tez va qulay tarzda yordam berishga tayyormiz.",
+    'support.subtitle': "Savollaringiz bo‘lsa, biz sizga tez va qulay tarzda yordam berishga tayyormiz.",
     'register.title': 'Foydalanuvchi hisobini yaratish',
     'register.subtitle': 'Tizimga kirish uchun admin hisobingizni sozlang',
     'register.username': 'Foydalanuvchi nomi (Username)',
@@ -337,7 +341,7 @@ export const translations: Translations = {
     'workflow.s2': 'Продайте добавленный товар',
     'workflow.s3': 'Получите напечатанный чек',
     'workflow.s4': 'Остатки обновляются автоматически',
-    "workflow.s5": "Отслеживайте отчёты",
+    'workflow.s5': 'Отслеживайте отчёты',
     'features.title': 'Сила искусственного интеллекта',
     'features.ai': 'AI Прогноз',
     'features.aiDesc': 'Предсказывает нехватку товаров заранее.',
@@ -405,7 +409,7 @@ export const translations: Translations = {
     'pricing.enterprise.f7': '24/7 премиум поддержка',
     'social.badge': '100+ магазинов уже автоматизировано',
     'support.title': 'Поддержка',
-    "support.guarantee": "Техподдержка отвечает в течение 15 минут и помогает на узбекском, русском и английском языках.",
+    'support.guarantee': "Техподдержка отвечает в течение 15 минут и помогает на узбекском, русском и английском языках.",
     'faq.q1': 'Насколько легко перенести данные?',
     'faq.a1': 'Наши специалисты перенесут все ваши данные. Импорт из Excel, 1C и других систем.',
     'faq.q2': 'Есть интеграция с налоговой (ГНК)?',
@@ -423,61 +427,63 @@ export const translations: Translations = {
     'demo.supermarket': 'Супермаркет',
     'demo.pharmacy': 'Аптека',
     'demo.other': 'Другое',
-      'demo.employees': 'Количество сотрудников',
-      'demo.branches': 'Количество филиалов',
-      'demo.plan': 'Какой тариф вас интересует?',
-      'demo.note': 'Дополнительный комментарий...',
-      'devices.title': 'Идеально работает на всех устройствах',
-      'devices.subtitle': 'Одна система — безграничные возможности',
-      'devices.mobile': 'Мобильные приложения',
-      'devices.mobileDesc': 'Нативные приложения для iOS и Android',
-      'devices.tablet': 'Планшет',
-      'devices.tabletDesc': 'Адаптирован для официантов и курьеров',
-      'devices.desktop': 'Компьютер',
-      'devices.desktopDesc': 'Полноценное рабочее место',
-      'devices.pos': 'POS терминал',
-      'devices.posDesc': 'Оптимизирован для специализированных касс',
-      'whyUs.title': 'Почему Kharezmi Tech POS?',
-      'whyUs.subtitle': '6 основных причин выбрать нас',
-      'whyUs.reliability': 'Надёжность',
-      'whyUs.reliabilityDesc': 'Гарантия 99.9% uptime. Ваш бизнес никогда не остановится.',
-      'whyUs.scalability': 'Масштабируемость',
-      'whyUs.scalabilityDesc': 'Лёгкий рост от 1 до 1000+ касс.',
-      'whyUs.support': 'Поддержка 24/7',
-      'whyUs.supportDesc': 'Наша команда готова помочь в любое время.',
-      'whyUs.updates': 'Бесплатные обновления',
-      'whyUs.updatesDesc': 'Новые функции и улучшения всегда бесплатно.',
-      'whyUs.training': 'Бесплатное обучение',
-      'whyUs.trainingDesc': 'Обучаем вашу команду на профессиональном уровне.',
-      'whyUs.integration': 'Лёгкая интеграция',
-      'whyUs.integrationDesc': 'Бесшовная интеграция с существующими системами.',
-      'industries.title': 'Для кого предназначено',
-      'industries.subtitle': 'Kharezmi Tech POS специально адаптирован для крупного ритейла',
-      'industries.dealers': 'Крупные дилеры',
-      'industries.dealersDesc': 'Полный контроль крупных торговых операций',
-      'industries.malls': 'Торговые центры',
-      'industries.mallsDesc': 'Управление несколькими филиалами и централизованные отчёты',
-      'industries.hypermarkets': 'Гипермаркеты',
-      'industries.hypermarketsDesc': 'Удобное управление тысячами товаров',
-      'industries.supermarkets': 'Супермаркеты',
-      'industries.supermarketsDesc': 'Быстрое обслуживание и точная инвентаризация',
-      'footer.product': 'Продукт',
-      'footer.contact': 'Контакты',
-      'footer.social': 'Социальные сети',
-      'footer.privacy': 'Политика конфиденциальности',
-      'footer.terms': 'Условия использования',
-      'footer.demo': 'Запросить демо',
-      'footer.features': 'Возможности',
-      'footer.pricing': 'Тарифы',
-      'footer.dashboard': 'Устройства',
+    'demo.employees': 'Количество сотрудников',
+    'demo.branches': 'Количество филиалов',
+    'demo.plan': 'Какой тариф вас интересует?',
+    'demo.note': 'Дополнительный комментарий...',
+    'devices.title': 'Идеально работает на всех устройствах',
+    'devices.subtitle': 'Одна система — безграничные возможности',
+    'devices.mobile': 'Мобильные приложения',
+    'devices.mobileDesc': 'Нативные приложения для iOS и Android',
+    'devices.tablet': 'Планшет',
+    'devices.tabletDesc': 'Адаптирован для официантов и курьеров',
+    'devices.desktop': 'Компьютер',
+    'devices.desktopDesc': 'Полноценное рабочее место',
+    'devices.pos': 'POS терминал',
+    'devices.posDesc': 'Оптимизирован для специализированных касс',
+    'whyUs.title': 'Почему Kharezmi Tech POS?',
+    'whyUs.subtitle': '6 основных причин выбрать нас',
+    'whyUs.reliability': 'Надёжность',
+    'whyUs.reliabilityDesc': 'Гарантия 99.9% uptime. Ваш бизнес никогда не остановится.',
+    'whyUs.scalability': 'Масштабируемость',
+    'whyUs.scalabilityDesc': 'Лёгкий рост от 1 до 1000+ касс.',
+    'whyUs.support': 'Поддержка 24/7',
+    'whyUs.supportDesc': 'Наша команда готова помочь в любое время.',
+    'whyUs.updates': 'Бесплатные обновления',
+    'whyUs.updatesDesc': 'Новые функции и улучшения всегда бесплатно.',
+    'whyUs.training': 'Бесплатное обучение',
+    'whyUs.trainingDesc': 'Обучаем вашу команду на профессиональном уровне.',
+    'whyUs.integration': 'Лёгкая интеграция',
+    'whyUs.integrationDesc': 'Бесшовная интеграция с существующими системами.',
+    'industries.title': 'Для кого предназначено',
+    'industries.subtitle': 'Kharezmi Tech POS специально адаптирован для крупного ритейла',
+    'industries.dealers': 'Крупные дилеры',
+    'industries.dealersDesc': 'Полный контроль крупных торговых операций',
+    'industries.malls': 'Торговые центры',
+    'industries.mallsDesc': 'Управление несколькими филиалами и централизованные отчёты',
+    'industries.hypermarkets': 'Гипермаркеты',
+    'industries.hypermarketsDesc': 'Удобное управление тысячами товаров',
+    'industries.supermarkets': 'Супермаркеты',
+    'industries.supermarketsDesc': 'Быстрое обслуживание и точная инвентаризация',
+    'footer.product': 'Продукт',
+    'footer.contact': 'Контакты',
+    'footer.social': 'Социальные сети',
+    'footer.privacy': 'Политика конфиденциальности',
+    'footer.terms': 'Условия использования',
+    'footer.demo': 'Запросить демо',
+    'footer.features': 'Возможности',
+    'footer.pricing': 'Тарифы',
+    'footer.dashboard': 'Устройства',
     'offer.title': 'Оферта',
     'offer.desc': 'Пожалуйста, ознакомьтесь с договором и подтвердите согласие',
     'offer.view': 'Посмотреть договор',
     'offer.accept': 'Я согласен с условиями оферты',
     'common.next': 'Далее',
+    'common.verify': 'Подтвердить',
     'form.title': 'Введите ваши данные',
     'form.name': 'Ф.И.О',
     'form.phone': 'Телефон',
+    'form.phoneVerify': 'Подтверждение телефона',
     'form.address': 'Адрес',
     'form.note': 'Комментарий',
     'form.loading': 'Отправка...',
@@ -488,7 +494,7 @@ export const translations: Translations = {
     'form.mfo': 'МФО',
     'form.receiptHeader': 'Заголовок чека',
     'form.receiptFooter': 'Нижний текст чека',
-    'form.smsSend': 'Отправить SMS',
+    'form.smsSend': 'Отправить SMS код',
     'form.smsEnterCode': 'Введите код из SMS',
     'form.smsTimeLeft': 'Осталось времени',
     'form.smsVerified': 'Номер телефона успешно подтвержден!',
@@ -525,7 +531,7 @@ export const translations: Translations = {
     'invoice.status.PENDING': 'В ожидании',
     'invoice.status.SUCCESS': 'Успешно',
     'common.back': 'Назад',
-    "support.subtitle": "Если у вас есть вопросы, мы готовы быстро и удобно помочь вам.",
+    'support.subtitle': "Если у вас есть вопросы, мы готовы быстро и удобно помочь вам.",
     'register.title': 'Создание учетной записи',
     'register.subtitle': 'Настройте административный аккаунт для входа в систему',
     'register.username': 'Имя пользователя (Username)',
@@ -563,7 +569,7 @@ export const translations: Translations = {
     'workflow.s2': 'Sell the added product',
     'workflow.s3': 'Get the printed receipt',
     'workflow.s4': 'Stock updates automatically',
-    "workflow.s5": "Track reports",
+    'workflow.s5': "Track reports",
     'features.title': 'Powered by AI',
     'features.ai': 'AI Forecast',
     'features.aiDesc': 'Predicts stockouts before they happen.',
@@ -631,7 +637,7 @@ export const translations: Translations = {
     'pricing.enterprise.f7': '24/7 premium support',
     'social.badge': '100+ stores already automated',
     'support.title': 'Support',
-    "support.guarantee": "Technical support responds within 15 minutes and provides assistance in Uzbek, Russian, and English.",
+    'support.guarantee': "Technical support responds within 15 minutes and provides assistance in Uzbek, Russian, and English.",
     'faq.q1': 'How easy is data migration?',
     'faq.a1': 'Our specialists will migrate all your data. Import from Excel, 1C, and other systems.',
     'faq.q2': 'Is there tax (GNK) integration?',
@@ -649,61 +655,63 @@ export const translations: Translations = {
     'demo.supermarket': 'Supermarket',
     'demo.pharmacy': 'Pharmacy',
     'demo.other': 'Other',
-      'demo.employees': 'Number of employees',
-      'demo.branches': 'Number of branches',
-      'demo.plan': 'Which plan are you interested in?',
-      'demo.note': 'Additional notes...',
-      'devices.title': 'Perfect on All Devices',
-      'devices.subtitle': 'One system — unlimited possibilities',
-      'devices.mobile': 'Mobile Apps',
-      'devices.mobileDesc': 'Native apps for iOS and Android',
-      'devices.tablet': 'Tablet',
-      'devices.tabletDesc': 'Optimized for waiters and couriers',
-      'devices.desktop': 'Desktop',
-      'devices.desktopDesc': 'Fully functional workstation',
-      'devices.pos': 'POS Terminal',
-      'devices.posDesc': 'Optimized for dedicated cash registers',
-      'whyUs.title': 'Why Kharezmi Tech POS?',
-      'whyUs.subtitle': '6 key reasons to choose us',
-      'whyUs.reliability': 'Reliability',
-      'whyUs.reliabilityDesc': '99.9% uptime guarantee. Your business never stops.',
-      'whyUs.scalability': 'Scalability',
-      'whyUs.scalabilityDesc': 'Grow easily from 1 to 1000+ terminals.',
-      'whyUs.support': '24/7 Support',
-      'whyUs.supportDesc': 'Our team is ready to assist you anytime.',
-      'whyUs.updates': 'Free Updates',
-      'whyUs.updatesDesc': 'New features and improvements always free.',
-      'whyUs.training': 'Free Training',
-      'whyUs.trainingDesc': 'We train your team at a professional level.',
-      'whyUs.integration': 'Easy Integration',
-      'whyUs.integrationDesc': 'Seamless integration with your existing systems.',
-      'industries.title': 'Who It’s For',
-      'industries.subtitle': 'Kharezmi Tech POS is tailored for large-scale retail businesses',
-      'industries.dealers': 'Large Dealers',
-      'industries.dealersDesc': 'Full control of high-volume operations',
-      'industries.malls': 'Shopping Malls',
-      'industries.mallsDesc': 'Multi-branch management and centralized reporting',
-      'industries.hypermarkets': 'Hypermarkets',
-      'industries.hypermarketsDesc': 'Easily manage thousands of products',
-      'industries.supermarkets': 'Supermarkets',
-      'industries.supermarketsDesc': 'Fast service and accurate inventory tracking',
-      'footer.product': 'Product',
-      'footer.contact': 'Contact',
-      'footer.social': 'Social Media',
-      'footer.privacy': 'Privacy Policy',
-      'footer.terms': 'Terms of Service',
-      'footer.demo': 'Request Demo',
-      'footer.features': 'Opportunities',
-      'footer.pricing': 'Pricing',
-      'footer.dashboard': 'Devices',
+    'demo.employees': 'Number of employees',
+    'demo.branches': 'Number of branches',
+    'demo.plan': 'Which plan are you interested in?',
+    'demo.note': 'Additional notes...',
+    'devices.title': 'Perfect on All Devices',
+    'devices.subtitle': 'One system — unlimited possibilities',
+    'devices.mobile': 'Mobile Apps',
+    'devices.mobileDesc': 'Native apps for iOS and Android',
+    'devices.tablet': 'Tablet',
+    'devices.tabletDesc': 'Optimized for waiters and couriers',
+    'devices.desktop': 'Desktop',
+    'devices.desktopDesc': 'Fully functional workstation',
+    'devices.pos': 'POS Terminal',
+    'devices.posDesc': 'Optimized for dedicated cash registers',
+    'whyUs.title': 'Why Kharezmi Tech POS?',
+    'whyUs.subtitle': '6 key reasons to choose us',
+    'whyUs.reliability': 'Reliability',
+    'whyUs.reliabilityDesc': '99.9% uptime guarantee. Your business never stops.',
+    'whyUs.scalability': 'Scalability',
+    'whyUs.scalabilityDesc': 'Grow easily from 1 to 1000+ terminals.',
+    'whyUs.support': '24/7 Support',
+    'whyUs.supportDesc': 'Our team is ready to assist you anytime.',
+    'whyUs.updates': 'Free Updates',
+    'whyUs.updatesDesc': 'New features and improvements always free.',
+    'whyUs.training': 'Free Training',
+    'whyUs.trainingDesc': 'We train your team at a professional level.',
+    'whyUs.integration': 'Easy Integration',
+    'whyUs.integrationDesc': 'Seamless integration with your existing systems.',
+    'industries.title': 'Who It’s For',
+    'industries.subtitle': 'Kharezmi Tech POS is tailored for large-scale retail businesses',
+    'industries.dealers': 'Large Dealers',
+    'industries.dealersDesc': 'Full control of high-volume operations',
+    'industries.malls': 'Shopping Malls',
+    'industries.mallsDesc': 'Multi-branch management and centralized reporting',
+    'industries.hypermarkets': 'Hypermarkets',
+    'industries.hypermarketsDesc': 'Easily manage thousands of products',
+    'industries.supermarkets': 'Supermarkets',
+    'industries.supermarketsDesc': 'Fast service and accurate inventory tracking',
+    'footer.product': 'Product',
+    'footer.contact': 'Contact',
+    'footer.social': 'Social Media',
+    'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Terms of Service',
+    'footer.demo': 'Request Demo',
+    'footer.features': 'Opportunities',
+    'footer.pricing': 'Pricing',
+    'footer.dashboard': 'Devices',
     'offer.title': 'Offer Agreement',
     'offer.desc': 'Please review the agreement and accept the terms',
     'offer.view': 'View Agreement',
     'offer.accept': 'I agree to the terms of the offer',
     'common.next': 'Next',
+    'common.verify': 'Verify',
     'form.title': 'Enter your information',
     'form.name': 'Full name',
     'form.phone': 'Phone number',
+    'form.phoneVerify': 'Phone Verification',
     'form.address': 'Address',
     'form.note': 'Additional note',
     'form.loading': 'Submitting...',
@@ -714,7 +722,7 @@ export const translations: Translations = {
     'form.mfo': 'MFO',
     'form.receiptHeader': 'Receipt header',
     'form.receiptFooter': 'Receipt footer',
-    'form.smsSend': 'Send SMS',
+    'form.smsSend': 'Send SMS code',
     'form.smsEnterCode': 'Enter SMS code',
     'form.smsTimeLeft': 'Time left',
     'form.smsVerified': 'Phone number successfully verified!',
@@ -751,7 +759,7 @@ export const translations: Translations = {
     'invoice.status.PENDING': 'Pending',
     'invoice.status.SUCCESS': 'Success',
     'common.back': 'Back',
-    "support.subtitle": "If you have any questions, we’re ready to assist you quickly and conveniently.",
+    'support.subtitle': "If you have any questions, we’re ready to assist you quickly and conveniently.",
     'register.title': 'Create User Account',
     'register.subtitle': 'Set up your admin account to log into the system',
     'register.username': 'Username',
