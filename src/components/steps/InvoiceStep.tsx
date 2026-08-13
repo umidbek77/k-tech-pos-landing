@@ -25,14 +25,7 @@ type PaymentStatus =
     | "PENDING"
     | "SUCCESS";
 
-const InvoiceStep = ({
-                         tenantId,
-                         planId,
-                         invoiceId,
-                         setInvoiceId,
-                         onNext,
-                         onBack,
-                     }: {
+const InvoiceStep = ({tenantId, planId, invoiceId, setInvoiceId, onNext, onBack,}: {
     tenantId: number;
     planId: number;
     invoiceId?: number | null;
@@ -43,6 +36,7 @@ const InvoiceStep = ({
     const { t, lang } = useLanguage();
 
     const [loading, setLoading] = useState(false);
+    const [downloading, setDownloading] = useState(false);
     const [invoice, setInvoice] = useState<InvoiceResult | null>(null);
     const [error, setError] = useState("");
 
@@ -75,55 +69,60 @@ const InvoiceStep = ({
         }
     };
 
-    const getFullInvoiceUrl = (path?: string) => {
-        if (!path) return "";
-        if (path.startsWith("http://") || path.startsWith("https://")) {
-            return path;
-        }
-        const cleanPath = path.startsWith("/") ? path.slice(1) : path;
-        return `https://api.pos.k-tech.uz/${cleanPath}`;
+    const getFileApiUrl = (objectName: string, download: boolean) => {
+        const params = new URLSearchParams({
+            objectName: objectName,
+            download: String(download),
+        });
+        return `https://api.pos.k-tech.uz/api/v1/files/download?${params.toString()}`;
     };
 
     const handleViewInvoice = () => {
-        const url = getFullInvoiceUrl(invoice?.invoiceUrl);
-        if (url) {
-            window.open(url, "_blank", "noopener,noreferrer");
-        }
+        if (!invoice?.invoiceUrl) return;
+        const viewUrl = getFileApiUrl(invoice.invoiceUrl, false);
+        window.open(viewUrl, "_blank", "noopener,noreferrer");
     };
 
     const handleDownloadInvoice = async () => {
-        const url = getFullInvoiceUrl(invoice?.invoiceUrl);
-        if (!url) return;
+        if (!invoice?.invoiceUrl) return;
+
+        setDownloading(true);
+        const downloadUrl = getFileApiUrl(invoice.invoiceUrl, true);
 
         try {
-            const response = await fetch(url);
+            const response = await fetch(downloadUrl, {
+                headers: { lang: mapLang() },
+            });
+
+            if (!response.ok) throw new Error();
+
             const blob = await response.blob();
             const blobUrl = window.URL.createObjectURL(blob);
+
             const link = document.createElement("a");
             link.href = blobUrl;
-            link.download = `${invoice?.invoiceNumber || "Invoice"}.pdf`;
+            link.download = `${invoice.invoiceNumber || "Invoice"}.pdf`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
             window.URL.revokeObjectURL(blobUrl);
         } catch {
-            const link = document.createElement("a");
-            link.href = url;
-            link.target = "_blank";
-            link.download = `${invoice?.invoiceNumber || "Invoice"}.pdf`;
-            link.click();
+            window.open(downloadUrl, "_blank");
+        } finally {
+            setDownloading(false);
         }
     };
 
     const handleShareTelegram = () => {
-        const url = getFullInvoiceUrl(invoice?.invoiceUrl);
+        if (!invoice?.invoiceUrl) return;
+        const viewUrl = getFileApiUrl(invoice.invoiceUrl, false);
         const text = encodeURIComponent(
-            `📄 Hisob-faktura (Invoice): ${invoice?.invoiceNumber}\n💰 Summa: ${
-                invoice?.pendingAmount?.toLocaleString() || 0
+            `📄 Hisob-faktura (Invoice): ${invoice.invoiceNumber}\n💰 Summa: ${
+                invoice.pendingAmount?.toLocaleString() || 0
             } UZS\n\nHisob-fakturani ko'rish uchun havola:`
         );
         const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(
-            url
+            viewUrl
         )}&text=${text}`;
 
         window.open(shareUrl, "_blank", "noopener,noreferrer");
@@ -380,7 +379,14 @@ const InvoiceStep = ({
                             <Button
                                 variant="outlined"
                                 onClick={handleDownloadInvoice}
-                                startIcon={<Download size={18} />}
+                                disabled={downloading}
+                                startIcon={
+                                    downloading ? (
+                                        <CircularProgress size={18} color="inherit" />
+                                    ) : (
+                                        <Download size={18} />
+                                    )
+                                }
                                 sx={{
                                     height: 44,
                                     borderColor: "#16A34A",

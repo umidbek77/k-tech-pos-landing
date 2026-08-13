@@ -380,16 +380,10 @@ const RegisterUserStep = ({
                 isSuccess={modalIsSuccess}
                 description={
                     modalIsSuccess
-                        ? "Siz yaratgan foydalanuvchi ma'lumotlari ro'yxatdan o'tishda kiritilgan telefon raqamga SMS tarzda jo'natildi."
+                        ? "Tizimga kirish uchun so'raladigan ma'lumotlar ro'yxatdan o'tishda kiritgan telefon raqamingizga SMS shaklida yuborildi, shu ma'lumotdan foydalanib tizimga kiring."
                         : modalErrorMsg
                 }
                 onClose={() => setModalOpen(false)}
-                onAction={() => {
-                    setModalOpen(false);
-                    if (modalIsSuccess) {
-                        navigate("/login");
-                    }
-                }}
             />
         </Box>
     );

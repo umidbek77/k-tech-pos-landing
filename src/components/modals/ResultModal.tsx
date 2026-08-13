@@ -1,5 +1,5 @@
 import {Box, Button, Dialog, DialogContent, Typography} from "@mui/material";
-import {CheckCircle2, XCircle} from "lucide-react";
+import {CheckCircle2, MessageCircle, XCircle} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 
 interface ResultModalProps {
@@ -16,21 +16,23 @@ const ResultModal = ({open, isSuccess, title, description, onClose, onAction, ac
     const { t } = useLanguage();
 
     const defaultTitle = isSuccess
-        ? t("register.success") || "Muvaffaqiyatli yaratildi!"
+        ? t("register.success") || "Hisobingiz muvaffaqiyatli yaratildi!"
         : t("invoice.error") || "Xatolik yuz berdi!";
 
     const defaultDescription = isSuccess
-        ? "Siz yaratgan foydalanuvchi ma'lumotlari ro'yxatdan o'tishda kiritilgan telefon raqamga SMS tarzida jo'natildi."
-        : "Foydalanuvchi hisobini yaratishda xatolik yuz berdi. Iltimos, ma'lumotlarni tekshirib qayta urinib ko'ring.";
+        ? "Tizimga kirish uchun so'raladigan ma'lumotlar ro'yxatdan o'tishda kiritgan telefon raqamingizga SMS shaklida yuborildi, shu ma'lumotdan foydalanib tizimga kiring."
+        : "Foydalanuvchi hisobini yaratishda xatolik yuz berdi. Muammoni hal qilish uchun qo'llab-quvvatlash xizmatiga murojaat qiling yoki qayta urinib ko'ring.";
 
-    const handleButtonClick = () => {
+    const handleSuccessClick = () => {
         if (onAction) {
             onAction();
-        } else if (isSuccess) {
-            window.location.href = "https://app.pos.k-tech.uz/";
         } else {
-            onClose();
+            window.location.href = "https://app.pos.k-tech.uz/";
         }
+    };
+
+    const handleSupportClick = () => {
+        window.open("https://t.me/ktech_pos_support", "_blank", "noopener,noreferrer");
     };
 
     return (
@@ -66,24 +68,69 @@ const ResultModal = ({open, isSuccess, title, description, onClose, onAction, ac
                     {description || defaultDescription}
                 </Typography>
 
-                <Button
-                    fullWidth
-                    onClick={handleButtonClick}
-                    sx={{
-                        height: 48,
-                        background: isSuccess ? "#16A34A" : "#EF4444",
-                        color: "#fff",
-                        fontWeight: 600,
-                        fontSize: 16,
-                        borderRadius: "10px",
-                        textTransform: "none",
-                        "&:hover": {
-                            background: isSuccess ? "#15803D" : "#DC2626",
-                        },
-                    }}
-                >
-                    {actionText || (isSuccess ? t("register.loginBtn") || "Tizimga kirish" : t("common.back") || "Yopish")}
-                </Button>
+                {isSuccess ? (
+                    <Button
+                        fullWidth
+                        onClick={handleSuccessClick}
+                        sx={{
+                            height: 48,
+                            background: "#16A34A",
+                            color: "#fff",
+                            fontWeight: 600,
+                            fontSize: 16,
+                            borderRadius: "10px",
+                            textTransform: "none",
+                            "&:hover": {
+                                background: "#15803D",
+                            },
+                        }}
+                    >
+                        {actionText || t("register.loginBtn") || "Tizimga kirish"}
+                    </Button>
+                ) : (
+                    <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, width: "100%" }}>
+                        <Button
+                            fullWidth
+                            onClick={handleSupportClick}
+                            startIcon={<MessageCircle size={20} />}
+                            sx={{
+                                height: 48,
+                                background: "#0088cc",
+                                color: "#fff",
+                                fontWeight: 600,
+                                fontSize: 15,
+                                borderRadius: "10px",
+                                textTransform: "none",
+                                "&:hover": {
+                                    background: "#0077b5",
+                                },
+                            }}
+                        >
+                            Qo'llab-quvvatlash xizmati (Telegram)
+                        </Button>
+
+                        <Button
+                            fullWidth
+                            variant="outlined"
+                            onClick={onClose}
+                            sx={{
+                                height: 44,
+                                borderColor: "#D1D5DB",
+                                color: "text.primary",
+                                fontWeight: 600,
+                                fontSize: 15,
+                                borderRadius: "10px",
+                                textTransform: "none",
+                                "&:hover": {
+                                    borderColor: "#9CA3AF",
+                                    background: "rgba(0,0,0,0.02)",
+                                },
+                            }}
+                        >
+                            {t("common.back") || "Orqaga"}
+                        </Button>
+                    </Box>
+                )}
             </DialogContent>
         </Dialog>
     );
