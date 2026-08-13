@@ -21,6 +21,7 @@ const Header = () => {
     }, []);
 
     const navItems = [
+        { label: t('nav.download'), href: '#download' },
         { label: t('nav.features'), href: '#hero' },
         { label: t('nav.solutions'), href: '#solution' },
         { label: t('nav.hardware'), href: '#hardware' },

@@ -1,7 +1,10 @@
 export type TranslationKey =
-    | 'nav.features' | 'nav.solutions' | 'nav.hardware' | 'nav.pricing' | 'nav.faq'
+    | 'nav.download' | 'nav.features' | 'nav.solutions' | 'nav.hardware' | 'nav.pricing' | 'nav.faq'
     | 'nav.demo' | 'hero.title' | 'hero.subtitle' | 'hero.badge' | 'nav.login'
     | 'hero.cta1' | 'hero.cta2'
+    | 'download.badge' | 'download.title' | 'download.subtitle' | 'download.recommended'
+    | 'download.legacy' | 'download.x64Desc' | 'download.x86Desc' | 'download.btnX64'
+    | 'download.btnX86' | 'download.loading' | 'download.secure' | 'download.counterLabel'
     | 'problem.title' | 'problem.q1' | 'problem.a1' | 'problem.q2' | 'problem.a2' | 'problem.q3' | 'problem.a3'
     | 'workflow.title' | 'workflow.s1' | 'workflow.s2' | 'workflow.s3' | 'workflow.s4' | 'workflow.s5'
     | 'features.title' | 'features.ai' | 'features.aiDesc' | 'features.offline' | 'features.offlineDesc'
@@ -89,6 +92,7 @@ type Translations = Record<string, Record<TranslationKey, string>>;
 
 export const translations: Translations = {
   uz: {
+    'nav.download': 'Yuklab olish',
     'nav.features': 'Imkoniyatlar',
     'nav.solutions': 'Yechimlar',
     'nav.hardware': 'Uskunalar',
@@ -101,6 +105,18 @@ export const translations: Translations = {
     'hero.badge': "O'rnatish 1 kun, o'rganish 1 soat. 100% aniq hisob-kitob.",
     'hero.cta1': "Mutaxassis bilan bog'lanish",
     'hero.cta2': "Demo videoni ko'rish",
+    'download.badge': 'Desktop App v4.4.8',
+    'download.title': 'Windows uchun K-TECH POS dasturi',
+    'download.subtitle': 'Oflayn va onlayn rejimda barqaror ishlaydigan kassa dasturi',
+    'download.recommended': 'Tavsiya etiladi',
+    'download.legacy': 'Standart tizimlar uchun',
+    'download.x64Desc': 'Zamonaviy kompyuterlar va Windows 10/11 uchun moʻljallangan.',
+    'download.x86Desc': 'Windows 7/8 hamda 32-bit operatsion tizimlar uchun moslashtirilgan.',
+    'download.btnX64': 'x64 Yuklab olish (.exe)',
+    'download.btnX86': 'x86 Yuklab olish (.exe)',
+    'download.loading': 'Yuklanmoqda...',
+    'download.secure': 'Sertifikatlangan xavfsiz oʻrnatuvchi',
+    'download.counterLabel': 'Jami yuklab olishlar:',
     'problem.title': 'Muammolar va yechimlar',
     'problem.q1': 'Navbatlar?',
     'problem.a1': 'Tezkor kassa xizmati.',
@@ -317,6 +333,7 @@ export const translations: Translations = {
     'register.loginBtn': 'Tizimga kirish',
   },
   ru: {
+    'nav.download': 'Скачать',
     'nav.features': 'Возможности',
     'nav.solutions': 'Решения',
     'nav.hardware': 'Оборудование',
@@ -329,6 +346,18 @@ export const translations: Translations = {
     'hero.badge': 'Установка за 1 день, обучение за 1 час. 100% точный учёт.',
     'hero.cta1': 'Связаться со специалистом',
     'hero.cta2': 'Смотреть демо видео',
+    'download.badge': 'Desktop App v4.4.8',
+    'download.title': 'Программа K-TECH POS для Windows',
+    'download.subtitle': 'Кассовая программа для стабильной работы онлайн и офлайн',
+    'download.recommended': 'Рекомендуется',
+    'download.legacy': 'Для стандартных систем',
+    'download.x64Desc': 'Предназначено для современных компьютеров и Windows 10/11.',
+    'download.x86Desc': 'Адаптировано для Windows 7/8 и 32-битных операционных систем.',
+    'download.btnX64': 'Скачать x64 (.exe)',
+    'download.btnX86': 'Скачать x86 (.exe)',
+    'download.loading': 'Загрузка...',
+    'download.secure': 'Сертифицированный безопасный дистрибутив',
+    'download.counterLabel': 'Всего скачиваний:',
     'problem.title': 'Проблемы и решения',
     'problem.q1': 'Очереди?',
     'problem.a1': 'Быстрое кассовое обслуживание.',
@@ -545,6 +574,7 @@ export const translations: Translations = {
     'register.loginBtn': 'Войти в систему',
   },
   en: {
+    'nav.download': 'Download',
     'nav.features': 'WhyUs',
     'nav.solutions': 'Solutions',
     'nav.hardware': 'Hardware',
@@ -557,6 +587,18 @@ export const translations: Translations = {
     'hero.badge': 'Setup in 1 day, learn in 1 hour. 100% accurate accounting.',
     'hero.cta1': 'Contact a Specialist',
     'hero.cta2': 'Watch Demo Video',
+    'download.badge': 'Desktop App v4.4.8',
+    'download.title': 'K-TECH POS App for Windows',
+    'download.subtitle': 'Reliable POS application working seamlessly online & offline',
+    'download.recommended': 'Recommended',
+    'download.legacy': 'Standard Systems',
+    'download.x64Desc': 'Designed for modern PCs and Windows 10/11 systems.',
+    'download.x86Desc': 'Optimized for Windows 7/8 and 32-bit operating systems.',
+    'download.btnX64': 'Download x64 (.exe)',
+    'download.btnX86': 'Download x86 (.exe)',
+    'download.loading': 'Downloading...',
+    'download.secure': 'Certified secure installer',
+    'download.counterLabel': 'Total downloads:',
     'problem.title': 'Problems & Solutions',
     'problem.q1': 'Long queues?',
     'problem.a1': 'Fast checkout service.',

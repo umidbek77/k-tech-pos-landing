@@ -119,7 +119,11 @@ const HeroSection = () => {
                                 maxWidth: 420,
                             }}
                         >
-                            <Button className="h-12 w-full sm:w-auto px-6 shadow-md text-md">
+                            {/* Mutaxassis bilan bog'lanish tugmasi */}
+                            <Button
+                                className="h-12 w-full sm:w-auto px-6 shadow-md text-md"
+                                onClick={() => window.open("https://t.me/ktech_pos_support", "_blank")}
+                            >
                                 {t("hero.cta1")}
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>

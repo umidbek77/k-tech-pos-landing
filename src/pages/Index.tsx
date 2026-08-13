@@ -8,12 +8,14 @@ import SupportFAQ from '@/components/SupportFAQ';
 // import DemoForm from '@/components/DemoForm';
 import Footer from '@/components/Footer';
 import {Industries} from "@/components/Industries.tsx";
+import {DownloadSection} from "@/components/DownloadSection.tsx";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <HeroSection />
+        <DownloadSection />
       <ProblemSolution />
       <HowItWorks />
       <Industries />
