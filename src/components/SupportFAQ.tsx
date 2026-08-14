@@ -23,7 +23,7 @@ const SupportFAQ = () => {
             component="section"
             id="faq"
             sx={{
-                py: { xs: 2, md: 4 },
+                py:2,
             }}
         >
             <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, sm: 3 } }}>

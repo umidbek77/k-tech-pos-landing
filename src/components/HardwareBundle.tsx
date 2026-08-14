@@ -19,7 +19,7 @@ const HardwareBundle = () => {
             <Box
                 sx={{
                     background: "linear-gradient(135deg, #0F172A, #0B1E2D)",
-                    py: { xs: 4, md: 6 },
+                    py: 4,
                 }}
             >
                 <Box sx={{ maxWidth: 1400, mx: "auto", px: 2, textAlign: "center" }}>

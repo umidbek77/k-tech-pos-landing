@@ -16,7 +16,7 @@ const Footer = () => {
             sx={{
                 borderTop: "1px solid #D2D1D1FF",
                 backdropFilter: "blur(12px)",
-                pt: { xs: 6, md: 8 },
+                pt: { xs: 2, md: 6 },
                 pb: { xs: 4, md: 4 },
             }}
         >
@@ -127,7 +127,7 @@ const Footer = () => {
                         </Typography>
 
                         {[
-                            { icon: Phone, text: "+998 90 123 45 67" },
+                            { icon: Phone, text: "+998 94 239 15 18" },
                             { icon: Mail, text: "info@k-tech.uz" },
                             { icon: MapPin, text: "Urgench, Xorazm" },
                         ].map((item, i) => (

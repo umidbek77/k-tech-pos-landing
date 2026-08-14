@@ -14,7 +14,7 @@ const HowItWorks = () => {
   ];
 
   return (
-      <section className="py-8 md:py-10 lg:py-12 bg-muted/30">
+      <section className="py-6 md:py-8 lg:py-10 bg-muted/30">
         <div className="container mx-auto px-3 sm:px-4">
 
           <motion.h2

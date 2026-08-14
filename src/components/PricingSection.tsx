@@ -53,7 +53,7 @@ const PricingSection = () => {
         <Box
             id="pricing"
             sx={{
-                py: 6,
+                py: 4,
                 background: isDark ? "#0B1220" : "rgba(0,0,0,0.03)",
             }}
         >

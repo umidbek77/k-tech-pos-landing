@@ -3,28 +3,17 @@ import {Toaster as Sonner} from "@/components/ui/sonner";
 import {TooltipProvider} from "@/components/ui/tooltip";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-
 import {createTheme, CssBaseline, ThemeProvider as MuiThemeProvider,} from "@mui/material";
-
 import {ThemeProvider as NextThemesProvider, useTheme,} from "next-themes";
-
 import {LanguageProvider} from "@/contexts/LanguageContext";
-
 import Index from "./pages/Index";
 import ActivatePage from "./pages/ActivatePage";
 import NotFound from "./pages/NotFound";
-
 import {useMemo} from "react";
 
 const queryClient = new QueryClient();
-
-function MuiThemeWrapper({
-                           children,
-                         }: {
-  children: React.ReactNode;
-}) {
+function MuiThemeWrapper({ children }: { children: React.ReactNode; }) {
   const { resolvedTheme } = useTheme();
-
   const muiTheme = useMemo(
       () =>
           createTheme({
@@ -55,7 +44,6 @@ const App = () => (
             <TooltipProvider>
               <Toaster />
               <Sonner />
-
               <BrowserRouter>
                 <Routes>
                   <Route path="/" element={<Index />} />
