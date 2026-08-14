@@ -1,6 +1,6 @@
 import {useLanguage} from "@/contexts/LanguageContext";
-import { useTheme } from "next-themes";
-import {Instagram, Mail, MapPin, Phone, Send, Youtube,} from "lucide-react";
+import {useTheme} from "next-themes";
+import {Instagram, Mail, MapPin, Phone, Send, Youtube} from "lucide-react";
 import {Box, Typography} from "@mui/material";
 
 const Footer = () => {
@@ -9,6 +9,12 @@ const Footer = () => {
     const scrollTo = (href: string) => {
         document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     };
+
+    const socialLinks = [
+        { icon: Send, href: "https://t.me/ktech_pos_support" },
+        { icon: Instagram, href: "https://www.instagram.com/ktechpos_official/" },
+        { icon: Youtube, href: "https://youtube.com" },
+    ];
 
     return (
         <Box
@@ -163,9 +169,13 @@ const Footer = () => {
                                 gap: 1.5,
                             }}
                         >
-                            {[Send, Instagram, Youtube].map((Icon, i) => (
+                            {socialLinks.map((item, i) => (
                                 <Box
                                     key={i}
+                                    component="a"
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     sx={{
                                         width: 40,
                                         height: 40,
@@ -175,14 +185,17 @@ const Footer = () => {
                                         alignItems: "center",
                                         justifyContent: "center",
                                         cursor: "pointer",
+                                        color: "inherit",
+                                        textDecoration: "none",
                                         transition: "0.3s",
                                         "&:hover": {
                                             background: "#22C55E",
+                                            borderColor: "#22C55E",
                                             color: "#fff",
                                         },
                                     }}
                                 >
-                                    <Icon size={18} />
+                                    <item.icon size={18} />
                                 </Box>
                             ))}
                         </Box>

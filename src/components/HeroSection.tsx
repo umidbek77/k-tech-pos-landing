@@ -3,7 +3,7 @@ import {Button} from "@/components/ui/button";
 import {ArrowRight, Play} from "lucide-react";
 import {Box, Typography} from "@mui/material";
 
-const images = ["/desk.png", "/cloud.png", "/mobil.png"];
+const images = ["/desk.png", "/cloud.png", "/img_1.png"];
 
 const HeroSection = () => {
     const { t } = useLanguage();
@@ -119,7 +119,6 @@ const HeroSection = () => {
                                 maxWidth: 420,
                             }}
                         >
-                            {/* Mutaxassis bilan bog'lanish tugmasi */}
                             <Button
                                 className="h-12 w-full sm:w-auto px-6 shadow-md text-md"
                                 onClick={() => window.open("https://t.me/ktech_pos_support", "_blank")}
@@ -153,44 +152,57 @@ const HeroSection = () => {
                         <Box
                             key={index}
                             sx={{
-                                overflow: "hidden",
-                                borderRadius: "20px",
+                                overflow: 'hidden',
+                                borderRadius: '20px',
+                                background: '#fff',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
 
                                 height:
                                     index === 1
                                         ? { xs: 240, sm: 260, md: 320 }
-                                        : { xs: 260, sm: 300, md: 380 },
+                                        : index === 2
+                                            ? { xs: 260, sm: 300, md: 380 }
+                                            : { xs: 260, sm: 300, md: 380 },
 
                                 transform:
                                     index === 1
-                                        ? { xs: "none", md: "translateY(40px)" }
-                                        : "none",
+                                        ? { xs: 'none', md: 'translateY(40px)' }
+                                        : 'none',
 
                                 boxShadow:
                                     index === 1
-                                        ? "0 8px 25px rgba(0,0,0,0.1)"
-                                        : "0 20px 40px rgba(0,0,0,0.15)",
+                                        ? '0 8px 25px rgba(0,0,0,0.1)'
+                                        : '0 20px 40px rgba(0,0,0,0.15)',
 
-                                transition: "0.3s",
+                                transition: '0.3s',
                             }}
                         >
                             <Box
-                                component="img"
+                                component='img'
                                 src={src}
-                                alt="POS"
+                                alt='POS'
                                 sx={{
-                                    width: "100%",
-                                    height: "100%",
-                                    objectFit: "cover",
-                                    objectPosition:
-                                        index === 0
-                                            ? "center 20%"
-                                            : index === 1
-                                                ? "center 30%"
-                                                : "center 35%",
-                                    transition: "0.4s ease",
-                                    "&:hover": {
-                                        transform: "scale(1.04)",
+                                    ...(index === 2
+                                        ? {
+                                            width: '68%',
+                                            height: '88%',
+                                            objectFit: 'contain',
+                                        }
+                                        : {
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: 'cover',
+                                            objectPosition:
+                                                index === 0
+                                                    ? 'center 20%'
+                                                    : 'center 30%',
+                                        }),
+
+                                    transition: '0.4s ease',
+                                    '&:hover': {
+                                        transform: 'scale(1.1)'
                                     },
                                 }}
                             />

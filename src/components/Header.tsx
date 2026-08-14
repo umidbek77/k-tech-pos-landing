@@ -4,9 +4,26 @@ import {useTheme} from 'next-themes';
 import {Menu, Moon, Sun, X} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {AnimatePresence, motion} from 'framer-motion';
-import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import {Link} from "react-router-dom";
 
+const languages = [
+    {
+        code: 'uz',
+        label: 'UZ',
+        flag: 'https://purecatamphetamine.github.io/country-flag-icons/3x2/UZ.svg'
+    },
+    {
+        code: 'ru',
+        label: 'РУ',
+        flag: 'https://purecatamphetamine.github.io/country-flag-icons/3x2/RU.svg'
+    },
+    {
+        code: 'en',
+        label: 'EN',
+        flag: 'https://purecatamphetamine.github.io/country-flag-icons/3x2/GB.svg'
+    },
+] as const;
 
 const Header = () => {
     const { lang, setLang, t } = useLanguage();
@@ -33,6 +50,8 @@ const Header = () => {
         setMobileOpen(false);
         document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
     };
+
+    const currentLang = languages.find((l) => l.code === lang) || languages[0];
 
     return (
         <header
@@ -85,16 +104,35 @@ const Header = () => {
                 <div className="hidden lg:flex items-center gap-4">
 
                     <div className="pt-1">
-                        <Select value={lang} onValueChange={(value) =>
-                            setLang(value as typeof lang)
-                        }>
-                            <SelectTrigger className="w-full">
-                                <SelectValue />
+                        <Select
+                            value={lang}
+                            onValueChange={(value) => setLang(value as typeof lang)}
+                        >
+                            <SelectTrigger className="w-[105px] h-10 px-2.5 flex items-center gap-2">
+                                <SelectValue>
+                                    <div className="flex items-center gap-2 font-medium">
+                                        <img
+                                            src={currentLang.flag}
+                                            alt={currentLang.label}
+                                            className="w-5 h-3.5 object-cover rounded-xs shadow-xs"
+                                        />
+                                        <span>{currentLang.label}</span>
+                                    </div>
+                                </SelectValue>
                             </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="uz">UZ</SelectItem>
-                                <SelectItem value="ru">РУ</SelectItem>
-                                <SelectItem value="en">EN</SelectItem>
+                            <SelectContent align="end">
+                                {languages.map((item) => (
+                                    <SelectItem key={item.code} value={item.code}>
+                                        <div className="flex items-center gap-2 font-medium">
+                                            <img
+                                                src={item.flag}
+                                                alt={item.label}
+                                                className="w-5 h-3.5 object-cover rounded-xs shadow-xs"
+                                            />
+                                            <span>{item.label}</span>
+                                        </div>
+                                    </SelectItem>
+                                ))}
                             </SelectContent>
                         </Select>
                     </div>
@@ -145,37 +183,56 @@ const Header = () => {
                                 </button>
                             ))}
 
-                            <div className="pt-4 border-t border-border">
-                                <Select value={lang} onValueChange={(value) =>
-                                    setLang(value as typeof lang)
-                                }>
-                                    <SelectTrigger className="w-full">
-                                        <SelectValue />
+                            <div className="pt-4 border-t border-border flex items-center justify-between gap-3">
+                                <Select
+                                    value={lang}
+                                    onValueChange={(value) => setLang(value as typeof lang)}
+                                >
+                                    <SelectTrigger className="w-full flex items-center gap-2">
+                                        <SelectValue>
+                                            <div className="flex items-center gap-2 font-medium">
+                                                <img
+                                                    src={currentLang.flag}
+                                                    alt={currentLang.label}
+                                                    className="w-5 h-3.5 object-cover rounded-xs shadow-xs"
+                                                />
+                                                <span>{currentLang.label}</span>
+                                            </div>
+                                        </SelectValue>
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="uz">UZ</SelectItem>
-                                        <SelectItem value="ru">РУ</SelectItem>
-                                        <SelectItem value="en">EN</SelectItem>
+                                        {languages.map((item) => (
+                                            <SelectItem key={item.code} value={item.code}>
+                                                <div className="flex items-center gap-2 font-medium">
+                                                    <img
+                                                        src={item.flag}
+                                                        alt={item.label}
+                                                        className="w-5 h-3.5 object-cover rounded-xs shadow-xs"
+                                                    />
+                                                    <span>{item.label}</span>
+                                                </div>
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
+
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                                >
+                                    <Sun className="h-4 w-4 dark:hidden" />
+                                    <Moon className="h-4 w-4 hidden dark:block" />
+                                </Button>
                             </div>
 
                             <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                                onClick={() => window.open("https://app.pos.k-tech.uz/authentication/login", "_blank")}
+                                className="w-full bg-primary text-primary-foreground mt-2 shadow-md"
                             >
-                                <Sun className="h-4 w-4 dark:hidden" />
-                                <Moon className="h-4 w-4 hidden dark:block" />
+                                {t('nav.login')}
                             </Button>
                         </div>
-
-                        <Button
-                            onClick={() => window.open("https://app.pos.k-tech.uz/authentication/login", "_blank")}
-                            className="w-full bg-primary text-primary-foreground mt-2 shadow-md"
-                        >
-                            {t('nav.login')}
-                        </Button>
                     </motion.div>
                 )}
             </AnimatePresence>

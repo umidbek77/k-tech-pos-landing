@@ -71,10 +71,10 @@ const SupportFAQ = () => {
                             borderRadius: "16px",
                             display: "flex",
                             alignItems: "center",
+                            justifyContent: "center",
                             gap: 2,
                             flexDirection: { xs: "row", sm: "row" },
-                            backgroundColor: "rgba(0,0,0,0.04)",
-                            border: "1px solid #E5E7EB",
+                            backgroundColor: "rgba(34, 197, 94, 0.08)",
                             boxShadow: "0 2px 6px rgba(0,0,0,0.05)",
                         }}
                     >
