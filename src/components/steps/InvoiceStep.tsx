@@ -25,12 +25,19 @@ type PaymentStatus =
     | "PENDING"
     | "SUCCESS";
 
-const InvoiceStep = ({tenantId, planId, invoiceId, setInvoiceId, onNext, onBack,}: {
+const InvoiceStep = ({
+                         tenantId,
+                         planId,
+                         invoiceId,
+                         setInvoiceId,
+                         onNext,
+                         onBack,
+                     }: {
     tenantId: number;
     planId: number;
     invoiceId?: number | null;
     setInvoiceId: (id: number) => void;
-    onNext: () => void;
+    onNext: (invoiceData?: InvoiceResult) => void;
     onBack?: () => void;
 }) => {
     const { t, lang } = useLanguage();
@@ -452,7 +459,7 @@ const InvoiceStep = ({tenantId, planId, invoiceId, setInvoiceId, onNext, onBack,
 
                         <Button
                             fullWidth
-                            onClick={onNext}
+                            onClick={() => onNext(invoice)}
                             sx={{
                                 height: 50,
                                 background: "#16A34A",

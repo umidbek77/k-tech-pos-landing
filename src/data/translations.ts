@@ -17,6 +17,16 @@ export type TranslationKey =
     | 'pricing.title' | 'pricing.note' | 'pricing.start' | 'pricing.business' | 'pricing.enterprise'
     | 'pricing.startPrice' | 'pricing.businessPrice' | 'pricing.enterprisePrice'
     | 'pricing.startDesc' | 'pricing.businessDesc' | 'pricing.enterpriseDesc'| 'pricing.popular' | 'pricing.forMonths' | 'pricing.currency'
+    | 'pricing.free'
+    | 'pricing.promoPrice'
+    | 'pricing.discount'
+    | 'invoice.freePlan'
+    | 'invoice.noPaymentRequired'
+    | 'invoice.view'
+    | 'invoice.download'
+    | 'invoice.telegram'
+    | 'invoice.phone'
+    | 'invoice.shareText'
     | 'pricing.pos' | 'pricing.users' | 'pricing.warehouses' | 'pricing.graceDays' | 'pricing.defaultDesc'
     | 'pricing.start.f1' | 'pricing.start.f2' | 'pricing.start.f3' | 'pricing.start.f4'
     | 'pricing.start.f5' | 'pricing.business.f1'| 'pricing.business.f2' | 'pricing.business.f3' | 'pricing.business.f4' | 'pricing.business.f5' | 'pricing.business.f6' | 'pricing.business.f7' | 'pricing.enterprise.f1' | 'pricing.enterprise.f2' | 'pricing.enterprise.f3' | 'pricing.enterprise.f4' | 'pricing.enterprise.f5' | 'pricing.enterprise.f6' | 'pricing.enterprise.f7'
@@ -171,6 +181,16 @@ export const translations: Translations = {
     'pricing.popular': 'Eng mashhur',
     'pricing.forMonths': 'oy uchun',
     'pricing.currency': 'so’m',
+    'pricing.free': 'Bepul',
+    'pricing.promoPrice': 'Aksiya narxi',
+    'pricing.discount': 'Chegirma',
+    'invoice.freePlan': 'Bepul tarif',
+    'invoice.noPaymentRequired': "Ushbu tarif uchun to'lov talab etilmaydi.",
+    'invoice.view': "Ko'rish",
+    'invoice.download': 'Yuklab olish',
+    'invoice.telegram': 'Telegram',
+    'invoice.phone': 'Telefon raqam',
+    'invoice.shareText': 'Hisob-faktura ma\'lumotlari',
     'pricing.pos': 'ta POS kassa',
     'pricing.users': 'ta foydalanuvchi',
     'pricing.warehouses': 'ta omborxona',
@@ -412,6 +432,16 @@ export const translations: Translations = {
     'pricing.popular': 'Популярный',
     'pricing.forMonths': 'мес.',
     'pricing.currency': 'сум',
+    'pricing.free': 'Бесплатно',
+    'pricing.promoPrice': 'Акционная цена',
+    'pricing.discount': 'Скидка',
+    'invoice.freePlan': 'Бесплатный тариф',
+    'invoice.noPaymentRequired': 'Для данного тарифа оплата не требуется.',
+    'invoice.view': 'Просмотр',
+    'invoice.download': 'Скачать',
+    'invoice.telegram': 'Telegram',
+    'invoice.phone': 'Номер телефона',
+    'invoice.shareText': 'Данные счёта на оплату',
     'pricing.pos': 'POS касс',
     'pricing.users': 'пользователей',
     'pricing.warehouses': 'складов',
@@ -653,6 +683,16 @@ export const translations: Translations = {
     'pricing.popular': 'Most Popular',
     'pricing.forMonths': 'months',
     'pricing.currency': 'UZS',
+    'pricing.free': 'Free',
+    'pricing.promoPrice': 'Promo Price',
+    'pricing.discount': 'Discount',
+    'invoice.freePlan': 'Free Plan',
+    'invoice.noPaymentRequired': 'No payment required for this plan.',
+    'invoice.view': 'View',
+    'invoice.download': 'Download',
+    'invoice.telegram': 'Telegram',
+    'invoice.phone': 'Phone Number',
+    'invoice.shareText': 'Invoice Details',
     'pricing.pos': 'POS registers',
     'pricing.users': 'users',
     'pricing.warehouses': 'warehouses',

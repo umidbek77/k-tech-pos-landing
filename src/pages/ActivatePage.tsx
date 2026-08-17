@@ -11,6 +11,14 @@ import Footer from "@/components/Footer";
 import {useLanguage} from "@/contexts/LanguageContext";
 import {useSearchParams} from "react-router-dom";
 
+interface Plan {
+    id: number;
+    name: string;
+    price: number;
+    isFree?: boolean;
+    promotionalPrice?: number;
+}
+
 const ActivatePage = () => {
     const { t } = useLanguage();
     const [searchParams] = useSearchParams();
@@ -30,6 +38,8 @@ const ActivatePage = () => {
     const [phoneNumber, setPhoneNumber] = useState<string>("");
     const [countryId, setCountryId] = useState<string>("");
 
+    const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+
     const [userInfo, setUserInfo] = useState<{
         fullName: string;
         telegramNick?: string;
@@ -42,12 +52,37 @@ const ActivatePage = () => {
     const urlStep = searchParams.get("step");
 
     useEffect(() => {
+        const fetchPlanDetails = async () => {
+            if (!planId) return;
+            try {
+                const res = await fetch("https://api.pos.k-tech.uz/api/v1/plans");
+                const data = await res.json();
+                const content: Plan[] = data?.content || data || [];
+                const found = content.find((p) => p.id === planId);
+                if (found) {
+                    setSelectedPlan(found);
+                }
+            } catch (e) {
+                console.error("Fetch plan error:", e);
+            }
+        };
+
+        fetchPlanDetails();
+    }, [planId]);
+
+    const isFreePlan = Boolean(
+        selectedPlan &&
+        (selectedPlan.isFree || selectedPlan.price === 0) &&
+        (!selectedPlan.promotionalPrice || selectedPlan.promotionalPrice === 0)
+    );
+
+    useEffect(() => {
         const pendingStep = localStorage.getItem("pending_activate_step");
         if (urlStep === "5" || pendingStep === "5") {
-            setActiveStep(5);
+            setActiveStep(isFreePlan ? 4 : 5);
             localStorage.removeItem("pending_activate_step");
         }
-    }, [urlStep]);
+    }, [urlStep, isFreePlan]);
 
     useEffect(() => {
         if (tenantId) localStorage.setItem("activate_tenant_id", String(tenantId));
@@ -55,17 +90,34 @@ const ActivatePage = () => {
         if (userInfo.fullName) localStorage.setItem("activate_user_info", JSON.stringify(userInfo));
     }, [tenantId, invoiceId, userInfo]);
 
-    const steps = [
-        t("activate.step1") || "Oferta",
-        t("form.phone") || "Telefon tasdiqlash",
-        t("activate.step2") || "Ma'lumotlar",
-        t("activate.step3") || "Hisob-faktura",
-        t("activate.step4") || "To'lov",
-        t("register.title") || "Foydalanuvchi hisobi",
-    ];
+    const steps = isFreePlan
+        ? [
+            t("activate.step1") || "Oferta",
+            t("form.phone") || "Telefon tasdiqlash",
+            t("activate.step2") || "Ma'lumotlar",
+            t("activate.step3") || "Hisob-faktura",
+            t("register.title") || "Foydalanuvchi hisobi",
+        ]
+        : [
+            t("activate.step1") || "Oferta",
+            t("form.phone") || "Telefon tasdiqlash",
+            t("activate.step2") || "Ma'lumotlar",
+            t("activate.step3") || "Hisob-faktura",
+            t("activate.step4") || "To'lov",
+            t("register.title") || "Foydalanuvchi hisobi",
+        ];
 
     const handleBack = () => {
         setActiveStep((prev) => Math.max(0, prev - 1));
+    };
+
+    const handleInvoiceNext = (invoiceData?: any) => {
+        const isInvoiceZero = invoiceData?.pendingAmount === 0;
+        if (isFreePlan || isInvoiceZero) {
+            setActiveStep(isFreePlan ? 4 : 5);
+        } else {
+            setActiveStep(4);
+        }
     };
 
     return (
@@ -170,11 +222,11 @@ const ActivatePage = () => {
                             invoiceId={invoiceId}
                             setInvoiceId={setInvoiceId}
                             onBack={handleBack}
-                            onNext={() => setActiveStep(4)}
+                            onNext={handleInvoiceNext}
                         />
                     )}
 
-                    {activeStep === 4 && (
+                    {!isFreePlan && activeStep === 4 && (
                         <PaymentStep
                             invoiceId={invoiceId}
                             onBack={handleBack}
@@ -182,7 +234,7 @@ const ActivatePage = () => {
                         />
                     )}
 
-                    {activeStep === 5 && (
+                    {((isFreePlan && activeStep === 4) || (!isFreePlan && activeStep === 5)) && (
                         <RegisterUserStep
                             tenantId={tenantId || 0}
                             fullName={userInfo.fullName || "Foydalanuvchi"}
