@@ -1,9 +1,9 @@
-import {useLanguage} from "@/contexts/LanguageContext";
-import {motion} from "framer-motion";
-import {Box, Button, Chip, CircularProgress, Tooltip, Typography, useTheme} from "@mui/material";
-import {Check, Sparkles, Star, Zap} from "lucide-react";
-import {useNavigate} from "react-router-dom";
-import {useEffect, useState} from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { motion } from "framer-motion";
+import { Box, Button, Chip, CircularProgress, Tooltip, Typography, useTheme } from "@mui/material";
+import { Check, Sparkles, Star, Zap } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 interface Plan {
     id: number;
@@ -16,7 +16,6 @@ interface Plan {
     graceDays?: number;
     description?: string;
     active: boolean;
-    isFree?: boolean;
     promotionalPrice?: number;
     isAi?: boolean;
     aiDescriptionUzLatn?: string;
@@ -67,7 +66,7 @@ const PricingSection = () => {
         <Box
             id="pricing"
             sx={{
-                py: 4,
+                py: { xs: 5, md: 8 },
                 background: isDark ? "#0B1220" : "rgba(0,0,0,0.03)",
             }}
         >
@@ -78,6 +77,7 @@ const PricingSection = () => {
                             sx={{
                                 fontSize: { xs: 28, md: 36 },
                                 fontWeight: 700,
+                                mb: 0.5,
                             }}
                         >
                             {t("pricing.title")}
@@ -103,8 +103,11 @@ const PricingSection = () => {
                         }}
                     >
                         {apiPlans.map((plan, i) => {
-                            const isFree = Boolean(plan.isFree);
-                            const hasPromo = isFree && plan.promotionalPrice != null && plan.promotionalPrice > 0;
+                            const hasPromo =
+                                plan.promotionalPrice !== undefined &&
+                                plan.promotionalPrice !== null &&
+                                plan.promotionalPrice !== plan.price;
+
                             const aiDesc = getAiDescription(plan);
 
                             const features = [
@@ -205,19 +208,6 @@ const PricingSection = () => {
                                                             }}
                                                         />
                                                     )}
-                                                    {isFree && (
-                                                        <Chip
-                                                            label={t("pricing.free")}
-                                                            size="small"
-                                                            sx={{
-                                                                fontWeight: 700,
-                                                                fontSize: 11,
-                                                                bgcolor: "rgba(34, 197, 94, 0.12)",
-                                                                color: "#16A34A",
-                                                                borderRadius: "6px",
-                                                            }}
-                                                        />
-                                                    )}
                                                 </Box>
                                             </Box>
 
@@ -230,28 +220,10 @@ const PricingSection = () => {
                                             </Typography>
 
                                             <Box sx={{ display: "flex", alignItems: "baseline", gap: 1.2, mb: 2, minHeight: 38 }}>
-                                                {isFree && !hasPromo ? (
+                                                {hasPromo ? (
                                                     <>
                                                         <Typography sx={{ fontSize: 28, fontWeight: 800, color: "#16A34A", lineHeight: 1 }}>
-                                                            {t("pricing.free")}
-                                                        </Typography>
-                                                        {plan.price > 0 && (
-                                                            <Typography
-                                                                sx={{
-                                                                    fontSize: 17,
-                                                                    color: "text.disabled",
-                                                                    textDecoration: "line-through",
-                                                                    fontWeight: 600,
-                                                                }}
-                                                            >
-                                                                {plan.price.toLocaleString()} {t("pricing.currency")}
-                                                            </Typography>
-                                                        )}
-                                                    </>
-                                                ) : hasPromo ? (
-                                                    <>
-                                                        <Typography sx={{ fontSize: 28, fontWeight: 800, color: "#16A34A", lineHeight: 1 }}>
-                                                            {plan.promotionalPrice?.toLocaleString()} {t("pricing.currency")}
+                                                            {Number(plan.promotionalPrice).toLocaleString()} {t("pricing.currency")}
                                                         </Typography>
                                                         <Typography
                                                             sx={{
@@ -261,12 +233,12 @@ const PricingSection = () => {
                                                                 fontWeight: 600,
                                                             }}
                                                         >
-                                                            {plan.price.toLocaleString()} {t("pricing.currency")}
+                                                            {Number(plan.price).toLocaleString()} {t("pricing.currency")}
                                                         </Typography>
                                                     </>
                                                 ) : (
                                                     <Typography sx={{ fontSize: 28, fontWeight: 800, color: "#16A34A", lineHeight: 1 }}>
-                                                        {plan.price.toLocaleString()} {t("pricing.currency")}
+                                                        {Number(plan.price).toLocaleString()} {t("pricing.currency")}
                                                     </Typography>
                                                 )}
                                             </Box>
