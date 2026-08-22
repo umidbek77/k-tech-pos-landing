@@ -5,6 +5,7 @@ export type TranslationKey =
     | 'download.badge' | 'download.title' | 'download.subtitle' | 'download.recommended'
     | 'download.legacy' | 'download.x64Desc' | 'download.x86Desc' | 'download.btnX64'
     | 'download.btnX86' | 'download.loading' | 'download.secure' | 'download.counterLabel'
+    | 'download.size' | 'download.androidTitle' | 'download.androidDesc' | 'download.btnAndroid'
     | 'problem.title' | 'problem.q1' | 'problem.a1' | 'problem.q2' | 'problem.a2' | 'problem.q3' | 'problem.a3'
     | 'workflow.title' | 'workflow.s1' | 'workflow.s2' | 'workflow.s3' | 'workflow.s4' | 'workflow.s5'
     | 'features.title' | 'features.ai' | 'features.aiDesc' | 'features.offline' | 'features.offlineDesc'
@@ -43,47 +44,31 @@ export type TranslationKey =
     | 'industries.malls' | 'industries.mallsDesc'
     | 'industries.hypermarkets' | 'industries.hypermarketsDesc'
     | 'industries.supermarkets' | 'industries.supermarketsDesc'
-    | 'footer.product'
-    | 'footer.contact'
-    | 'footer.social'
-    | 'footer.privacy'
-    | 'footer.terms'
-    | 'footer.demo'
-    | 'footer.features'
-    | 'footer.pricing'
-    | 'footer.dashboard'
-    | 'offer.title'
-    | 'offer.desc'
-    | 'offer.view'
-    | 'offer.accept'
-    | 'common.next'
-    | 'common.verify'
+    | 'footer.product' | 'footer.contact' | 'footer.social' | 'footer.privacy' | 'footer.terms'
+    | 'footer.demo' | 'footer.features' | 'footer.pricing' | 'footer.dashboard'
+    | 'offer.title' | 'offer.desc' | 'offer.view' | 'offer.accept'
+    | 'common.next' | 'common.verify'
     | 'form.title' | 'form.name' | 'form.phone' | 'form.phoneVerify' | 'form.address' | 'form.note' | 'form.loading'
     | 'form.tenantName' | 'form.inn' | 'form.bankAccount' | 'form.mfo'
     | 'form.receiptHeader' | 'form.receiptFooter' | 'form.tenantInfo'| 'form.smsSend' | 'form.smsEnterCode' | 'form.smsTimeLeft'
     | 'form.smsVerified' | 'form.smsVerifyNotice' | 'form.checking'
-    | 'activate.title'
-    | 'activate.step1'
-    | 'activate.step2'
-    | 'activate.step3'
-    | 'payment.title' | 'payment.subtitle'
-    | 'activate.step4'
-    | 'invoice.title' | 'invoice.subtitle' | 'invoice.popular'
-    | 'invoice.submit' | 'invoice.error'
-    | 'invoice.created' | 'invoice.createdDesc'
-    | 'invoice.invoiceId' | 'invoice.tenantId' | 'invoice.amount'
+    | 'activate.title' | 'activate.step1' | 'activate.step2' | 'activate.step3'
+    | 'payment.title' | 'payment.subtitle' | 'activate.step4'
+    | 'invoice.title' | 'invoice.subtitle' | 'invoice.popular' | 'invoice.submit' | 'invoice.error'
+    | 'invoice.created' | 'invoice.createdDesc' | 'invoice.invoiceId' | 'invoice.tenantId' | 'invoice.amount'
     | 'invoice.plan' | 'invoice.status' | 'invoice.expiredAt' | 'invoice.plansError'
-    | 'invoice.status.PAID'
-    | 'invoice.status.UNPAID'
-    | 'invoice.status.CANCELLED'
-    | 'invoice.status.PENDING'
-    | 'invoice.status.SUCCESS'
+    | 'invoice.status.PAID' | 'invoice.status.UNPAID' | 'invoice.status.CANCELLED' | 'invoice.status.PENDING' | 'invoice.status.SUCCESS'
     | 'invoice.activateDesc' | 'invoice.activateBtn' | 'invoice.invoiceNumber' | 'invoice.activateTitle' | 'common.back'
     | 'support.subtitle'
     | 'register.title' | 'register.subtitle' | 'register.username'
     | 'register.password' | 'register.confirmPassword' | 'register.role'
     | 'register.submit' | 'register.success' | 'register.successDesc'
-    | 'register.passwordMismatch' | 'register.loginBtn';
+    | 'register.passwordMismatch' | 'register.loginBtn'
+    | 'cases.badge' | 'cases.title' | 'cases.subtitle'
+    | 'cases.tab1' | 'cases.prob1' | 'cases.sol1' | 'cases.feat1_1' | 'cases.feat1_2' | 'cases.feat1_3'
+    | 'cases.tab2' | 'cases.prob2' | 'cases.sol2' | 'cases.feat2_1' | 'cases.feat2_2' | 'cases.feat2_3'
+    | 'cases.tab3' | 'cases.prob3' | 'cases.sol3' | 'cases.feat3_1' | 'cases.feat3_2' | 'cases.feat3_3'
+    | 'cases.task' | 'cases.solution';
 
 type Translations = Record<string, Record<TranslationKey, string>>;
 
@@ -109,11 +94,15 @@ export const translations: Translations = {
     'download.legacy': 'Standart tizimlar uchun',
     'download.x64Desc': 'Zamonaviy kompyuterlar va Windows 10/11 uchun moʻljallangan.',
     'download.x86Desc': 'Windows hamda 32-bit operatsion tizimlar uchun moslashtirilgan.',
-    'download.btnX64': 'x64 Yuklab olish (.exe)',
-    'download.btnX86': 'x86 Yuklab olish (.exe)',
+    'download.btnX64': 'x64 Yuklab olish',
+    'download.btnX86': 'x86 Yuklab olish ',
     'download.loading': 'Yuklanmoqda...',
     'download.secure': 'Sertifikatlangan xavfsiz oʻrnatuvchi',
     'download.counterLabel': 'Jami yuklab olishlar:',
+    'download.size': 'Hajmi:',
+    'download.androidTitle': 'Android Ilova',
+    'download.androidDesc': 'Smartfonlar va planshetlar orqali boshqarish uchun qulay ilova.',
+    'download.btnAndroid': 'Google Play orqali yuklash',
     'problem.title': 'Muammolar va yechimlar',
     'problem.q1': 'Navbatlar?',
     'problem.a1': 'Tezkor kassa xizmati.',
@@ -172,7 +161,7 @@ export const translations: Translations = {
     'pricing.defaultDesc': 'Barcha asosiy imkoniyatlar',
     'social.badge': "100+ do'kon allaqachon avtomatlashtirilgan",
     'support.title': "Qo'llab-quvvatlash",
-    'support.guarantee': "Texnik yordam 15 daqiqa ichida javob beradi va o‘zbek, rus, ingliz tillarida yordam ko‘rsatadi.",
+    'support.guarantee': "Texnik yordam 5 daqiqa ichida javob beradi va o‘zbek, rus, ingliz tillarida yordam ko‘rsatadi.",
     'faq.q1': "Ma'lumotlarni ko'chirish qanchalik oson?",
     'faq.a1': "Bizning mutaxassislarimiz barcha ma'lumotlaringizni ko'chirib beradi. Excel, 1C yoki boshqa tizimlardan import qilish mumkin.",
     'faq.q2': "Soliq (GNK) integratsiyasi bormi?",
@@ -306,6 +295,29 @@ export const translations: Translations = {
     'register.successDesc': 'Endi yaratilgan foydalanuvchi nomi va parol bilan tizimga kirishingiz mumkin.',
     'register.passwordMismatch': 'Kiritilgan parollar mos kelmadi!',
     'register.loginBtn': 'Tizimga kirish',
+    'cases.badge': "Biznes Yechimlar",
+    'cases.title': "Sizning biznesingizga moslashtirilgan K-Tech POS",
+    'cases.subtitle': "Muammoingiz qanday bo'lishidan qat'iy nazar, bizda uning avtomatlashgan yechimi bor.",
+    'cases.tab1': "Supermarket va Minimarketlar",
+    'cases.prob1': "Kassa oldida uzun navbatlar, mahsulot o'g'irlanishi yoki noto'g'ri qoldiqlar sababli yo'qotishlar.",
+    'cases.sol1': "Tarozi va skanerlar bilan to'liq integratsiya orqali kassa tezligi 3 barobar oshadi. Har bir sotuv avtomatik ravishda ombor qoldig'idan ayriladi.",
+    'cases.feat1_1': "Shtrix-kod skaneri va tarozi integratsiyasi",
+    'cases.feat1_2': "O'g'riliklarni oldini oluvchi kassa nazorati",
+    'cases.feat1_3': "Avtomatlashgan inventarizatsiya",
+    'cases.tab2': "Ulgurji savdo (Optom)",
+    'cases.prob2': "Mijozlar qarzlarini nazorat qilishdagi chalkashliklar, yuzlab xarid hujjatlarini qo'lda yuritish.",
+    'cases.sol2': "Mijozlar bilan o'zaro hisob-kitoblar bitta darchada yuritiladi. Qarzdorliklar, to'lov muddatlari va chegirmalarni avtomatik hisoblash tizimi.",
+    'cases.feat2_1': "Mijozlar balansi va qarz daftarini yuritish",
+    'cases.feat2_2': "Maxsus ulgurji narxlar va chegirmalar",
+    'cases.feat2_3': "Omborlararo tovar ko'chirish tarixi",
+    'cases.tab3': "Kiyim-kechak va Butiklar",
+    'cases.prob3': "O'lchamlar va ranglar bo'yicha tovar qoldig'ini bilmaslik, qaysi mahsulot yaxshi sotilayotganini tahlil qilolmaslik.",
+    'cases.sol3': "Har bir model uchun rang, o'lcham va partiya bo'yicha aniq hisob. Eng xaridorgir tovarlarni aniqlab beruvchi tahliliy hisobotlar.",
+    'cases.feat3_1': "O'lcham va ranglar bo'yicha qoldiq",
+    'cases.feat3_2': "Sotuv tahlili va trendlarni kuzatish",
+    'cases.feat3_3': "Mijozlarga sodiqlik bonus kartalari",
+    'cases.task': "Vazifa / Muammo",
+    'cases.solution': "K-Tech Yechimi",
   },
   ru: {
     'nav.download': 'Скачать',
@@ -328,11 +340,15 @@ export const translations: Translations = {
     'download.legacy': 'Для стандартных систем',
     'download.x64Desc': 'Предназначено для современных компьютеров и Windows 10/11.',
     'download.x86Desc': 'Адаптировано для Windows и 32-битных операционных систем.',
-    'download.btnX64': 'Скачать x64 (.exe)',
-    'download.btnX86': 'Скачать x86 (.exe)',
+    'download.btnX64': 'Скачать x64',
+    'download.btnX86': 'Скачать x86',
     'download.loading': 'Загрузка...',
     'download.secure': 'Сертифицированный безопасный дистрибутив',
     'download.counterLabel': 'Всего скачиваний:',
+    'download.size': 'Размер:',
+    'download.androidTitle': 'Мобильное приложение',
+    'download.androidDesc': 'Удобное приложение для управления через смартфоны и планшеты.',
+    'download.btnAndroid': 'Скачать в Google Play',
     'problem.title': 'Проблемы и решения',
     'problem.q1': 'Очереди?',
     'problem.a1': 'Быстрое кассовое обслуживание.',
@@ -391,7 +407,7 @@ export const translations: Translations = {
     'pricing.defaultDesc': 'Все основные возможности',
     'social.badge': '100+ магазинов уже автоматизировано',
     'support.title': 'Поддержка',
-    'support.guarantee': "Техподдержка отвечает в течение 15 минут и помогает на узбекском, русском и английском языках.",
+    'support.guarantee': "Техподдержка отвечает в течение 5 минут и помогает на узбекском, русском и английском языках.",
     'faq.q1': 'Насколько легко перенести данные?',
     'faq.a1': 'Наши специалисты перенесут все ваши данные. Импорт из Excel, 1C и других систем.',
     'faq.q2': 'Есть интеграция с налоговой (ГНК)?',
@@ -525,6 +541,29 @@ export const translations: Translations = {
     'register.successDesc': 'Теперь вы можете войти в систему с созданным именем пользователя и паролем.',
     'register.passwordMismatch': 'Введенные пароли не совпадают!',
     'register.loginBtn': 'Войти в систему',
+    'cases.badge': "Бизнес Решения",
+    'cases.title': "K-Tech POS, адаптированный под ваш бизнес",
+    'cases.subtitle': "Какой бы ни была ваша проблема, у нас есть автоматизированное решение.",
+    'cases.tab1': "Супермаркеты и Минимаркеты",
+    'cases.prob1': "Длинные очереди на кассе, потери из-за краж или неправильных остатков.",
+    'cases.sol1': "Скорость работы кассы увеличивается в 3 раза благодаря интеграции с весами и сканерами. Каждая продажа автоматически списывается со склада.",
+    'cases.feat1_1': "Интеграция со сканерами штрих-кодов и весами",
+    'cases.feat1_2': "Кассовый контроль для предотвращения краж",
+    'cases.feat1_3': "Автоматизированная инвентаризация",
+    'cases.tab2': "Оптовая торговля",
+    'cases.prob2': "Путаница в контроле долгов клиентов, ручное ведение сотен документов закупок.",
+    'cases.sol2': "Взаиморасчеты с клиентами ведутся в одном окне. Система автоматического расчета долгов, сроков оплаты и скидок.",
+    'cases.feat2_1': "Ведение баланса клиентов и долговой книги",
+    'cases.feat2_2': "Специальные оптовые цены и скидки",
+    'cases.feat2_3': "История перемещения товаров между складами",
+    'cases.tab3': "Одежда и Бутики",
+    'cases.prob3': "Незнание остатков товаров по размерам и цветам, невозможность проанализировать, какой товар продается лучше всего.",
+    'cases.sol3': "Точный учет каждой модели по цвету, размеру и партии. Аналитические отчеты для выявления самых продаваемых товаров.",
+    'cases.feat3_1': "Остатки по размерам и цветам",
+    'cases.feat3_2': "Анализ продаж и отслеживание трендов",
+    'cases.feat3_3': "Бонусные карты лояльности для клиентов",
+    'cases.task': "Задача / Проблема",
+    'cases.solution': "Решение K-Tech",
   },
   en: {
     'nav.download': 'Download',
@@ -547,11 +586,15 @@ export const translations: Translations = {
     'download.legacy': 'Standard Systems',
     'download.x64Desc': 'Designed for modern PCs and Windows 10/11 systems.',
     'download.x86Desc': 'Optimized for Windows and 32-bit operating systems.',
-    'download.btnX64': 'Download x64 (.exe)',
-    'download.btnX86': 'Download x86 (.exe)',
+    'download.btnX64': 'Download x64',
+    'download.btnX86': 'Download x86',
     'download.loading': 'Downloading...',
     'download.secure': 'Certified secure installer',
     'download.counterLabel': 'Total downloads:',
+    'download.size': 'Size:',
+    'download.androidTitle': 'Android App',
+    'download.androidDesc': 'Convenient app for managing via smartphones and tablets.',
+    'download.btnAndroid': 'Download on Google Play',
     'problem.title': 'Problems & Solutions',
     'problem.q1': 'Long queues?',
     'problem.a1': 'Fast checkout service.',
@@ -610,7 +653,7 @@ export const translations: Translations = {
     'pricing.defaultDesc': 'All basic features',
     'social.badge': '100+ stores already automated',
     'support.title': 'Support',
-    'support.guarantee': "Technical support responds within 15 minutes and provides assistance in Uzbek, Russian, and English.",
+    'support.guarantee': "Technical support responds within 5 minutes and provides assistance in Uzbek, Russian, and English.",
     'faq.q1': 'How easy is data migration?',
     'faq.a1': 'Our specialists will migrate all your data. Import from Excel, 1C, and other systems.',
     'faq.q2': 'Is there tax (GNK) integration?',
@@ -744,5 +787,28 @@ export const translations: Translations = {
     'register.successDesc': 'You can now log in to the system using your username and password.',
     'register.passwordMismatch': 'Passwords do not match!',
     'register.loginBtn': 'Log In',
+    'cases.badge': "Business Solutions",
+    'cases.title': "K-Tech POS tailored for your business",
+    'cases.subtitle': "Whatever your problem is, we have an automated solution.",
+    'cases.tab1': "Supermarkets & Minimarkets",
+    'cases.prob1': "Long queues at checkout, inventory losses due to theft or inaccurate stock counts.",
+    'cases.sol1': "Checkout speed increases by 3 times with scale and scanner integration. Every sale is automatically deducted from stock.",
+    'cases.feat1_1': "Barcode scanner and scale integration",
+    'cases.feat1_2': "Checkout control to prevent theft",
+    'cases.feat1_3': "Automated inventory management",
+    'cases.tab2': "Wholesale Trade",
+    'cases.prob2': "Confusion in tracking customer debts, manually handling hundreds of purchase documents.",
+    'cases.sol2': "Customer settlements are managed in one dashboard. Automated calculation of debts, payment terms, and discounts.",
+    'cases.feat2_1': "Customer balance and debt ledger",
+    'cases.feat2_2': "Special wholesale prices and discounts",
+    'cases.feat2_3': "Inter-warehouse stock transfer history",
+    'cases.tab3': "Clothing & Boutiques",
+    'cases.prob3': "Not knowing stock levels by size and color, inability to analyze best-selling products.",
+    'cases.sol3': "Accurate tracking for each model by color, size, and batch. Analytical reports to identify top-selling items.",
+    'cases.feat3_1': "Stock levels by size and color",
+    'cases.feat3_2': "Sales analysis and trend tracking",
+    'cases.feat3_3': "Loyalty bonus cards for customers",
+    'cases.task': "Task / Problem",
+    'cases.solution': "K-Tech Solution",
   },
 };

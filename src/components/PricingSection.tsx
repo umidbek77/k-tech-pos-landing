@@ -1,9 +1,9 @@
-import {useLanguage} from "@/contexts/LanguageContext";
-import {motion} from "framer-motion";
-import {Box, Button, CircularProgress, Divider, Tooltip, Typography, useTheme} from "@mui/material";
-import {Check, Gift, Sparkles} from "lucide-react";
-import {useNavigate} from "react-router-dom";
-import {useEffect, useState} from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { motion } from "framer-motion";
+import { Box, Button, CircularProgress, Divider, Tooltip, Typography, useTheme } from "@mui/material";
+import { Check, CheckCircle2, Gift, Sparkles } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 interface Plan {
     id: number;
@@ -66,126 +66,77 @@ const PricingSection = () => {
         <Box
             id="pricing"
             sx={{
-                py: 4,
-                background: isDark ? "#0B1220" : "rgba(0,0,0,0.03)",
+                py: { xs: 2, md: 4 },
+                background: isDark ? "#0B1220" : "rgba(0,0,0,0.02)",
             }}
         >
-            <Box sx={{ maxWidth: 1280, mx: "auto", px: { xs: 2, sm: 3 } }}>
-                <motion.div initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }}>
-                    <Box sx={{ textAlign: "center", mb: 1 }}>
-                        <Typography
-                            sx={{
-                                color: "#16A34A",
-                                fontWeight: 800,
-                                fontSize: 20,
-                                letterSpacing: "1.5px",
-                                textTransform: "uppercase",
-                            }}
-                        >
-                            {t("pricing.badge")}
-                        </Typography>
+            <Box sx={{ maxWidth: 1400, mx: "auto", px: { xs: 2, sm: 3 } }}>
 
-                        <Typography
-                            sx={{
-                                fontSize: { xs: 28, md: 38 },
-                                fontWeight: 800,
-                                color: isDark ? "#FFFFFF" : "#0F172A",
-                                lineHeight: 1.15,
-                                mb: 0.8,
-                                letterSpacing: "-0.5px",
-                            }}
-                        >
-                            {t("pricing.title")}
-                        </Typography>
+                <div className="text-center max-w-3xl mx-auto mb-4 md:mb-6">
+                    <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-bold uppercase tracking-wider mb-4"
+                    >
+                        {t("pricing.badge")}
+                    </motion.div>
 
-                        <Typography
-                            sx={{
-                                fontSize: { xs: 15, md: 17 },
-                                color: "text.secondary",
-                                maxWidth: 650,
-                                mx: "auto",
-                                lineHeight: 1.4,
-                            }}
-                        >
-                            {t("pricing.note")}
-                        </Typography>
-                    </Box>
-
-                    <Box
+                    <Typography
+                        component={motion.h2}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
                         sx={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            justifyContent: "center",
-                            alignItems: "center",
-                            gap: { xs: 2, sm: 3.5, md: 5 },
-                            mb: 3.5,
-                            mt: 2.5,
+                            fontSize: { xs: 26, sm: 34, md: 40 },
+                            fontWeight: 700,
+                            color: isDark ? "#FFFFFF" : "#0F172A",
+                            lineHeight: 1.2,
+                            mb: .7,
                         }}
                     >
-                        <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
-                            <Box
-                                sx={{
-                                    width: 22,
-                                    height: 22,
-                                    borderRadius: "50%",
-                                    border: "2px solid #16A34A",
-                                    bgcolor: "rgba(22, 163, 74, 0.08)",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    flexShrink: 0,
-                                }}
-                            >
-                                <Check size={13} color="#16A34A" strokeWidth={3.5} />
-                            </Box>
-                            <Typography sx={{ fontSize: { xs: 14, md: 15.5 }, fontWeight: 600, color: isDark ? "#E2E8F0" : "#1E293B" }}>
-                                {t("pricing.benefit1")}
-                            </Typography>
-                        </Box>
+                        {t("pricing.title")}
+                    </Typography>
 
-                        <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
-                            <Box
-                                sx={{
-                                    width: 22,
-                                    height: 22,
-                                    borderRadius: "50%",
-                                    border: "2px solid #16A34A",
-                                    bgcolor: "rgba(22, 163, 74, 0.08)",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    flexShrink: 0,
-                                }}
-                            >
-                                <Check size={13} color="#16A34A" strokeWidth={3.5} />
-                            </Box>
-                            <Typography sx={{ fontSize: { xs: 14, md: 15.5 }, fontWeight: 600, color: isDark ? "#E2E8F0" : "#1E293B" }}>
-                                {t("pricing.benefit2")}
-                            </Typography>
-                        </Box>
+                    <Typography
+                        component={motion.p}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.1 }}
+                        sx={{
+                            fontSize: { xs: 15, md: 17 },
+                            color: "text.secondary",
+                            maxWidth: 650,
+                            mx: "auto",
+                            lineHeight: 1.5,
+                        }}
+                    >
+                        {t("pricing.note")}
+                    </Typography>
 
-                        <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
-                            <Box
-                                sx={{
-                                    width: 22,
-                                    height: 22,
-                                    borderRadius: "50%",
-                                    border: "2px solid #16A34A",
-                                    bgcolor: "rgba(22, 163, 74, 0.08)",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    flexShrink: 0,
-                                }}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 }}
+                        className="flex items-center justify-start md:justify-center gap-3 sm:gap-4 mt-2 hide-scrollbar pb-2 md:pb-0 w-full"
+                    >
+                        {[
+                            t("pricing.benefit1"),
+                            t("pricing.benefit2"),
+                            t("pricing.benefit3")
+                        ].map((benefit, idx) => (
+                            <div
+                                key={idx}
+                                className="flex shrink-0 items-center gap-2.5 px-4 py-2 rounded-full bg-background border border-border shadow-sm hover:border-primary/30 hover:shadow-md transition-all duration-300"
                             >
-                                <Check size={13} color="#16A34A" strokeWidth={3.5} />
-                            </Box>
-                            <Typography sx={{ fontSize: { xs: 14, md: 15.5 }, fontWeight: 600, color: isDark ? "#E2E8F0" : "#1E293B" }}>
-                                {t("pricing.benefit3")}
-                            </Typography>
-                        </Box>
-                    </Box>
-                </motion.div>
+                                <CheckCircle2 size={18} className="text-primary shrink-0" />
+                                <span className="text-sm font-semibold text-foreground/80 whitespace-nowrap">{benefit}</span>
+                            </div>
+                        ))}
+                    </motion.div>
+                </div>
 
                 {loading ? (
                     <Box sx={{ display: "flex", justifyContent: "center", py: 6 }}>
@@ -194,10 +145,14 @@ const PricingSection = () => {
                 ) : (
                     <Box
                         sx={{
-                            display: "flex",
-                            flexWrap: "wrap",
+                            display: "grid",
+                            gridTemplateColumns: {
+                                xs: "1fr",
+                                md: apiPlans.length <= 2 ? `repeat(${apiPlans.length}, minmax(0, 480px))` : "repeat(3, 1fr)",
+                            },
                             justifyContent: "center",
-                            gap: 3.5,
+                            gap: { xs: 3, md: 4, lg: 5 },
+                            width: "100%",
                         }}
                     >
                         {apiPlans.map((plan, i) => {
@@ -226,16 +181,15 @@ const PricingSection = () => {
                                     style={{
                                         display: "flex",
                                         width: "100%",
-                                        maxWidth: apiPlans.length <= 2 ? "420px" : "380px",
                                     }}
                                 >
                                     <Box
                                         sx={{
                                             position: "relative",
-                                            borderRadius: "20px",
+                                            borderRadius: "24px",
                                             bgcolor: isDark ? "#111827" : "#FFFFFF",
                                             border: isFeatured ? "2px solid #16A34A" : isDark ? "1px solid #374151" : "1px solid #E5E7EB",
-                                            p: { xs: 3.5, md: 4 },
+                                            p: { xs: 3.5, sm: 4, md: 5 },
                                             display: "flex",
                                             flexDirection: "column",
                                             justifyContent: "space-between",
@@ -283,7 +237,7 @@ const PricingSection = () => {
                                                 sx={{
                                                     color: "#16A34A",
                                                     fontWeight: 800,
-                                                    fontSize: 16,
+                                                    fontSize: 18,
                                                     textTransform: "uppercase",
                                                     letterSpacing: "0.5px",
                                                     mb: 0.8,
@@ -295,15 +249,15 @@ const PricingSection = () => {
                                             <Tooltip title={plan.description || ""} arrow placement="top">
                                                 <Typography
                                                     sx={{
-                                                        fontSize: 13.5,
+                                                        fontSize: 14,
                                                         color: "text.secondary",
-                                                        minHeight: 40,
+                                                        minHeight: 44,
                                                         display: "-webkit-box",
                                                         WebkitLineClamp: 2,
                                                         WebkitBoxOrient: "vertical",
                                                         overflow: "hidden",
-                                                        lineHeight: 1.4,
-                                                        mb: 2,
+                                                        lineHeight: 1.5,
+                                                        mb: 2.5,
                                                         cursor: "pointer",
                                                     }}
                                                 >
@@ -317,23 +271,23 @@ const PricingSection = () => {
                                                     flexDirection: "column",
                                                     alignItems: "center",
                                                     justifyContent: "center",
-                                                    mb: 1.5,
+                                                    mb: 2,
                                                 }}
                                             >
                                                 <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "center", gap: 1 }}>
                                                     <Typography
                                                         sx={{
-                                                            fontSize: 34,
+                                                            fontSize: { xs: 36, md: 42 },
                                                             fontWeight: 800,
                                                             color: isDark ? "#FFFFFF" : "#0F172A",
                                                             lineHeight: 1,
-                                                            letterSpacing: "-0.5px",
+                                                            letterSpacing: "-1px",
                                                         }}
                                                     >
                                                         {Number(plan.price).toLocaleString("uz-UZ")}
                                                     </Typography>
 
-                                                    <Typography sx={{ fontSize: 13.5, color: "text.secondary", fontWeight: 500 }}>
+                                                    <Typography sx={{ fontSize: 24, color: "text.secondary", fontWeight: 500 }}>
                                                         {t("pricing.perMonth")}
                                                     </Typography>
                                                 </Box>
@@ -346,7 +300,7 @@ const PricingSection = () => {
                                                             gap: 0.9,
                                                             px: 1.8,
                                                             py: 0.6,
-                                                            mt: 1.2,
+                                                            mt: 1.5,
                                                             borderRadius: "999px",
                                                             background: isDark
                                                                 ? "linear-gradient(135deg, rgba(22, 163, 74, 0.2) 0%, rgba(22, 163, 74, 0.08) 100%)"
@@ -367,7 +321,7 @@ const PricingSection = () => {
                                                 )}
                                             </Box>
 
-                                            <Divider sx={{ my: 2, borderColor: isDark ? "#374151" : "#F3F4F6" }} />
+                                            <Divider sx={{ my: 2.5, borderColor: isDark ? "#374151" : "#F3F4F6" }} />
 
                                             {plan.isAi && aiDesc && (
                                                 <Tooltip title={aiDesc} arrow placement="top">
@@ -402,13 +356,13 @@ const PricingSection = () => {
                                                 </Tooltip>
                                             )}
 
-                                            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.4, mb: 4 }}>
+                                            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.6, mb: 4 }}>
                                                 {features.map((f, fi) => (
-                                                    <Box key={fi} sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
+                                                    <Box key={fi} sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                                                         <Box
                                                             sx={{
-                                                                width: 18,
-                                                                height: 18,
+                                                                width: 20,
+                                                                height: 20,
                                                                 borderRadius: "50%",
                                                                 border: "1.5px solid #16A34A",
                                                                 display: "flex",
@@ -417,9 +371,9 @@ const PricingSection = () => {
                                                                 flexShrink: 0,
                                                             }}
                                                         >
-                                                            <Check size={11} color="#16A34A" strokeWidth={3} />
+                                                            <Check size={12} color="#16A34A" strokeWidth={3} />
                                                         </Box>
-                                                        <Typography sx={{ fontSize: 14, color: isDark ? "#E5E7EB" : "#374151", fontWeight: 500 }}>
+                                                        <Typography sx={{ fontSize: 14.5, color: isDark ? "#E5E7EB" : "#374151", fontWeight: 500 }}>
                                                             {f}
                                                         </Typography>
                                                     </Box>
@@ -432,8 +386,8 @@ const PricingSection = () => {
                                             variant={isFeatured ? "contained" : "outlined"}
                                             onClick={() => navigate(`/activate?planId=${plan.id}`)}
                                             sx={{
-                                                height: 46,
-                                                borderRadius: "10px",
+                                                height: 48,
+                                                borderRadius: "12px",
                                                 fontWeight: 700,
                                                 fontSize: 15,
                                                 textTransform: "none",
