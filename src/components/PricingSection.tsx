@@ -1,27 +1,65 @@
-import { useLanguage } from "@/contexts/LanguageContext";
-import { motion } from "framer-motion";
-import { Box, Button, CircularProgress, Divider, Tooltip, Typography, useTheme } from "@mui/material";
-import { Check, CheckCircle2, Gift, Sparkles } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import {useLanguage} from "@/contexts/LanguageContext";
+import {motion} from "framer-motion";
+import {Box, Button, CircularProgress, Divider, Tooltip, Typography, useTheme} from "@mui/material";
+import {Check, CheckCircle2, ChevronDown, ChevronUp, Gift, Sparkles} from "lucide-react";
+import {useNavigate} from "react-router-dom";
+import {useEffect, useMemo, useState} from "react";
+
+interface PlanPricing {
+    id: number;
+    durationMonths: number;
+    price: number;
+    promotionalPrice?: number;
+    active: boolean;
+    planId: number;
+}
+
+interface PlanFuture {
+    id: number;
+    planFutureName: string;
+    value?: string;
+    sortOrder?: number;
+    planId: number;
+}
 
 interface Plan {
     id: number;
     name: string;
-    price: number;
-    durationMonths: number;
     maxPos: number;
     maxUsers: number;
     maxWarehouses?: number;
     graceDays?: number;
     description?: string;
     active: boolean;
-    promotionalPrice?: number;
+    isFree?: boolean;
     isAi?: boolean;
     aiDescriptionUzLatn?: string;
     aiDescriptionUzCyrl?: string;
     aiDescriptionRu?: string;
+    pricings?: PlanPricing[];
+    futures?: PlanFuture[];
 }
+
+const getActivePricings = (plan: Plan): PlanPricing[] =>
+    (plan.pricings ?? [])
+        .filter((p) => p.active !== false)
+        .sort((a, b) => a.durationMonths - b.durationMonths);
+
+const getDefaultPricing = (plan: Plan): PlanPricing | undefined => getActivePricings(plan)[0];
+
+const computePricing = (pricing?: PlanPricing) => {
+    const basePrice = pricing?.price ?? 0;
+    const durationMonths = pricing?.durationMonths ?? 1;
+    const hasPromo =
+        pricing?.promotionalPrice !== undefined &&
+        pricing?.promotionalPrice !== null &&
+        pricing?.promotionalPrice !== basePrice;
+    const total = hasPromo ? pricing!.promotionalPrice! : basePrice;
+    const originalTotal = hasPromo ? basePrice : null;
+    return { total, originalTotal, hasPromo, durationMonths };
+};
+
+const FEATURES_PREVIEW_COUNT = 6;
 
 const PricingSection = () => {
     const langContext = useLanguage() as any;
@@ -151,276 +189,462 @@ const PricingSection = () => {
                                 md: apiPlans.length <= 2 ? `repeat(${apiPlans.length}, minmax(0, 480px))` : "repeat(3, 1fr)",
                             },
                             justifyContent: "center",
+                            alignItems: "start",
                             gap: { xs: 3, md: 4, lg: 5 },
                             width: "100%",
                         }}
                     >
-                        {apiPlans.map((plan, i) => {
-                            const isFeatured = i === 1;
-                            const hasPromo =
-                                plan.promotionalPrice !== undefined &&
-                                plan.promotionalPrice !== null &&
-                                plan.promotionalPrice !== plan.price;
-
-                            const aiDesc = getAiDescription(plan);
-
-                            const features = [
-                                plan.maxPos ? `${plan.maxPos} ${t("pricing.pos")}` : null,
-                                plan.maxUsers ? `${plan.maxUsers} ${t("pricing.users")}` : null,
-                                plan.maxWarehouses ? `${plan.maxWarehouses} ${t("pricing.warehouses")}` : null,
-                                plan.graceDays ? `${plan.graceDays} ${t("pricing.graceDays")}` : null,
-                            ].filter(Boolean) as string[];
-
-                            return (
-                                <motion.div
-                                    key={plan.id}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: i * 0.12 }}
-                                    whileHover={{ y: -6 }}
-                                    style={{
-                                        display: "flex",
-                                        width: "100%",
-                                    }}
-                                >
-                                    <Box
-                                        sx={{
-                                            position: "relative",
-                                            borderRadius: "24px",
-                                            bgcolor: isDark ? "#111827" : "#FFFFFF",
-                                            border: isFeatured ? "2px solid #16A34A" : isDark ? "1px solid #374151" : "1px solid #E5E7EB",
-                                            p: { xs: 3.5, sm: 4, md: 5 },
-                                            display: "flex",
-                                            flexDirection: "column",
-                                            justifyContent: "space-between",
-                                            width: "100%",
-                                            boxShadow: isFeatured
-                                                ? "0 12px 36px rgba(22, 163, 74, 0.16)"
-                                                : isDark
-                                                    ? "0 10px 30px rgba(0,0,0,0.4)"
-                                                    : "0 8px 24px rgba(0,0,0,0.06)",
-                                            transition: "all 0.3s ease",
-                                            "&:hover": {
-                                                boxShadow: isFeatured
-                                                    ? "0 20px 48px rgba(22, 163, 74, 0.22)"
-                                                    : isDark
-                                                        ? "0 20px 45px rgba(0,0,0,0.6)"
-                                                        : "0 16px 36px rgba(34,197,94,0.12)",
-                                            },
-                                        }}
-                                    >
-                                        {isFeatured && (
-                                            <Box
-                                                sx={{
-                                                    position: "absolute",
-                                                    top: -14,
-                                                    left: "50%",
-                                                    transform: "translateX(-50%)",
-                                                    bgcolor: "#16A34A",
-                                                    color: "#FFFFFF",
-                                                    px: 2.2,
-                                                    py: 0.4,
-                                                    borderRadius: "999px",
-                                                    fontSize: 11,
-                                                    fontWeight: 800,
-                                                    letterSpacing: "0.5px",
-                                                    textTransform: "uppercase",
-                                                    boxShadow: "0 4px 12px rgba(22,163,74,0.4)",
-                                                }}
-                                            >
-                                                {t("pricing.popular")}
-                                            </Box>
-                                        )}
-
-                                        <Box>
-                                            <Typography
-                                                sx={{
-                                                    color: "#16A34A",
-                                                    fontWeight: 800,
-                                                    fontSize: 18,
-                                                    textTransform: "uppercase",
-                                                    letterSpacing: "0.5px",
-                                                    mb: 0.8,
-                                                }}
-                                            >
-                                                {plan.name}
-                                            </Typography>
-
-                                            <Tooltip title={plan.description || ""} arrow placement="top">
-                                                <Typography
-                                                    sx={{
-                                                        fontSize: 14,
-                                                        color: "text.secondary",
-                                                        minHeight: 44,
-                                                        display: "-webkit-box",
-                                                        WebkitLineClamp: 2,
-                                                        WebkitBoxOrient: "vertical",
-                                                        overflow: "hidden",
-                                                        lineHeight: 1.5,
-                                                        mb: 2.5,
-                                                        cursor: "pointer",
-                                                    }}
-                                                >
-                                                    {plan.description || t("pricing.defaultDesc")}
-                                                </Typography>
-                                            </Tooltip>
-
-                                            <Box
-                                                sx={{
-                                                    display: "flex",
-                                                    flexDirection: "column",
-                                                    alignItems: "center",
-                                                    justifyContent: "center",
-                                                    mb: 2,
-                                                }}
-                                            >
-                                                <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "center", gap: 1 }}>
-                                                    <Typography
-                                                        sx={{
-                                                            fontSize: { xs: 36, md: 42 },
-                                                            fontWeight: 800,
-                                                            color: isDark ? "#FFFFFF" : "#0F172A",
-                                                            lineHeight: 1,
-                                                            letterSpacing: "-1px",
-                                                        }}
-                                                    >
-                                                        {Number(plan.price).toLocaleString("uz-UZ")}
-                                                    </Typography>
-
-                                                    <Typography sx={{ fontSize: 24, color: "text.secondary", fontWeight: 500 }}>
-                                                        {t("pricing.perMonth")}
-                                                    </Typography>
-                                                </Box>
-
-                                                {hasPromo && (
-                                                    <Box
-                                                        sx={{
-                                                            display: "inline-flex",
-                                                            alignItems: "center",
-                                                            gap: 0.9,
-                                                            px: 1.8,
-                                                            py: 0.6,
-                                                            mt: 1.5,
-                                                            borderRadius: "999px",
-                                                            background: isDark
-                                                                ? "linear-gradient(135deg, rgba(22, 163, 74, 0.2) 0%, rgba(22, 163, 74, 0.08) 100%)"
-                                                                : "linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%)",
-                                                            border: "1px solid",
-                                                            borderColor: isDark ? "rgba(34, 197, 94, 0.35)" : "rgba(22, 163, 74, 0.22)",
-                                                            boxShadow: "0 2px 8px rgba(22, 163, 74, 0.06)",
-                                                        }}
-                                                    >
-                                                        <Gift size={15} color="#16A34A" style={{ flexShrink: 0 }} />
-                                                        <Typography sx={{ fontSize: 12.5, color: isDark ? "#CBD5E1" : "#334155", fontWeight: 600 }}>
-                                                            {t("pricing.promoLabel")}
-                                                        </Typography>
-                                                        <Typography sx={{ fontSize: 13.5, color: "#16A34A", fontWeight: 800 }}>
-                                                            {Number(plan.promotionalPrice).toLocaleString("uz-UZ")} {t("pricing.currency")}
-                                                        </Typography>
-                                                    </Box>
-                                                )}
-                                            </Box>
-
-                                            <Divider sx={{ my: 2.5, borderColor: isDark ? "#374151" : "#F3F4F6" }} />
-
-                                            {plan.isAi && aiDesc && (
-                                                <Tooltip title={aiDesc} arrow placement="top">
-                                                    <Box
-                                                        sx={{
-                                                            p: 1.25,
-                                                            mb: 2.5,
-                                                            borderRadius: "10px",
-                                                            bgcolor: "rgba(139, 92, 246, 0.08)",
-                                                            border: "1px dashed rgba(139, 92, 246, 0.35)",
-                                                            display: "flex",
-                                                            alignItems: "center",
-                                                            gap: 1,
-                                                            cursor: "pointer",
-                                                        }}
-                                                    >
-                                                        <Sparkles size={16} color="#8B5CF6" style={{ flexShrink: 0 }} />
-                                                        <Typography
-                                                            sx={{
-                                                                fontSize: 12.5,
-                                                                color: "#7C3AED",
-                                                                fontWeight: 600,
-                                                                display: "-webkit-box",
-                                                                WebkitLineClamp: 2,
-                                                                WebkitBoxOrient: "vertical",
-                                                                overflow: "hidden",
-                                                            }}
-                                                        >
-                                                            {aiDesc}
-                                                        </Typography>
-                                                    </Box>
-                                                </Tooltip>
-                                            )}
-
-                                            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.6, mb: 4 }}>
-                                                {features.map((f, fi) => (
-                                                    <Box key={fi} sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                                                        <Box
-                                                            sx={{
-                                                                width: 20,
-                                                                height: 20,
-                                                                borderRadius: "50%",
-                                                                border: "1.5px solid #16A34A",
-                                                                display: "flex",
-                                                                alignItems: "center",
-                                                                justifyContent: "center",
-                                                                flexShrink: 0,
-                                                            }}
-                                                        >
-                                                            <Check size={12} color="#16A34A" strokeWidth={3} />
-                                                        </Box>
-                                                        <Typography sx={{ fontSize: 14.5, color: isDark ? "#E5E7EB" : "#374151", fontWeight: 500 }}>
-                                                            {f}
-                                                        </Typography>
-                                                    </Box>
-                                                ))}
-                                            </Box>
-                                        </Box>
-
-                                        <Button
-                                            fullWidth
-                                            variant={isFeatured ? "contained" : "outlined"}
-                                            onClick={() => navigate(`/activate?planId=${plan.id}`)}
-                                            sx={{
-                                                height: 48,
-                                                borderRadius: "12px",
-                                                fontWeight: 700,
-                                                fontSize: 15,
-                                                textTransform: "none",
-                                                boxShadow: "none",
-                                                ...(isFeatured
-                                                    ? {
-                                                        bgcolor: "#16A34A",
-                                                        color: "#FFFFFF",
-                                                        "&:hover": {
-                                                            bgcolor: "#15803D",
-                                                            boxShadow: "0 4px 14px rgba(22, 163, 74, 0.3)",
-                                                        },
-                                                    }
-                                                    : {
-                                                        borderColor: "#16A34A",
-                                                        color: "#16A34A",
-                                                        "&:hover": {
-                                                            borderColor: "#15803D",
-                                                            bgcolor: "rgba(22, 163, 74, 0.08)",
-                                                        },
-                                                    }),
-                                            }}
-                                        >
-                                            {t("pricing.startBtn")}
-                                        </Button>
-                                    </Box>
-                                </motion.div>
-                            );
-                        })}
+                        {apiPlans.map((plan, i) => (
+                            <PricingCard
+                                key={plan.id}
+                                plan={plan}
+                                index={i}
+                                isDark={isDark}
+                                t={t}
+                                getAiDescription={getAiDescription}
+                                onSelect={(pricingId) =>
+                                    navigate(
+                                        pricingId
+                                            ? `/activate?planId=${plan.id}&pricingId=${pricingId}`
+                                            : `/activate?planId=${plan.id}`,
+                                    )
+                                }
+                            />
+                        ))}
                     </Box>
                 )}
             </Box>
         </Box>
+    );
+};
+
+type PricingCardProps = {
+    plan: Plan;
+    index: number;
+    isDark: boolean;
+    t: (key: string) => string;
+    getAiDescription: (plan: Plan) => string | undefined;
+    onSelect: (pricingId?: number) => void;
+};
+
+const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: PricingCardProps) => {
+    const isFeatured = index === 1;
+    const aiDesc = getAiDescription(plan);
+
+    const activePricings = useMemo(() => getActivePricings(plan), [plan]);
+    const [selectedPricingId, setSelectedPricingId] = useState<number | undefined>(
+        () => getDefaultPricing(plan)?.id,
+    );
+
+    const selectedPricing =
+        activePricings.find((p) => p.id === selectedPricingId) ?? activePricings[0];
+
+    const pricing = computePricing(selectedPricing);
+    const hasPricing = Boolean(selectedPricing);
+
+    const sortedFutures = useMemo(
+        () => [...(plan.futures ?? [])].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+        [plan.futures],
+    );
+    const fallbackFeatures = [
+        plan.maxPos ? `${plan.maxPos} ${t("pricing.pos")}` : null,
+        plan.maxUsers ? `${plan.maxUsers} ${t("pricing.users")}` : null,
+        plan.maxWarehouses ? `${plan.maxWarehouses} ${t("pricing.warehouses")}` : null,
+        plan.graceDays ? `${plan.graceDays} ${t("pricing.graceDays")}` : null,
+    ].filter(Boolean) as string[];
+    const hasFutures = sortedFutures.length > 0;
+
+    const featureList = hasFutures ? sortedFutures.map((f) => f.planFutureName) : fallbackFeatures;
+
+    const [showAllFeatures, setShowAllFeatures] = useState(false);
+    const hasMoreFeatures = featureList.length > FEATURES_PREVIEW_COUNT;
+    const visibleFeatures = showAllFeatures
+        ? featureList
+        : featureList.slice(0, FEATURES_PREVIEW_COUNT);
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.12 }}
+            whileHover={{ y: -6 }}
+            style={{
+                display: "flex",
+                width: "100%",
+                height: "100%",
+            }}
+        >
+            <Box
+                sx={{
+                    position: "relative",
+                    borderRadius: "22px",
+                    bgcolor: isDark ? "#111827" : "#FFFFFF",
+                    border: isFeatured ? "2px solid #16A34A" : isDark ? "1px solid #374151" : "1px solid #E5E7EB",
+                    p: { xs: 1, sm: 2, md: 3 },
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    width: "100%",
+                    boxShadow: isFeatured
+                        ? "0 12px 36px rgba(22, 163, 74, 0.16)"
+                        : isDark
+                            ? "0 10px 30px rgba(0,0,0,0.4)"
+                            : "0 8px 24px rgba(0,0,0,0.06)",
+                    transition: "all 0.3s ease",
+                    "&:hover": {
+                        boxShadow: isFeatured
+                            ? "0 20px 48px rgba(22, 163, 74, 0.22)"
+                            : isDark
+                                ? "0 20px 45px rgba(0,0,0,0.6)"
+                                : "0 16px 36px rgba(34,197,94,0.12)",
+                    },
+                }}
+            >
+                {isFeatured && (
+                    <Box
+                        sx={{
+                            position: "absolute",
+                            top: -14,
+                            left: "50%",
+                            transform: "translateX(-50%)",
+                            bgcolor: "#16A34A",
+                            color: "#FFFFFF",
+                            px: 2.2,
+                            py: 0.4,
+                            borderRadius: "999px",
+                            fontSize: 11,
+                            fontWeight: 800,
+                            letterSpacing: "0.5px",
+                            textTransform: "uppercase",
+                            boxShadow: "0 4px 12px rgba(22,163,74,0.4)",
+                        }}
+                    >
+                        {t("pricing.popular")}
+                    </Box>
+                )}
+
+                <Box>
+                    <Typography
+                        sx={{
+                            color: "#16A34A",
+                            fontWeight: 800,
+                            fontSize: 20,
+                            textTransform: "uppercase",
+                            letterSpacing: "0.5px",
+                            textAlign: "center",
+                            width: "100%",
+                            mb: 0.5,
+                        }}
+                    >
+                        {plan.name}
+                    </Typography>
+
+                    <Tooltip title={plan.description || ""} arrow placement="top">
+                        <Typography
+                            sx={{
+                                fontSize: 16,
+                                color: "text.secondary",
+                                minHeight: 44,
+                                display: "-webkit-box",
+                                WebkitLineClamp: 2,
+                                WebkitBoxOrient: "vertical",
+                                overflow: "hidden",
+                                lineHeight: 1.5,
+                                mb: 1,
+                                cursor: "pointer",
+                            }}
+                        >
+                            {plan.description || t("pricing.defaultDesc")}
+                        </Typography>
+                    </Tooltip>
+
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            mb: 2,
+                        }}
+                    >
+
+                        {pricing.hasPromo && (
+                            <Box
+                                sx={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 0.9,
+                                    px: 1.8,
+                                    py: 0.6,
+                                    mt: 1,
+                                    mb:1,
+                                    borderRadius: "999px",
+                                    background: isDark
+                                        ? "linear-gradient(135deg, rgba(22, 163, 74, 0.2) 0%, rgba(22, 163, 74, 0.08) 100%)"
+                                        : "linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%)",
+                                    border: "1px solid",
+                                    borderColor: isDark ? "rgba(34, 197, 94, 0.35)" : "rgba(22, 163, 74, 0.22)",
+                                    boxShadow: "0 2px 8px rgba(22, 163, 74, 0.06)",
+                                }}
+                            >
+                                <Gift size={18} color="#16A34A" style={{ flexShrink: 0 }} />
+                                <Typography sx={{ fontSize: 15, color: isDark ? "#CBD5E1" : "#334155", fontWeight: 600 }}>
+                                    {t("pricing.promoLabel")}
+                                </Typography>
+                            </Box>
+                        )}
+
+                        {hasPricing ? (
+                            <>
+                                <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "center", gap: 1 }}>
+                                    <Typography
+                                        sx={{
+                                            fontSize: { xs: 36, md: 42 },
+                                            fontWeight: 700,
+                                            color: "#16A34A",
+                                            lineHeight: 1,
+                                            letterSpacing: "-1px",
+                                        }}
+                                    >
+                                        {Number(pricing.total).toLocaleString("uz-UZ")}
+                                    </Typography>
+
+                                    <Typography sx={{ fontSize: 24, color: "text.secondary", fontWeight: 500 }}>
+                                        {t("pricing.currency")}
+                                    </Typography>
+                                </Box>
+
+                                <Typography sx={{ fontSize: 26 , fontWeight: 700, color: "text.primary", mt: 0.5 }}>
+                                    {pricing.durationMonths} {t("pricing.month")}
+                                </Typography>
+
+                                {pricing.originalTotal != null && (
+                                    <Typography
+                                        sx={{
+                                            fontSize: 24,
+                                            color: "text.disabled",
+                                            textDecoration: "line-through",
+                                            fontWeight: 600,
+                                        }}
+                                    >
+                                        {Number(pricing.originalTotal).toLocaleString("uz-UZ")} {t("pricing.currency")}
+                                    </Typography>
+                                )}
+
+                                {activePricings.length > 1 && (
+                                    <Box sx={{ width: "100%", mt: 1 }}>
+                                        <Typography
+                                            sx={{
+                                                fontSize: 12.5,
+                                                fontWeight: 700,
+                                                color: "text.disabled",
+                                                textAlign: "center",
+                                                letterSpacing: "0.5px",
+                                                mb: 0.75,
+                                            }}
+                                        >
+                                            {t("pricing.selectDuration")}
+                                        </Typography>
+                                        <Box
+                                            sx={{
+                                                display: "flex",
+                                                justifyContent: "center",
+                                                gap: 0.5,
+                                                p: 0.5,
+                                                borderRadius: "999px",
+                                                bgcolor: isDark ? "rgba(255,255,255,0.06)" : "#F1F5F9",
+                                                border: "1px solid",
+                                                borderColor: isDark ? "rgba(255,255,255,0.08)" : "#E5E7EB",
+                                            }}
+                                        >
+                                            {activePricings.map((item) => {
+                                                const isActive = item.id === selectedPricing?.id;
+                                                return (
+                                                    <Box
+                                                        key={item.id}
+                                                        component="button"
+                                                        type="button"
+                                                        onClick={() => setSelectedPricingId(item.id)}
+                                                        sx={{
+                                                            border: "none",
+                                                            outline: "none",
+                                                            cursor: "pointer",
+                                                            flex: 1,
+                                                            px: 1.4,
+                                                            py: 0.85,
+                                                            borderRadius: "999px",
+                                                            fontSize: 13,
+                                                            fontWeight: 700,
+                                                            fontFamily: "inherit",
+                                                            transition: "all 0.2s ease",
+                                                            bgcolor: isActive ? "#16A34A" : "transparent",
+                                                            color: isActive
+                                                                ? "#FFFFFF"
+                                                                : isDark
+                                                                    ? "#CBD5E1"
+                                                                    : "#475569",
+                                                            boxShadow: isActive
+                                                                ? "0 3px 10px rgba(22,163,74,0.35)"
+                                                                : "none",
+                                                            "&:hover": {
+                                                                bgcolor: isActive
+                                                                    ? "#15803D"
+                                                                    : isDark
+                                                                        ? "rgba(255,255,255,0.08)"
+                                                                        : "rgba(15,23,42,0.05)",
+                                                            },
+                                                        }}
+                                                    >
+                                                        {item.durationMonths} {t("pricing.month")}
+                                                    </Box>
+                                                );
+                                            })}
+                                        </Box>
+                                    </Box>
+                                )}
+                            </>
+                        ) : (
+                            <Typography
+                                sx={{
+                                    fontSize: { xs: 30, md: 36 },
+                                    fontWeight: 800,
+                                    color: "#16A34A",
+                                }}
+                            >
+                                {plan.isFree ? t("pricing.freeLabel") : "—"}
+                            </Typography>
+                        )}
+                    </Box>
+
+                    <Divider sx={{ my: 1.6, borderColor: isDark ? "#374151" : "#F3F4F6" }} />
+
+                    {plan.isAi && aiDesc && (
+                        <Tooltip title={aiDesc} arrow placement="top">
+                            <Box
+                                sx={{
+                                    p: 1.25,
+                                    mb: 2.5,
+                                    borderRadius: "10px",
+                                    bgcolor: "rgba(139, 92, 246, 0.08)",
+                                    border: "1px dashed rgba(139, 92, 246, 0.35)",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1,
+                                    cursor: "pointer",
+                                }}
+                            >
+                                <Sparkles size={16} color="#8B5CF6" style={{ flexShrink: 0 }} />
+                                <Typography
+                                    sx={{
+                                        fontSize: 12.5,
+                                        color: "#7C3AED",
+                                        fontWeight: 600,
+                                        display: "-webkit-box",
+                                        WebkitLineClamp: 2,
+                                        WebkitBoxOrient: "vertical",
+                                        overflow: "hidden",
+                                    }}
+                                >
+                                    {aiDesc}
+                                </Typography>
+                            </Box>
+                        </Tooltip>
+                    )}
+
+                    <Box sx={{ display: "flex", flexDirection: "column", gap: 1.6, mb: hasMoreFeatures ? 1.5 : 4 }}>
+                        {visibleFeatures.map((f, fi) => (
+                            <Box key={fi} sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                                <Box
+                                    sx={{
+                                        width: 20,
+                                        height: 20,
+                                        borderRadius: "50%",
+                                        border: "1.5px solid #16A34A",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        flexShrink: 0,
+                                    }}
+                                >
+                                    <Check size={12} color="#16A34A" strokeWidth={3} />
+                                </Box>
+                                <Typography sx={{ fontSize: 14.5, color: isDark ? "#E5E7EB" : "#374151", fontWeight: 500 }}>
+                                    {f}
+                                </Typography>
+                            </Box>
+                        ))}
+                    </Box>
+
+                    {hasMoreFeatures && (
+                        <Box
+                            component="button"
+                            type="button"
+                            onClick={() => setShowAllFeatures((prev) => !prev)}
+                            sx={{
+                                border: "none",
+                                background: "none",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 0.5,
+                                cursor: "pointer",
+                                color: "#16A34A",
+                                fontWeight: 700,
+                                fontSize: 13.5,
+                                fontFamily: "inherit",
+                                mb: 3,
+                                px: 0,
+                                "&:hover": { color: "#15803D" },
+                            }}
+                        >
+                            {showAllFeatures ? (
+                                <>
+                                    {t("pricing.showLess")}
+                                    <ChevronUp size={16} />
+                                </>
+                            ) : (
+                                <>
+                                    {t("pricing.showMore")}
+                                    <ChevronDown size={16} />
+                                </>
+                            )}
+                        </Box>
+                    )}
+                </Box>
+
+                <Button
+                    fullWidth
+                    variant={isFeatured ? "contained" : "outlined"}
+                    onClick={() => onSelect(selectedPricing?.id)}
+                    sx={{
+                        height: 48,
+                        borderRadius: "12px",
+                        fontWeight: 700,
+                        fontSize: 15,
+                        textTransform: "none",
+                        boxShadow: "none",
+                        ...(isFeatured
+                            ? {
+                                bgcolor: "#16A34A",
+                                color: "#FFFFFF",
+                                "&:hover": {
+                                    bgcolor: "#15803D",
+                                    boxShadow: "0 4px 14px rgba(22, 163, 74, 0.3)",
+                                },
+                            }
+                            : {
+                                borderColor: "#16A34A",
+                                color: "#16A34A",
+                                "&:hover": {
+                                    borderColor: "#15803D",
+                                    bgcolor: "rgba(22, 163, 74, 0.08)",
+                                },
+                            }),
+                    }}
+                >
+                    {t("pricing.startBtn")}
+                </Button>
+            </Box>
+        </motion.div>
     );
 };
 

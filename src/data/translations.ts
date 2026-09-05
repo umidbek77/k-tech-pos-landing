@@ -17,7 +17,8 @@ export type TranslationKey =
     | 'compare.title' | 'compare.speed' | 'compare.accuracy' | 'compare.growth' | 'compare.manual' | 'compare.ktech'
     | 'pricing.badge' | 'pricing.title' | 'pricing.note' | 'pricing.benefit1' | 'pricing.benefit2' | 'pricing.benefit3'
     | 'pricing.popular' | 'pricing.perMonth' | 'pricing.startBtn' | 'pricing.currency'| 'pricing.promoLabel'
-    | 'pricing.pos' | 'pricing.users' | 'pricing.warehouses' | 'pricing.graceDays' | 'pricing.defaultDesc'
+    | 'pricing.pos' | 'pricing.users' | 'pricing.warehouses' | 'pricing.graceDays' | 'pricing.defaultDesc' |'pricing.freeLabel'|'pricing.month'
+    | 'pricing.showMore' | 'pricing.showLess' | 'pricing.selectDuration'
     | 'social.badge'
     | 'support.title' | 'support.guarantee'
     | 'faq.q1' | 'faq.a1' | 'faq.q2' | 'faq.a2' | 'faq.q3' | 'faq.a3'
@@ -58,7 +59,7 @@ export type TranslationKey =
     | 'invoice.created' | 'invoice.createdDesc' | 'invoice.invoiceId' | 'invoice.tenantId' | 'invoice.amount'
     | 'invoice.plan' | 'invoice.status' | 'invoice.expiredAt' | 'invoice.plansError'
     | 'invoice.status.PAID' | 'invoice.status.UNPAID' | 'invoice.status.CANCELLED' | 'invoice.status.PENDING' | 'invoice.status.SUCCESS'
-    | 'invoice.activateDesc' | 'invoice.activateBtn' | 'invoice.invoiceNumber' | 'invoice.activateTitle' | 'common.back'
+    | 'invoice.activateDesc' | 'invoice.activateBtn' | 'invoice.invoiceNumber' | 'invoice.activateTitle' | 'common.back' | 'invoice.pricingMissing'
     | 'support.subtitle'
     | 'register.title' | 'register.subtitle' | 'register.username'
     | 'register.password' | 'register.confirmPassword' | 'register.role'
@@ -151,14 +152,19 @@ export const translations: Translations = {
     'pricing.benefit3': "100 000 so'mgacha tejang / oy",
     'pricing.popular': 'Eng maqbul',
     'pricing.perMonth': "so'm / oy",
-    'pricing.startBtn': 'Bepul boshlash',
+    'pricing.startBtn': 'Boshlash',
     'pricing.currency': "so'm",
-    'pricing.promoLabel': '1-oy aksiya narxi:',
+    'pricing.promoLabel': '1-oy aksiya bepul',
     'pricing.pos': 'ta POS kassa',
     'pricing.users': 'ta foydalanuvchi',
     'pricing.warehouses': 'ta omborxona',
     'pricing.graceDays': 'kun imtiyozli davr (Grace period)',
     'pricing.defaultDesc': 'Barcha asosiy imkoniyatlar',
+      "pricing.freeLabel": "Bepul",
+    'pricing.month': 'oy',
+    "pricing.showMore": "Yana ko'rsatish",
+    "pricing.showLess": "Kamroq ko'rsatish",
+    "pricing.selectDuration": "Muddatni tanlang",
     'social.badge': "100+ do'kon allaqachon avtomatlashtirilgan",
     'support.title': "Qo'llab-quvvatlash",
     'support.guarantee': "Texnik yordam 5 daqiqa ichida javob beradi va o‘zbek, rus, ingliz tillarida yordam ko‘rsatadi.",
@@ -282,6 +288,7 @@ export const translations: Translations = {
     'invoice.status.CANCELLED': 'Bekor qilingan',
     'invoice.status.PENDING': 'Kutilmoqda',
     'invoice.status.SUCCESS': 'Muvaffaqiyatli',
+    'invoice.pricingMissing': 'Tarif narxi aniqlanmadi, iltimos qaytadan tanlang',
     'common.back': 'Orqaga',
     'support.subtitle': "Savollaringiz bo‘lsa, biz sizga tez va qulay tarzda yordam berishga tayyormiz.",
     'register.title': 'Foydalanuvchi hisobini yaratish',
@@ -397,14 +404,19 @@ export const translations: Translations = {
     'pricing.benefit3': 'Экономьте до 100 000 сум / мес',
     'pricing.popular': 'Самый выгодный',
     'pricing.perMonth': 'сум / мес',
-    'pricing.startBtn': 'Начать бесплатно',
+    'pricing.startBtn': 'Начать',
     'pricing.currency': 'сум',
-    'pricing.promoLabel': 'Акция на 1-й месяц:',
+    'pricing.promoLabel': 'Акция 1-й месяц бесплатно',
     'pricing.pos': 'POS касс',
     'pricing.users': 'пользователей',
     'pricing.warehouses': 'складов',
     'pricing.graceDays': 'дней льготного периода (Grace period)',
     'pricing.defaultDesc': 'Все основные возможности',
+      "pricing.freeLabel": "Бесплатно",
+    'pricing.month': 'мес.',
+    "pricing.showMore": "Показать ещё",
+    "pricing.showLess": "Свернуть",
+    "pricing.selectDuration": "Выберите срок",
     'social.badge': '100+ магазинов уже автоматизировано',
     'support.title': 'Поддержка',
     'support.guarantee': "Техподдержка отвечает в течение 5 минут и помогает на узбекском, русском и английском языках.",
@@ -528,6 +540,7 @@ export const translations: Translations = {
     'invoice.status.CANCELLED': 'Отменено',
     'invoice.status.PENDING': 'В ожидании',
     'invoice.status.SUCCESS': 'Успешно',
+    'invoice.pricingMissing': 'Не удалось определить тариф, выберите заново',
     'common.back': 'Назад',
     'support.subtitle': "Если у вас есть вопросы, мы готовы быстро и удобно помочь вам.",
     'register.title': 'Создание учетной записи',
@@ -643,14 +656,19 @@ export const translations: Translations = {
     'pricing.benefit3': 'Save up to 100,000 UZS / mo',
     'pricing.popular': 'Best value',
     'pricing.perMonth': 'UZS / mo',
-    'pricing.startBtn': 'Start for free',
+    'pricing.startBtn': 'Start',
     'pricing.currency': 'UZS',
-    'pricing.promoLabel': '1st month promo price:',
+    'pricing.promoLabel': '1st month free',
     'pricing.pos': 'POS registers',
     'pricing.users': 'users',
     'pricing.warehouses': 'warehouses',
     'pricing.graceDays': 'days grace period',
     'pricing.defaultDesc': 'All basic features',
+      "pricing.freeLabel": "Free",
+    'pricing.month': 'month',
+    "pricing.showMore": "Show more",
+    "pricing.showLess": "Show less",
+    "pricing.selectDuration": "Select duration",
     'social.badge': '100+ stores already automated',
     'support.title': 'Support',
     'support.guarantee': "Technical support responds within 5 minutes and provides assistance in Uzbek, Russian, and English.",
@@ -774,6 +792,7 @@ export const translations: Translations = {
     'invoice.status.CANCELLED': 'Cancelled',
     'invoice.status.PENDING': 'Pending',
     'invoice.status.SUCCESS': 'Success',
+    'invoice.pricingMissing': 'Unable to determine the plan price. Please select it again.',
     'common.back': 'Back',
     'support.subtitle': "If you have any questions, we’re ready to assist you quickly and conveniently.",
     'register.title': 'Create User Account',

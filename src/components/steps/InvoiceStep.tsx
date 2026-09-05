@@ -28,6 +28,7 @@ type PaymentStatus =
 const InvoiceStep = ({
                          tenantId,
                          planId,
+                         pricingId,
                          invoiceId,
                          setInvoiceId,
                          onNext,
@@ -35,6 +36,7 @@ const InvoiceStep = ({
                      }: {
     tenantId: number;
     planId: number;
+    pricingId?: number;
     invoiceId?: number | null;
     setInvoiceId: (id: number) => void;
     onNext: (invoiceData?: InvoiceResult) => void;
@@ -166,13 +168,18 @@ const InvoiceStep = ({
     }, [invoiceId]);
 
     const handleCreate = async () => {
-        if (!planId || !tenantId) return;
+        if (!planId || !tenantId || !pricingId) {
+            setError(t("invoice.pricingMissing") || t("invoice.error"));
+            return;
+        }
 
         setLoading(true);
         setError("");
 
         try {
             const timestamp = Date.now();
+            // TODO: backend signature tekshiruvi pricingId'ni ham talab qilsa,
+            // bu qatorni `${tenantId}|${planId}|${pricingId}` ga o'zgartiring
             const dataToSign = `${tenantId}|${planId}`;
             const signature = await generateSignature(dataToSign, timestamp);
 
@@ -188,6 +195,7 @@ const InvoiceStep = ({
                     },
                     body: JSON.stringify({
                         planId,
+                        pricingId,
                         tenantId,
                     }),
                 }
@@ -272,7 +280,7 @@ const InvoiceStep = ({
                         <Button
                             fullWidth
                             onClick={handleCreate}
-                            disabled={loading || !!invoiceId}
+                            disabled={loading || !!invoiceId || !pricingId}
                             sx={{
                                 height: 50,
                                 background: "#16A34A",

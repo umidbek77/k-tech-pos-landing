@@ -11,13 +11,27 @@ import Footer from "@/components/Footer";
 import {useLanguage} from "@/contexts/LanguageContext";
 import {useSearchParams} from "react-router-dom";
 
+interface PlanPricing {
+    id: number;
+    durationMonths: number;
+    price: number;
+    promotionalPrice?: number;
+    active: boolean;
+}
+
 interface Plan {
     id: number;
     name: string;
-    price: number;
     isFree?: boolean;
-    promotionalPrice?: number;
+    pricings?: PlanPricing[];
 }
+
+const getActivePricing = (plan: Plan | null, pricingId?: number): PlanPricing | undefined => {
+    if (!plan?.pricings?.length) return undefined;
+    const active = plan.pricings.filter((p) => p.active !== false);
+    const byId = pricingId ? active.find((p) => p.id === pricingId) : undefined;
+    return byId ?? [...active].sort((a, b) => a.durationMonths - b.durationMonths)[0];
+};
 
 const ActivatePage = () => {
     const { t } = useLanguage();
@@ -49,6 +63,8 @@ const ActivatePage = () => {
     });
 
     const planId = Number(searchParams.get("planId"));
+    const pricingIdParam = searchParams.get("pricingId");
+    const pricingIdFromUrl = pricingIdParam ? Number(pricingIdParam) : undefined;
     const urlStep = searchParams.get("step");
 
     useEffect(() => {
@@ -70,10 +86,15 @@ const ActivatePage = () => {
         fetchPlanDetails();
     }, [planId]);
 
+    const selectedPricing = getActivePricing(selectedPlan, pricingIdFromUrl);
+
     const isFreePlan = Boolean(
-        selectedPlan &&
-        (selectedPlan.isFree || selectedPlan.price === 0) &&
-        (!selectedPlan.promotionalPrice || selectedPlan.promotionalPrice === 0)
+        selectedPlan?.isFree ||
+        (selectedPlan &&
+            !selectedPlan.pricings?.some((p) => p.active !== false)) ||
+        (selectedPricing &&
+            selectedPricing.price === 0 &&
+            (!selectedPricing.promotionalPrice || selectedPricing.promotionalPrice === 0))
     );
 
     useEffect(() => {
@@ -219,6 +240,7 @@ const ActivatePage = () => {
                         <InvoiceStep
                             tenantId={tenantId || 0}
                             planId={planId}
+                            pricingId={selectedPricing?.id}
                             invoiceId={invoiceId}
                             setInvoiceId={setInvoiceId}
                             onBack={handleBack}
