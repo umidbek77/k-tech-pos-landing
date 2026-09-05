@@ -61,6 +61,23 @@ const computePricing = (pricing?: PlanPricing) => {
 
 const FEATURES_PREVIEW_COUNT = 6;
 
+// YANGI: kartalarning ko'rsatilish tartibi va "eng maqbul" (featured) plan —
+// endi backend qaysi tartibda qaytarishidan qat'i nazar, doim shu nom bo'yicha aniqlanadi
+const PLAN_DISPLAY_ORDER = ["start", "business", "enterprise"];
+const FEATURED_PLAN_NAME = "business";
+
+const sortPlansForDisplay = (plans: Plan[]): Plan[] =>
+    [...plans].sort((a, b) => {
+        const aRank = PLAN_DISPLAY_ORDER.indexOf((a.name ?? "").trim().toLowerCase());
+        const bRank = PLAN_DISPLAY_ORDER.indexOf((b.name ?? "").trim().toLowerCase());
+        const aIndex = aRank === -1 ? PLAN_DISPLAY_ORDER.length : aRank;
+        const bIndex = bRank === -1 ? PLAN_DISPLAY_ORDER.length : bRank;
+        return aIndex - bIndex;
+    });
+
+const isFeaturedPlan = (plan: Plan): boolean =>
+    (plan.name ?? "").trim().toLowerCase() === FEATURED_PLAN_NAME;
+
 const PricingSection = () => {
     const langContext = useLanguage() as any;
     const { t } = langContext;
@@ -83,7 +100,7 @@ const PricingSection = () => {
                     (p: Plan) => p.active
                 );
 
-                setApiPlans(activePlans);
+                setApiPlans(sortPlansForDisplay(activePlans));
             } catch (e) {
                 console.error("Plans fetch error:", e);
             } finally {
@@ -228,7 +245,8 @@ type PricingCardProps = {
 };
 
 const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: PricingCardProps) => {
-    const isFeatured = index === 1;
+    // YANGI: index'ga qarab emas, plan nomi bo'yicha aniqlanadi
+    const isFeatured = isFeaturedPlan(plan);
     const aiDesc = getAiDescription(plan);
 
     const activePricings = useMemo(() => getActivePricings(plan), [plan]);
@@ -377,7 +395,7 @@ const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: Pri
                                     px: 1.8,
                                     py: 0.6,
                                     mt: 1,
-                                    mb:1,
+                                    mb: 1,
                                     borderRadius: "999px",
                                     background: isDark
                                         ? "linear-gradient(135deg, rgba(22, 163, 74, 0.2) 0%, rgba(22, 163, 74, 0.08) 100%)"
@@ -389,7 +407,12 @@ const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: Pri
                             >
                                 <Gift size={18} color="#16A34A" style={{ flexShrink: 0 }} />
                                 <Typography sx={{ fontSize: 15, color: isDark ? "#CBD5E1" : "#334155", fontWeight: 600 }}>
-                                    {t("pricing.promoLabel")}
+                                    {t("pricing.promoLabel")}{" "}
+                                    {pricing.originalTotal != null && (
+                                        <Box component="span" sx={{ color: "#16A34A", fontWeight: 800 }}>
+                                            {Number(pricing.originalTotal).toLocaleString("uz-UZ")} {t("pricing.currency")}
+                                        </Box>
+                                    )}
                                 </Typography>
                             </Box>
                         )}
