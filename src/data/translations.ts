@@ -18,7 +18,7 @@ export type TranslationKey =
     | 'pricing.badge' | 'pricing.title' | 'pricing.note' | 'pricing.benefit1' | 'pricing.benefit2' | 'pricing.benefit3'
     | 'pricing.popular' | 'pricing.perMonth' | 'pricing.startBtn' | 'pricing.currency'| 'pricing.promoLabel'
     | 'pricing.pos' | 'pricing.users' | 'pricing.warehouses' | 'pricing.graceDays' | 'pricing.defaultDesc' |'pricing.freeLabel'|'pricing.month'
-    | 'pricing.showMore' | 'pricing.showLess' | 'pricing.selectDuration'
+    | 'pricing.showMore' | 'pricing.showLess' | 'pricing.selectDuration' | 'pricing.freeTrialAvailable'
     | 'social.badge'
     | 'support.title' | 'support.guarantee'
     | 'faq.q1' | 'faq.a1' | 'faq.q2' | 'faq.a2' | 'faq.q3' | 'faq.a3'
@@ -154,7 +154,7 @@ export const translations: Translations = {
     'pricing.perMonth': "so'm / oy",
     'pricing.startBtn': 'Boshlash',
     'pricing.currency': "so'm",
-    "pricing.promoLabel": "1-oy bepul, keyingi oylar —",
+    "pricing.promoLabel": "Aksiya 1-oy bepul, keyingi",
     'pricing.pos': 'ta POS kassa',
     'pricing.users': 'ta foydalanuvchi',
     'pricing.warehouses': 'ta omborxona',
@@ -165,6 +165,7 @@ export const translations: Translations = {
     "pricing.showMore": "Yana ko'rsatish",
     "pricing.showLess": "Kamroq ko'rsatish",
     "pricing.selectDuration": "Muddatni tanlang",
+    "pricing.freeTrialAvailable": "Sinov muddati mavjud",
     'social.badge': "100+ do'kon allaqachon avtomatlashtirilgan",
     'support.title': "Qo'llab-quvvatlash",
     'support.guarantee': "Texnik yordam 5 daqiqa ichida javob beradi va o‘zbek, rus, ingliz tillarida yordam ko‘rsatadi.",
@@ -406,7 +407,7 @@ export const translations: Translations = {
     'pricing.perMonth': 'сум / мес',
     'pricing.startBtn': 'Начать',
     'pricing.currency': 'сум',
-    'pricing.promoLabel': 'Первый месяц бесплатно, далее —',
+    'pricing.promoLabel': '1-й месяц бесплатно по акции, последующие',
     'pricing.pos': 'POS касс',
     'pricing.users': 'пользователей',
     'pricing.warehouses': 'складов',
@@ -417,6 +418,7 @@ export const translations: Translations = {
     "pricing.showMore": "Показать ещё",
     "pricing.showLess": "Свернуть",
     "pricing.selectDuration": "Выберите срок",
+    "pricing.freeTrialAvailable": "Доступен пробный период",
     'social.badge': '100+ магазинов уже автоматизировано',
     'support.title': 'Поддержка',
     'support.guarantee': "Техподдержка отвечает в течение 5 минут и помогает на узбекском, русском и английском языках.",
@@ -658,7 +660,7 @@ export const translations: Translations = {
     'pricing.perMonth': 'UZS / mo',
     'pricing.startBtn': 'Start',
     'pricing.currency': 'UZS',
-    'pricing.promoLabel': 'First month free, then -',
+    'pricing.promoLabel': '1st month free, subsequent',
     'pricing.pos': 'POS registers',
     'pricing.users': 'users',
     'pricing.warehouses': 'warehouses',
@@ -669,6 +671,7 @@ export const translations: Translations = {
     "pricing.showMore": "Show more",
     "pricing.showLess": "Show less",
     "pricing.selectDuration": "Select duration",
+    "pricing.freeTrialAvailable": "Trial period available",
     'social.badge': '100+ stores already automated',
     'support.title': 'Support',
     'support.guarantee': "Technical support responds within 5 minutes and provides assistance in Uzbek, Russian, and English.",

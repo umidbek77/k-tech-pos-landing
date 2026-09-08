@@ -17,6 +17,7 @@ interface PlanPricing {
     price: number;
     promotionalPrice?: number;
     active: boolean;
+    freeTrial?: boolean;
 }
 
 interface Plan {

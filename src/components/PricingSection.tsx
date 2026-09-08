@@ -12,6 +12,7 @@ interface PlanPricing {
     promotionalPrice?: number;
     active: boolean;
     planId: number;
+    freeTrial?: boolean;
 }
 
 interface PlanFuture {
@@ -56,13 +57,12 @@ const computePricing = (pricing?: PlanPricing) => {
         pricing?.promotionalPrice !== basePrice;
     const total = hasPromo ? pricing!.promotionalPrice! : basePrice;
     const originalTotal = hasPromo ? basePrice : null;
-    return { total, originalTotal, hasPromo, durationMonths };
+    const freeTrial = Boolean(pricing?.freeTrial);
+    return { total, originalTotal, hasPromo, durationMonths, freeTrial };
 };
 
 const FEATURES_PREVIEW_COUNT = 6;
 
-// YANGI: kartalarning ko'rsatilish tartibi va "eng maqbul" (featured) plan —
-// endi backend qaysi tartibda qaytarishidan qat'i nazar, doim shu nom bo'yicha aniqlanadi
 const PLAN_DISPLAY_ORDER = ["start", "business", "enterprise"];
 const FEATURED_PLAN_NAME = "business";
 
@@ -245,7 +245,6 @@ type PricingCardProps = {
 };
 
 const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: PricingCardProps) => {
-    // YANGI: index'ga qarab emas, plan nomi bo'yicha aniqlanadi
     const isFeatured = isFeaturedPlan(plan);
     const aiDesc = getAiDescription(plan);
 
@@ -406,13 +405,40 @@ const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: Pri
                                 }}
                             >
                                 <Gift size={18} color="#16A34A" style={{ flexShrink: 0 }} />
-                                <Typography sx={{ fontSize: 15, color: isDark ? "#CBD5E1" : "#334155", fontWeight: 600 }}>
+                                <Typography
+                                    sx={{
+                                        fontSize: 14,
+                                        color: isDark ? "#CBD5E1" : "#334155",
+                                        fontWeight: 600,
+                                    }}
+                                >
                                     {t("pricing.promoLabel")}{" "}
-                                    {pricing.originalTotal != null && (
-                                        <Box component="span" sx={{ color: "#16A34A", fontWeight: 800 }}>
-                                            {Number(pricing.originalTotal).toLocaleString("uz-UZ")} {t("pricing.currency")}
-                                        </Box>
-                                    )}
+                                    <Box component="span" sx={{ color: "#16A34A", fontWeight: 700 }}>
+                                        {pricing.durationMonths} {t("pricing.month")}{" "}
+                                        {Number(pricing.total).toLocaleString("uz-UZ")} {t("pricing.currency")}
+                                    </Box>
+                                </Typography>
+                            </Box>
+                        )}
+
+                        {pricing.freeTrial && (
+                            <Box
+                                sx={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 0.7,
+                                    px: 1.6,
+                                    py: 0.5,
+                                    mb: 1,
+                                    borderRadius: "999px",
+                                    bgcolor: isDark ? "rgba(139, 92, 246, 0.12)" : "rgba(139, 92, 246, 0.08)",
+                                    border: "1px solid",
+                                    borderColor: "rgba(139, 92, 246, 0.3)",
+                                }}
+                            >
+                                <Sparkles size={14} color="#8B5CF6" style={{ flexShrink: 0 }} />
+                                <Typography sx={{ fontSize: 12.5, color: "#7C3AED", fontWeight: 700 }}>
+                                    {t("pricing.freeTrialAvailable")}
                                 </Typography>
                             </Box>
                         )}
@@ -489,6 +515,7 @@ const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: Pri
                                                         type="button"
                                                         onClick={() => setSelectedPricingId(item.id)}
                                                         sx={{
+                                                            position: "relative",
                                                             border: "none",
                                                             outline: "none",
                                                             cursor: "pointer",
@@ -519,6 +546,20 @@ const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: Pri
                                                         }}
                                                     >
                                                         {item.durationMonths} {t("pricing.month")}
+                                                        {item.freeTrial && (
+                                                            <Box
+                                                                component="span"
+                                                                sx={{
+                                                                    position: "absolute",
+                                                                    top: 2,
+                                                                    right: 4,
+                                                                    width: 6,
+                                                                    height: 6,
+                                                                    borderRadius: "50%",
+                                                                    bgcolor: isActive ? "#FFFFFF" : "#8B5CF6",
+                                                                }}
+                                                            />
+                                                        )}
                                                     </Box>
                                                 );
                                             })}
