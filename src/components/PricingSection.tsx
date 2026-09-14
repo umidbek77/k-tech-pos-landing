@@ -385,7 +385,7 @@ const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: Pri
                         }}
                     >
 
-                        {pricing.hasPromo && (
+                        {(pricing.hasPromo || pricing.freeTrial) && (
                             <Box
                                 sx={{
                                     display: "inline-flex",
