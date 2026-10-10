@@ -48,10 +48,11 @@ const getActivePricings = (plan: Plan): PlanPricing[] =>
 
 const getDefaultPricing = (plan: Plan): PlanPricing | undefined => getActivePricings(plan)[0];
 
-const computePricing = (pricing?: PlanPricing) => {
+const computePricing = (pricing?: PlanPricing, promoEnabled: boolean = false) => {
     const basePrice = pricing?.price ?? 0;
     const durationMonths = pricing?.durationMonths ?? 1;
     const hasPromo =
+        promoEnabled &&
         pricing?.promotionalPrice !== undefined &&
         pricing?.promotionalPrice !== null &&
         pricing?.promotionalPrice !== basePrice;
@@ -256,7 +257,7 @@ const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: Pri
     const selectedPricing =
         activePricings.find((p) => p.id === selectedPricingId) ?? activePricings[0];
 
-    const pricing = computePricing(selectedPricing);
+    const pricing = computePricing(selectedPricing, Boolean(plan.isFree));
     const hasPricing = Boolean(selectedPricing);
 
     const sortedFutures = useMemo(
@@ -385,7 +386,7 @@ const PricingCard = ({ plan, index, isDark, t, getAiDescription, onSelect }: Pri
                         }}
                     >
 
-                        {(pricing.hasPromo || pricing.freeTrial) && (
+                        {pricing.freeTrial && (
                             <Box
                                 sx={{
                                     display: "inline-flex",

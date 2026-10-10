@@ -89,22 +89,30 @@ const ActivatePage = () => {
 
     const selectedPricing = getActivePricing(selectedPlan, pricingIdFromUrl);
 
-    const isFreePlan = Boolean(
-        selectedPlan?.isFree ||
-        (selectedPlan &&
-            !selectedPlan.pricings?.some((p) => p.active !== false)) ||
-        (selectedPricing &&
-            selectedPricing.price === 0 &&
-            (!selectedPricing.promotionalPrice || selectedPricing.promotionalPrice === 0))
+    const hasActivePricing = Boolean(
+        selectedPlan?.pricings?.some((p) => p.active !== false)
     );
+
+    const isFreePlan = Boolean(
+        selectedPlan &&
+        (
+            !hasActivePricing ||
+            (selectedPricing &&
+                selectedPricing.price === 0 &&
+                (!selectedPricing.promotionalPrice || selectedPricing.promotionalPrice === 0))
+        )
+    );
+
+    const isTrial = Boolean(selectedPricing?.freeTrial);
+    const skipPaymentStep = isFreePlan || isTrial;
 
     useEffect(() => {
         const pendingStep = localStorage.getItem("pending_activate_step");
         if (urlStep === "5" || pendingStep === "5") {
-            setActiveStep(isFreePlan ? 4 : 5);
+            setActiveStep(skipPaymentStep ? 4 : 5);
             localStorage.removeItem("pending_activate_step");
         }
-    }, [urlStep, isFreePlan]);
+    }, [urlStep, skipPaymentStep]);
 
     useEffect(() => {
         if (tenantId) localStorage.setItem("activate_tenant_id", String(tenantId));
@@ -112,7 +120,7 @@ const ActivatePage = () => {
         if (userInfo.fullName) localStorage.setItem("activate_user_info", JSON.stringify(userInfo));
     }, [tenantId, invoiceId, userInfo]);
 
-    const steps = isFreePlan
+    const steps = skipPaymentStep
         ? [
             t("activate.step1") || "Oferta",
             t("form.phone") || "Telefon tasdiqlash",
@@ -135,8 +143,11 @@ const ActivatePage = () => {
 
     const handleInvoiceNext = (invoiceData?: any) => {
         const isInvoiceZero = invoiceData?.pendingAmount === 0;
-        if (isFreePlan || isInvoiceZero) {
-            setActiveStep(isFreePlan ? 4 : 5);
+
+        if (skipPaymentStep) {
+            setActiveStep(4);
+        } else if (isInvoiceZero) {
+            setActiveStep(5);
         } else {
             setActiveStep(4);
         }
@@ -249,7 +260,7 @@ const ActivatePage = () => {
                         />
                     )}
 
-                    {!isFreePlan && activeStep === 4 && (
+                    {!skipPaymentStep && activeStep === 4 && (
                         <PaymentStep
                             invoiceId={invoiceId}
                             onBack={handleBack}
@@ -257,7 +268,7 @@ const ActivatePage = () => {
                         />
                     )}
 
-                    {((isFreePlan && activeStep === 4) || (!isFreePlan && activeStep === 5)) && (
+                    {((skipPaymentStep && activeStep === 4) || (!skipPaymentStep && activeStep === 5)) && (
                         <RegisterUserStep
                             tenantId={tenantId || 0}
                             fullName={userInfo.fullName || "Foydalanuvchi"}
