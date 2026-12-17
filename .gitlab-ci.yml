@@ -24,6 +24,7 @@ build:dev:
         - echo "🔨 Building $IMAGE_URI for $ENV_NAME environment"
         - echo $PASSWORD | docker login $REGISTRY -u $USERNAME --password-stdin
         - docker build --network host --progress=plain
+          --build-arg VITE_SIGNATURE_SECRET="$VITE_SIGNATURE_SECRET"
           -f Dockerfile -t $IMAGE_URI .
         - echo "✅ Build completed"
         - echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

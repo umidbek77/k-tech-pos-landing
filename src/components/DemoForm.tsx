@@ -1,4 +1,5 @@
 import { useState } from "react";
+import {API_BASE_URL, toApiLang} from "@/lib/api";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -31,16 +32,7 @@ const DemoForm = ({ onSuccess }) => {
     description: z.string().optional(),
   });
 
-  const mapLanguageToApiLang = () => {
-    switch (lang) {
-      case "uz":
-        return "UZ_LATN";
-      case "ru":
-        return "RU";
-      default:
-        return "UZ_LATN";
-    }
-  };
+  const mapLanguageToApiLang = () => toApiLang(lang);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,7 +53,7 @@ const DemoForm = ({ onSuccess }) => {
 
     try {
       const response = await fetch(
-        "https://api.pos.k-tech.uz/api/v1/contract-applications",
+        `${API_BASE_URL}/contract-applications`,
         {
           method: "POST",
           headers: {

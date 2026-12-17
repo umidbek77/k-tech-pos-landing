@@ -1,34 +1,25 @@
 import {useState} from "react";
+import {apiRequest, toApiLang} from "@/lib/api";
 import {Box, Button, CircularProgress, FormHelperText, Typography} from "@mui/material";
 import {ArrowLeft} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 
 const payments = [
     { id: "payme", name: "Payme", img: "/payme.png" },
-    { id: "click", name: "Click", img: "/click.jpg" },
-    { id: "xazna", name: "Xazna", img: "/xazna.png" },
 ];
 
 interface PaymentStepProps {
     invoiceId?: number | null;
-    onNext?: () => void;
     onBack?: () => void;
 }
 
-const PaymentStep = ({ invoiceId, onNext, onBack }: PaymentStepProps) => {
+const PaymentStep = ({ invoiceId, onBack }: PaymentStepProps) => {
     const { t, lang } = useLanguage();
     const [selected, setSelected] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const mapLang = () => {
-        switch (lang) {
-            case "ru":
-                return "RU";
-            default:
-                return "UZ_LATN";
-        }
-    };
+    const mapLang = () => toApiLang(lang);
 
     const handlePaymentSelect = async (paymentId: string) => {
         setSelected(paymentId);
@@ -43,29 +34,21 @@ const PaymentStep = ({ invoiceId, onNext, onBack }: PaymentStepProps) => {
             setLoading(true);
 
             try {
-                localStorage.setItem("pending_activate_step", "5");
-
-                const res = await fetch("https://api.pos.k-tech.uz/api/v1/payme/checkout", {
+                const res = await apiRequest<{ url?: string }>("/payme/checkout", {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        lang: mapLang(),
-                    },
-                    body: JSON.stringify({
-                        invoiceId: Number(invoiceId),
-                    }),
+                    lang: mapLang(),
+                    body: { invoiceId: Number(invoiceId) },
                 });
 
-                if (!res.ok) throw new Error();
-
-                const data = await res.json();
-
-                if (data?.url) {
-                    window.location.href = data.url;
-                } else {
-                    throw new Error();
+                const target = res.data?.url;
+                if (!res.ok || !target || !/^https:\/\//i.test(target)) {
+                    throw new Error("Invalid checkout response");
                 }
+
+                localStorage.setItem("pending_activate_step", "5");
+                window.location.href = target;
             } catch {
+                localStorage.removeItem("pending_activate_step");
                 setError(t("invoice.error"));
             } finally {
                 setLoading(false);
@@ -104,7 +87,7 @@ const PaymentStep = ({ invoiceId, onNext, onBack }: PaymentStepProps) => {
             <Box
                 sx={{
                     display: "grid",
-                    gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+                    gridTemplateColumns: { xs: "1fr", sm: "repeat(auto-fit, minmax(160px, 1fr))" },
                     gap: 2.5,
                 }}
             >
@@ -204,26 +187,6 @@ const PaymentStep = ({ invoiceId, onNext, onBack }: PaymentStepProps) => {
                     </Button>
                 )}
 
-                {onNext && (
-                    <Button
-                        fullWidth
-                        onClick={onNext}
-                        sx={{
-                            height: 48,
-                            background: "#16A34A",
-                            color: "#fff",
-                            fontWeight: 600,
-                            fontSize: 16,
-                            borderRadius: "10px",
-                            textTransform: "none",
-                            "&:hover": {
-                                background: "#15803D",
-                            },
-                        }}
-                    >
-                        {t("common.next")}
-                    </Button>
-                )}
             </Box>
         </Box>
     );

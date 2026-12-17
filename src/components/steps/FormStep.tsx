@@ -1,9 +1,19 @@
 import {useEffect, useState} from "react";
+import {apiRequest, ApiErrorBody, extractApiError, toApiLang} from "@/lib/api";
 import {Box, Button, CircularProgress, FormHelperText, TextField, Typography} from "@mui/material";
 import {ArrowLeft, Building2, MapPin, Phone, User} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
 import {generateSignature} from "@/lib/signature.ts";
 import {z} from "zod";
+
+interface ContractApplication {
+    tenantId?: number;
+    invoiceId?: number;
+    fullName?: string;
+    telegramNick?: string;
+    tenantName?: string;
+    address?: string;
+}
 
 interface FormStepProps {
     initialPhone: string;
@@ -32,18 +42,11 @@ const FormStep = ({ initialPhone, initialCountryId, onNext, onBack }: FormStepPr
     const [initialChecking, setInitialChecking] = useState(false);
     const [apiError, setApiError] = useState<string | null>(null);
 
-    const mapLang = () => {
-        switch (lang) {
-            case "ru":
-                return "RU";
-            default:
-                return "UZ_LATN";
-        }
-    };
+    const mapLang = () => toApiLang(lang);
 
     const schema = z.object({
         fullName: z.string().min(2),
-        phoneNumber: z.string().min(9),
+        phoneNumber: z.string().regex(/^\+\d{9,15}$/),
         address: z.string().min(2),
         tenantName: z.string().min(2),
         countryId: z.string().min(1),
@@ -51,13 +54,11 @@ const FormStep = ({ initialPhone, initialCountryId, onNext, onBack }: FormStepPr
 
     const checkPendingPhone = async (phone: string) => {
         try {
-            const params = new URLSearchParams({ phoneNumber: phone });
-            const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/contract-applications/check-pending-by-phone?${params.toString()}`,
-                { headers: { lang: mapLang() } }
+            const res = await apiRequest<ContractApplication>(
+                "/contract-applications/check-pending-by-phone",
+                { lang: mapLang(), query: { phoneNumber: phone } }
             );
-            if (!res.ok) return null;
-            return await res.json();
+            return res.ok ? res.data : null;
         } catch (error) {
             console.error("Check pending phone error:", error);
             return null;
@@ -66,17 +67,13 @@ const FormStep = ({ initialPhone, initialCountryId, onNext, onBack }: FormStepPr
 
     const findExistingContractApplication = async (phone: string) => {
         try {
-            const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/contract-applications?phoneNumber=${encodeURIComponent(phone)}&page=0&size=1`,
-                { headers: { lang: mapLang() } }
+            const res = await apiRequest<{ content?: ContractApplication[] } | ContractApplication[]>(
+                "/contract-applications",
+                { lang: mapLang(), query: { phoneNumber: phone, page: 0, size: 1 } }
             );
-            if (!res.ok) return null;
-            const data = await res.json();
-            const list = data?.content ?? data ?? [];
-            if (Array.isArray(list) && list.length > 0) {
-                return list[0];
-            }
-            return null;
+            if (!res.ok || !res.data) return null;
+            const list = Array.isArray(res.data) ? res.data : res.data.content ?? [];
+            return list.length > 0 ? list[0] : null;
         } catch (error) {
             console.error("Find existing application error:", error);
             return null;
@@ -128,9 +125,15 @@ const FormStep = ({ initialPhone, initialCountryId, onNext, onBack }: FormStepPr
 
     const handleSubmit = async () => {
         setApiError(null);
-        const result = schema.safeParse(form);
+        const result = schema.safeParse({
+            ...form,
+            fullName: form.fullName.trim(),
+            address: form.address.trim(),
+            tenantName: form.tenantName.trim(),
+        });
 
         if (!result.success) {
+            setApiError(t("form.fieldsInvalid"));
             const err: Record<string, string> = {};
             result.error.issues.forEach((e) => {
                 err[e.path[0] as string] = e.message;
@@ -162,44 +165,29 @@ const FormStep = ({ initialPhone, initialCountryId, onNext, onBack }: FormStepPr
             }
 
             const timestamp = Date.now();
-            const dataToSign = `${form.fullName}|${form.phoneNumber}`;
-            const signature = await generateSignature(dataToSign, timestamp);
+            const signature = await generateSignature(`${form.fullName}|${form.phoneNumber}`, timestamp);
 
-            const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/contract-applications/contract-with-tenant?timestamp=${timestamp}&signature=${encodeURIComponent(
-                    signature
-                )}`,
+            const res = await apiRequest<ApiErrorBody & { tenantId?: number }>(
+                `/contract-applications/contract-with-tenant?timestamp=${timestamp}&signature=${encodeURIComponent(signature)}`,
                 {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        lang: mapLang(),
-                    },
-                    body: JSON.stringify({
-                        fullName: form.fullName,
+                    lang: mapLang(),
+                    body: {
+                        fullName: form.fullName.trim(),
                         phoneNumber: form.phoneNumber,
-                        address: form.address,
-                        tenantName: form.tenantName,
+                        address: form.address.trim(),
+                        tenantName: form.tenantName.trim(),
                         countryId: Number(form.countryId),
-                    }),
+                    },
                 }
             );
 
-            let data: any = null;
-            try {
-                data = await res.json();
-            } catch {}
-
-            if (!res.ok) {
-                const errorMessage =
-                    data?.errorMessage ||
-                    data?.validationErrors?.[0]?.cause ||
-                    t("invoice.error");
-                setApiError(errorMessage);
+            if (!res.ok || !res.data?.tenantId) {
+                setApiError(extractApiError(res.data, t("invoice.error")));
                 return;
             }
 
-            onNext(data.tenantId, undefined, {
+            onNext(res.data.tenantId, undefined, {
                 fullName: form.fullName,
                 telegramNick: "",
             });

@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import {apiRequest, ApiErrorBody, extractApiError, isValidPhone, toApiLang} from "@/lib/api";
 import {Box, Button, CircularProgress, FormHelperText, MenuItem, TextField, Typography,} from "@mui/material";
 import {ArrowLeft, KeyRound} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
@@ -9,6 +10,13 @@ interface Country {
     name: string;
     countryCode: string;
     phonePrefix: string;
+}
+
+interface PendingResponse {
+    tenantId?: number;
+    invoiceId?: number;
+    fullName?: string;
+    telegramNick?: string;
 }
 
 interface PhoneStepProps {
@@ -41,26 +49,16 @@ const PhoneStep = ({ onNext, onBack }: PhoneStepProps) => {
     } | null>(null);
     const [timer, setTimer] = useState<number>(0);
 
-    const mapLang = () => {
-        switch (lang) {
-            case "ru":
-                return "RU";
-            default:
-                return "UZ_LATN";
-        }
-    };
+    const mapLang = () => toApiLang(lang);
 
     const loadCountries = async () => {
         try {
-            const res = await fetch(
-                "https://api.pos.k-tech.uz/api/v1/countries?page=0&size=100",
-                {
-                    headers: { lang: mapLang() },
-                }
-            );
-            if (!res.ok) return;
-            const data = await res.json();
-            const content = data?.content ?? data ?? [];
+            const res = await apiRequest<{ content?: Country[] } | Country[]>("/countries", {
+                lang: mapLang(),
+                query: { page: 0, size: 100 },
+            });
+            if (!res.ok || !res.data) return;
+            const content: Country[] = Array.isArray(res.data) ? res.data : res.data.content ?? [];
             setCountries(content);
 
             const uzbekistan = content.find(
@@ -83,7 +81,7 @@ const PhoneStep = ({ onNext, onBack }: PhoneStepProps) => {
     }, []);
 
     useEffect(() => {
-        let interval: NodeJS.Timeout;
+        let interval: ReturnType<typeof setInterval> | undefined;
         if (timer > 0) {
             interval = setInterval(() => {
                 setTimer((prev) => prev - 1);
@@ -111,7 +109,12 @@ const PhoneStep = ({ onNext, onBack }: PhoneStepProps) => {
 
     const getFullPhoneNumber = () => {
         const cleanPrefix = phonePrefix.trim();
-        const cleanRaw = rawPhone.replace(/\D/g, "");
+        let cleanRaw = rawPhone.replace(/\D/g, "");
+        const prefixDigits = cleanPrefix.replace(/\D/g, "");
+        // User typed the country code again (e.g. 998901234567): don't duplicate it.
+        if (prefixDigits && cleanRaw.startsWith(prefixDigits) && cleanRaw.length > prefixDigits.length + 7) {
+            cleanRaw = cleanRaw.slice(prefixDigits.length);
+        }
         if (cleanPrefix.startsWith("+")) {
             return `${cleanPrefix}${cleanRaw}`;
         }
@@ -120,15 +123,11 @@ const PhoneStep = ({ onNext, onBack }: PhoneStepProps) => {
 
     const checkPhone = async (phone: string) => {
         try {
-            const params = new URLSearchParams({ phoneNumber: phone });
-            const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/contract-applications/check-pending-by-phone?${params.toString()}`,
-                {
-                    headers: { lang: mapLang() },
-                }
+            const res = await apiRequest<PendingResponse>(
+                "/contract-applications/check-pending-by-phone",
+                { lang: mapLang(), query: { phoneNumber: phone } }
             );
-            if (!res.ok) return null;
-            return await res.json();
+            return res.ok ? res.data : null;
         } catch (error) {
             console.error("Check phone error:", error);
             return null;
@@ -137,11 +136,8 @@ const PhoneStep = ({ onNext, onBack }: PhoneStepProps) => {
 
     const handleSendSms = async () => {
         const fullPhone = getFullPhoneNumber();
-        if (rawPhone.trim().length < 7) {
-            setSmsMessage({
-                text: t("form.phone") || "Telefon raqamini to'g'ri kiriting",
-                type: "error",
-            });
+        if (!isValidPhone(fullPhone)) {
+            setSmsMessage({ text: t("form.phoneInvalid"), type: "error" });
             return;
         }
 
@@ -149,51 +145,24 @@ const PhoneStep = ({ onNext, onBack }: PhoneStepProps) => {
         setSmsMessage(null);
 
         try {
-            const pendingData = await checkPhone(fullPhone);
-            if (pendingData?.tenantId) {
-                onNext({
-                    phoneNumber: fullPhone,
-                    countryId: selectedCountryId,
-                    tenantId: pendingData.tenantId,
-                    invoiceId: pendingData.invoiceId,
-                    fullName: pendingData.fullName || "",
-                    telegramNick: pendingData.telegramNick || "",
-                });
-                return;
-            }
-
+            // Ownership must be proven by SMS before any account data is looked up.
             const timestamp = Date.now();
-            const dataToSign = `${fullPhone}|${timestamp}`;
-            const signature = await generateSignature(dataToSign, timestamp);
+            const signature = await generateSignature(`${fullPhone}|${timestamp}`, timestamp);
 
-            const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/sms/send?signature=${encodeURIComponent(
-                    signature
-                )}&timestamp=${timestamp}`,
+            const res = await apiRequest<ApiErrorBody>(
+                `/sms/send?signature=${encodeURIComponent(signature)}&timestamp=${timestamp}`,
                 {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        lang: mapLang(),
-                    },
-                    body: JSON.stringify({
-                        phoneNumber: fullPhone,
-                        messageLanguage: mapLang(),
-                    }),
+                    lang: mapLang(),
+                    body: { phoneNumber: fullPhone, messageLanguage: mapLang() },
                 }
             );
-
-            let data: any = null;
-            try {
-                data = await res.json();
-            } catch {}
 
             if (res.ok) {
                 setIsSmsSent(true);
                 setTimer(180);
             } else {
-                const errMsg = data?.errorMessage || t("invoice.error");
-                setSmsMessage({ text: errMsg, type: "error" });
+                setSmsMessage({ text: extractApiError(res.data, t("invoice.error")), type: "error" });
             }
         } catch (error) {
             console.error("SMS send error:", error);
@@ -204,38 +173,39 @@ const PhoneStep = ({ onNext, onBack }: PhoneStepProps) => {
     };
 
     const handleVerifySms = async () => {
-        if (!smsCode || smsCode.length < 4) return;
+        if (!/^\d{4,8}$/.test(smsCode)) {
+            setSmsMessage({ text: t("form.smsEnterCode"), type: "error" });
+            return;
+        }
 
         setVerifyingSms(true);
         setSmsMessage(null);
         const fullPhone = getFullPhoneNumber();
 
         try {
-            const res = await fetch(`https://api.pos.k-tech.uz/api/v1/sms/verify`, {
+            const res = await apiRequest<ApiErrorBody & { verified?: boolean }>("/sms/verify", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    lang: mapLang(),
-                },
-                body: JSON.stringify({
-                    phoneNumber: fullPhone,
-                    code: smsCode,
-                }),
+                lang: mapLang(),
+                body: { phoneNumber: fullPhone, code: smsCode },
             });
 
-            const data = await res.json();
-
-            if (res.ok && data?.verified !== false) {
-                onNext({
-                    phoneNumber: fullPhone,
-                    countryId: selectedCountryId,
-                });
-            } else {
-                let errText = data?.errorMessage || t("invoice.error");
-                if (data?.validationErrors && data.validationErrors.length > 0) {
-                    errText = data.validationErrors[0].cause || errText;
+            if (res.ok && res.data?.verified !== false) {
+                // Phone is now verified: safe to look up an unfinished application.
+                const pending = await checkPhone(fullPhone);
+                if (pending?.tenantId) {
+                    onNext({
+                        phoneNumber: fullPhone,
+                        countryId: selectedCountryId,
+                        tenantId: pending.tenantId,
+                        invoiceId: pending.invoiceId,
+                        fullName: pending.fullName || "",
+                        telegramNick: pending.telegramNick || "",
+                    });
+                } else {
+                    onNext({ phoneNumber: fullPhone, countryId: selectedCountryId });
                 }
-                setSmsMessage({ text: errText, type: "error" });
+            } else {
+                setSmsMessage({ text: extractApiError(res.data, t("invoice.error")), type: "error" });
             }
         } catch {
             setSmsMessage({ text: t("invoice.error"), type: "error" });
@@ -323,15 +293,15 @@ const PhoneStep = ({ onNext, onBack }: PhoneStepProps) => {
                 ) : (
                     <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
                         <Typography sx={{ fontSize: "14px", color: "text.secondary" }}>
-                            SMS kod yuborilgan raqam:{" "}
+                            {t("form.smsSentTo")}:{" "}
                             <b>{formatMaskedPhone(getFullPhoneNumber())}</b>
                         </Typography>
 
                         <TextField
                             fullWidth
-                            placeholder="SMS kod"
+                            placeholder={t("form.smsCode")}
                             value={smsCode}
-                            onChange={(e) => setSmsCode(e.target.value)}
+                            onChange={(e) => setSmsCode(e.target.value.replace(/\D/g, "").slice(0, 8))}
                             sx={inputSx}
                             slotProps={{
                                 input: {

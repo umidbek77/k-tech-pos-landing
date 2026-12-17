@@ -1,73 +1,39 @@
-# Welcome to your Lovable project
+# K-TECH POS Landing
 
-## Project info
+Landing page and self-service activation flow (offer, phone SMS verification, company details, invoice, Payme payment, admin account) for K-TECH POS.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Stack: Vite, React 18, TypeScript, Tailwind + shadcn/ui, MUI, react-router.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Development
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+cp .env.example .env   # fill in VITE_SIGNATURE_SECRET
+npm ci
+npm run dev            # http://localhost:3001
+npm run lint
+npm test
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+## Configuration
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Variable | Description |
+| --- | --- |
+| `VITE_API_BASE_URL` | Backend API base URL (default `https://api.pos.k-tech.uz/api/v1`) |
+| `VITE_SIGNATURE_SECRET` | Request signing key. **Required** for production builds (build fails without it). |
 
-**Use GitHub Codespaces**
+> `VITE_*` values are embedded in the public JavaScript bundle. The signature is an anti-abuse measure, not authentication. Real enforcement (SMS rate limiting, verified-phone binding, payment check before user registration, `pricingId`/`planId` validation) must live on the backend.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Never commit `.env`. In CI set `VITE_SIGNATURE_SECRET` as a masked CI/CD variable (passed to `docker build` as a build arg).
 
-## What technologies are used for this project?
+## Activation flow
 
-This project is built with:
+`/activate?planId=<id>&pricingId=<id>`
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+1. Offer, 2. Phone + SMS (account lookup happens only *after* the code is verified), 3. Company details, 4. Invoice, 5. Payment (skipped for free plans / free trials / zero invoices), 6. Admin user registration.
 
-## How can I deploy this project?
+After returning from Payme the invoice is re-fetched and registration is unlocked only when the server reports it as paid. Progress is stored per plan in `localStorage` (`activate_session`, 24h TTL) and cleared on success.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Deployment
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Docker (node build, nginx runtime with security headers and SPA fallback) → Harbor → ArgoCD (`.gitlab-ci.yml`, `devops/helm`).

@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import {API_BASE_URL, apiRequest, ApiErrorBody, extractApiError, toApiLang} from "@/lib/api";
 import {Box, Button, Chip, CircularProgress, Typography} from "@mui/material";
 import {ArrowLeft, CheckCircle2, Download, Eye, Share2} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
@@ -49,14 +50,7 @@ const InvoiceStep = ({
     const [invoice, setInvoice] = useState<InvoiceResult | null>(null);
     const [error, setError] = useState("");
 
-    const mapLang = () => {
-        switch (lang) {
-            case "ru":
-                return "RU";
-            default:
-                return "UZ_LATN";
-        }
-    };
+    const mapLang = () => toApiLang(lang);
 
     const getStatusLabel = (status: string) => {
         const safeStatus = status as PaymentStatus;
@@ -83,7 +77,7 @@ const InvoiceStep = ({
             objectName: objectName,
             download: String(download),
         });
-        return `https://api.pos.k-tech.uz/api/v1/files/download?${params.toString()}`;
+        return `${API_BASE_URL}/files/download?${params.toString()}`;
     };
 
     const handleViewInvoice = () => {
@@ -126,9 +120,9 @@ const InvoiceStep = ({
         if (!invoice?.invoiceUrl) return;
         const viewUrl = getFileApiUrl(invoice.invoiceUrl, false);
         const text = encodeURIComponent(
-            `📄 Hisob-faktura (Invoice): ${invoice.invoiceNumber}\n💰 Summa: ${
+            `📄 ${t("invoice.shareTitle")}: ${invoice.invoiceNumber}\n💰 ${t("invoice.shareAmount")}: ${
                 invoice.pendingAmount?.toLocaleString() || 0
-            } UZS\n\nHisob-fakturani ko'rish uchun havola:`
+            } UZS\n\n${t("invoice.shareLink")}`
         );
         const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(
             viewUrl
@@ -138,36 +132,39 @@ const InvoiceStep = ({
     };
 
     useEffect(() => {
+        if (!invoiceId) return;
+        let cancelled = false;
+
         const loadExistingInvoice = async () => {
-            if (!invoiceId) return;
-
             setLoading(true);
-
             try {
-                const res = await fetch(
-                    `https://api.pos.k-tech.uz/api/v1/invoices/${invoiceId}`,
-                    {
-                        headers: {
-                            lang: mapLang(),
-                        },
-                    }
-                );
-
-                if (!res.ok) throw new Error();
-
-                const data = await res.json();
-                setInvoice(data);
+                const res = await apiRequest<InvoiceResult>(`/invoices/${invoiceId}`, {
+                    lang: mapLang(),
+                });
+                if (!res.ok || !res.data) throw new Error();
+                if (cancelled) return;
+                // Ignore a stale invoice that belongs to another plan or tenant.
+                if (res.data.planId !== planId || res.data.tenantId !== tenantId) {
+                    setInvoice(null);
+                } else {
+                    setInvoice(res.data);
+                }
             } catch {
-                setError(t("invoice.error"));
+                if (!cancelled) setError(t("invoice.error"));
             } finally {
-                setLoading(false);
+                if (!cancelled) setLoading(false);
             }
         };
 
         loadExistingInvoice();
+        return () => {
+            cancelled = true;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [invoiceId]);
 
     const handleCreate = async () => {
+        if (loading) return;
         if (!planId || !tenantId || !pricingId) {
             setError(t("invoice.pricingMissing") || t("invoice.error"));
             return;
@@ -178,47 +175,30 @@ const InvoiceStep = ({
 
         try {
             const timestamp = Date.now();
-            // TODO: backend signature tekshiruvi pricingId'ni ham talab qilsa,
-            // bu qatorni `${tenantId}|${planId}|${pricingId}` ga o'zgartiring
-            const dataToSign = `${tenantId}|${planId}`;
-            const signature = await generateSignature(dataToSign, timestamp);
+            // NOTE: pricingId is not part of the signed payload; the backend
+            // must validate pricingId belongs to planId.
+            const signature = await generateSignature(`${tenantId}|${planId}`, timestamp);
 
-            const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/invoices/create-for-user?timestamp=${timestamp}&signature=${encodeURIComponent(
-                    signature
-                )}`,
+            const created = await apiRequest<{ id: number } & ApiErrorBody>(
+                `/invoices/create-for-user?timestamp=${timestamp}&signature=${encodeURIComponent(signature)}`,
                 {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        lang: mapLang(),
-                    },
-                    body: JSON.stringify({
-                        planId,
-                        pricingId,
-                        tenantId,
-                    }),
+                    lang: mapLang(),
+                    body: { planId, pricingId, tenantId },
                 }
             );
+            if (!created.ok || !created.data?.id) {
+                throw new Error(extractApiError(created.data, ""));
+            }
 
-            if (!res.ok) throw new Error();
+            const full = await apiRequest<InvoiceResult>(`/invoices/${created.data.id}`, {
+                lang: mapLang(),
+            });
+            if (!full.ok || !full.data) throw new Error();
 
-            const data = await res.json();
-
-            const res2 = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/invoices/${data.id}`,
-                {
-                    headers: { lang: mapLang() },
-                }
-            );
-
-            if (!res2.ok) throw new Error();
-
-            const full = await res2.json();
-
-            setInvoice(full);
-            setInvoiceId(full.id);
-        } catch (e) {
+            setInvoice(full.data);
+            setInvoiceId(full.data.id);
+        } catch {
             setError(t("invoice.error"));
         } finally {
             setLoading(false);

@@ -20,8 +20,8 @@ const ResultModal = ({open, isSuccess, title, description, onClose, onAction, ac
         : t("invoice.error") || "Xatolik yuz berdi!";
 
     const defaultDescription = isSuccess
-        ? "Tizimga kirish uchun so'raladigan ma'lumotlar ro'yxatdan o'tishda kiritgan telefon raqamingizga SMS shaklida yuborildi, shu ma'lumotdan foydalanib tizimga kiring."
-        : "Foydalanuvchi hisobini yaratishda xatolik yuz berdi. Muammoni hal qilish uchun qo'llab-quvvatlash xizmatiga murojaat qiling yoki qayta urinib ko'ring.";
+        ? t("register.successSms")
+        : t("register.failDesc");
 
     const handleSuccessClick = () => {
         if (onAction) {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import {apiRequest, ApiErrorBody, extractApiError, API_BASE_URL, toApiLang} from "@/lib/api";
 import {
     Box,
     Button,
@@ -26,6 +27,7 @@ interface RegisterUserStepProps {
     fullName: string;
     initialUsername?: string;
     onBack?: () => void;
+    onSuccess?: () => void;
 }
 
 const RegisterUserStep = ({
@@ -33,6 +35,7 @@ const RegisterUserStep = ({
                               fullName,
                               initialUsername = "",
                               onBack,
+                              onSuccess,
                           }: RegisterUserStepProps) => {
     const { t, lang } = useLanguage();
     const navigate = useNavigate();
@@ -57,20 +60,13 @@ const RegisterUserStep = ({
     const [modalIsSuccess, setModalIsSuccess] = useState(false);
     const [modalErrorMsg, setModalErrorMsg] = useState<string>("");
 
-    const mapLang = () => {
-        switch (lang) {
-            case "ru":
-                return "RU";
-            default:
-                return "UZ_LATN";
-        }
-    };
+    const mapLang = () => toApiLang(lang);
 
     useEffect(() => {
         const fetchRoles = async () => {
             setRolesLoading(true);
             try {
-                const res = await fetch("https://api.pos.k-tech.uz/api/v1/roles", {
+                const res = await fetch(`${API_BASE_URL}/roles`, {
                     headers: { lang: mapLang() },
                 });
 
@@ -83,11 +79,9 @@ const RegisterUserStep = ({
                     (r) => r.code === "TENANT_ADMIN"
                 );
 
-                if (tenantAdminRole) {
-                    setSelectedRoleId(tenantAdminRole.id);
-                } else if (content.length > 0) {
-                    setSelectedRoleId(content[0].id);
-                }
+                // Never fall back to another role: that could grant excess privileges.
+                if (!tenantAdminRole) throw new Error("TENANT_ADMIN role not found");
+                setSelectedRoleId(tenantAdminRole.id);
             } catch {
                 setError(t("invoice.error") || "Rollarni yuklashda xatolik");
             } finally {
@@ -101,13 +95,13 @@ const RegisterUserStep = ({
     const handleSubmit = async () => {
         setError(null);
 
-        if (!username || username.length < 3) {
-            setError(t("register.username"));
+        if (username.trim().length < 3) {
+            setError(t("register.usernameInvalid"));
             return;
         }
 
         if (!password || password.length < 6) {
-            setError(t("register.password"));
+            setError(t("register.passwordInvalid"));
             return;
         }
 
@@ -126,46 +120,33 @@ const RegisterUserStep = ({
         try {
             const timestamp = Date.now();
 
-            const dataToSign = `${username}|${fullName}`;
+            const dataToSign = `${username.trim()}|${fullName}`;
             const signature = await generateSignature(dataToSign, timestamp);
 
-            const res = await fetch(
-                `https://api.pos.k-tech.uz/api/v1/authentication/user-registration?timestamp=${timestamp}&signature=${encodeURIComponent(
-                    signature
-                )}`,
+            const res = await apiRequest<ApiErrorBody>(
+                `/authentication/user-registration?timestamp=${timestamp}&signature=${encodeURIComponent(signature)}`,
                 {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        lang: mapLang(),
-                    },
-                    body: JSON.stringify({
+                    lang: mapLang(),
+                    body: {
                         tenantId: Number(tenantId),
-                        username,
+                        username: username.trim(),
                         password,
                         confirmPassword,
                         fullName,
                         imageUrl: "",
                         lang: mapLang(),
                         roleId: Number(selectedRoleId),
-                    }),
+                    },
                 }
             );
 
-            let data: any = null;
-            try {
-                data = await res.json();
-            } catch {}
-
             if (res.ok) {
+                onSuccess?.();
                 setModalIsSuccess(true);
                 setModalOpen(true);
             } else {
-                const errMsg =
-                    data?.errorMessage ||
-                    data?.validationErrors?.[0]?.cause ||
-                    t("invoice.error");
-
+                const errMsg = extractApiError(res.data, t("invoice.error"));
                 setError(errMsg);
                 setModalErrorMsg(errMsg);
                 setModalIsSuccess(false);

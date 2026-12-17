@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { translations, TranslationKey } from '@/data/translations';
 
-type Language = 'uz' | 'ru' | 'en';
+export type Language = 'uz' | 'ru' | 'en';
 
 interface LanguageContextType {
   lang: Language;

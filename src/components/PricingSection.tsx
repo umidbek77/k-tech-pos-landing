@@ -1,4 +1,5 @@
 import {useLanguage} from "@/contexts/LanguageContext";
+import {API_BASE_URL} from "@/lib/api";
 import {motion} from "framer-motion";
 import {Box, Button, CircularProgress, Divider, Tooltip, Typography, useTheme} from "@mui/material";
 import {Check, CheckCircle2, ChevronDown, ChevronUp, Gift, Sparkles} from "lucide-react";
@@ -80,9 +81,8 @@ const isFeaturedPlan = (plan: Plan): boolean =>
     (plan.name ?? "").trim().toLowerCase() === FEATURED_PLAN_NAME;
 
 const PricingSection = () => {
-    const langContext = useLanguage() as any;
-    const { t } = langContext;
-    const currentLang = (langContext.language || langContext.lang || langContext.currentLanguage || 'uz').toLowerCase();
+    const { t, lang } = useLanguage();
+    const currentLang = lang.toLowerCase();
     const navigate = useNavigate();
     const theme = useTheme();
 
@@ -94,7 +94,7 @@ const PricingSection = () => {
     useEffect(() => {
         const fetchPlans = async () => {
             try {
-                const res = await fetch("https://api.pos.k-tech.uz/api/v1/plans");
+                const res = await fetch(`${API_BASE_URL}/plans`);
                 const data = await res.json();
 
                 const activePlans = (data.content || data || []).filter(
